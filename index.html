@@ -243,6 +243,11 @@
     }
     .step:hover::before { background: var(--brand); box-shadow: 0 0 0 4px rgba(215, 0, 21, 0.15); }
     .step.break::before { border-color: var(--muted); border-width: 2px; }
+    .step.featured { background: var(--bg); border: 1.5px solid var(--brand); box-shadow: 0 8px 28px rgba(215, 0, 21, 0.12); margin: 0.75rem 0; scroll-margin-top: 5rem; }
+    .step.featured:hover { background: var(--bg); }
+    .step.featured::before { background: var(--brand); box-shadow: 0 0 0 5px rgba(215, 0, 21, 0.18); }
+    .step.featured h3 { font-size: 1.35rem; }
+    .tag-chip.solid { background: var(--brand); color: #fff; font-weight: 600; }
     .step-time { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; color: var(--brand); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; margin-bottom: 0.3rem; }
     .step.break .step-time { color: var(--muted); }
     .step h3 { font-size: 1.15rem; }
@@ -380,9 +385,9 @@
         <div class="hero-stage">
           <p class="hero-eyebrow reveal" data-i18n="hero.eyebrow">The AI or DIE Series &middot; Dr. Lofi Dewanto</p>
           <div class="reveal">
-            <a class="news-pill" href="#events">
-              <span class="news-pill-label" data-i18n="hero.pill.label">Recap</span>
-              <span data-i18n="hero.pill.text">Workshops in Jakarta, November 2026 &mdash; at Perpustakaan Nasional RI and Ascott Jakarta</span>
+            <a class="news-pill" href="#abdi-award">
+              <span class="news-pill-label" data-i18n="hero.pill.label">Award</span>
+              <span data-i18n="hero.pill.text">International ABDI Award 2026 &mdash; Visionary Leadership in AI and Agentic Systems</span>
               <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
@@ -447,6 +452,18 @@
               <a class="link-cta" href="workshop-jakarta/workshop-jakarta-2026-11/" data-i18n="ev.1.full">Full day</a>
               <a class="link-cta" href="workshop-jakarta/workshop-jakarta-2026-11-executive/" data-i18n="ev.1.exec">Executive</a>
               <a class="link-cta" href="workshop-jakarta/workshops-jakarta-2026-11/" data-i18n="ev.1.more">All formats</a>
+            </p>
+          </div>
+
+          <div class="step featured reveal" id="abdi-award">
+            <div class="step-time">Nov 2026 &middot; Jakarta &middot; 9th ABDI Summit DataGovAI <span class="tag-chip solid"><i class="bi bi-trophy-fill" aria-hidden="true"></i>&nbsp;<span data-i18n="ev.abdi.tag">Award</span></span> <span class="tag-chip" data-i18n="ev.abdi.panel">Panel</span></div>
+            <h3>International ABDI Award 2026 &mdash; Visionary Leadership in AI and Agentic Systems</h3>
+            <p data-i18n="ev.abdi.p">Honoured in the category &ldquo;Best Digital and AI Technology&rdquo; by ABDI, the Indonesian Association of Big Data and AI, at the MNC Conference Hall in Jakarta &mdash; twenty years after the last big Jakarta conference on open source and Java. On the panel: &ldquo;The TOE Framework as a Recipe for Success&rdquo; &mdash; deploying AI agents by balancing technology, organisation and environment.</p>
+            <p class="step-links">
+              <a class="link-cta" href="https://www.youtube.com/live/_whf3sSv6NM" target="_blank" rel="noreferrer" data-i18n="ev.abdi.watch">Watch the award ceremony</a>
+              <a class="link-cta" href="talk-toe-framework/public/index.html" data-i18n="ev.abdi.toe">The TOE Framework slides</a>
+              <a class="link-cta" href="https://www.linkedin.com/posts/dr-lofi-dewanto_abdi-opensource-java-activity-7529226691160780800-EfOd" target="_blank" rel="noreferrer" data-i18n="ev.abdi.post">LinkedIn post</a>
+              <a class="link-cta" href="https://www.abdi.id" target="_blank" rel="noreferrer">abdi.id</a>
             </p>
           </div>
 
@@ -730,8 +747,8 @@
       "nav.workshop": "Workshop Jakarta",
 
       "hero.eyebrow": "Seri AI or DIE &middot; Dr. Lofi Dewanto",
-      "hero.pill.label": "Rekap",
-      "hero.pill.text": "Workshop di Jakarta, November 2026 &mdash; di Perpustakaan Nasional RI dan Ascott Jakarta",
+      "hero.pill.label": "Penghargaan",
+      "hero.pill.text": "International ABDI Award 2026 &mdash; Visionary Leadership in AI and Agentic Systems",
       "hero.title": "AI or DIE.<br><span class=\"text-gradient\">Disrupted. Irrelevant. Extinct.</span>",
       "hero.lead": "Keynote, workshop dan materi tentang bagaimana AI, LLM dan agen AI mengubah pengembangan software, organisasi &mdash; dan hidup kita secara keseluruhan.",
       "hero.cta": "Lihat format workshop",
@@ -760,6 +777,12 @@
       "ev.1.full": "Sehari penuh",
       "ev.1.exec": "Executive",
       "ev.1.more": "Semua format",
+      "ev.abdi.tag": "Penghargaan",
+      "ev.abdi.panel": "Panel",
+      "ev.abdi.p": "Penghargaan kategori &ldquo;Best Digital and AI Technology&rdquo; dari ABDI, Asosiasi Big Data dan AI Indonesia, di MNC Conference Hall Jakarta &mdash; dua puluh tahun setelah konferensi besar terakhir di Jakarta tentang open source dan Java. Di panel: &ldquo;The TOE Framework as a Recipe for Success&rdquo; &mdash; menerapkan agen AI dengan menyeimbangkan teknologi, organisasi dan lingkungan.",
+      "ev.abdi.watch": "Tonton malam penghargaan",
+      "ev.abdi.toe": "Slide The TOE Framework",
+      "ev.abdi.post": "Post LinkedIn",
       "ev.rhenag.p": "Talk undangan di rhenag Rheinische Energie AG dalam konteks lima, solusi IT untuk perusahaan energi &mdash; dilanjutkan diskusi dari sudut pandang teknologi, organisasi dan lingkungan (TOE).",
       "ev.2.p": "viadee Round Table &ldquo;KI in der Softwareentwicklung&rdquo; &mdash; bagaimana AI secara mendasar mengubah pengembangan software dan organisasi di sekitarnya, dilihat melalui kerangka TOE.",
       "ev.itcs.p": "Tech talk di konferensi teknologi ITCS di Köln &mdash; pengalaman tentang bagaimana agen AI secara mendasar mengubah cara software dibangun.",
@@ -844,8 +867,8 @@
       "nav.workshop": "Workshops Jakarta",
 
       "hero.eyebrow": "Die Reihe AI or DIE &middot; Dr. Lofi Dewanto",
-      "hero.pill.label": "Rückblick",
-      "hero.pill.text": "Workshops in Jakarta, November 2026 &mdash; in der Perpustakaan Nasional RI und im Ascott Jakarta",
+      "hero.pill.label": "Auszeichnung",
+      "hero.pill.text": "International ABDI Award 2026 &mdash; Visionary Leadership in AI and Agentic Systems",
       "hero.title": "AI or DIE.<br><span class=\"text-gradient\">Disrupted. Irrelevant. Extinct.</span>",
       "hero.lead": "Vorträge, Workshops und Material dazu, wie KI, LLMs und KI-Agenten die Softwareentwicklung und Organisationen verändern &mdash; und unser Leben als Ganzes.",
       "hero.cta": "Workshop-Formate ansehen",
@@ -874,6 +897,12 @@
       "ev.1.full": "Ganztägig",
       "ev.1.exec": "Executive",
       "ev.1.more": "Alle Formate",
+      "ev.abdi.tag": "Auszeichnung",
+      "ev.abdi.panel": "Panel",
+      "ev.abdi.p": "Ausgezeichnet in der Kategorie &bdquo;Best Digital and AI Technology&ldquo; von ABDI, dem indonesischen Verband für Big Data und KI, in der MNC Conference Hall in Jakarta &mdash; zwanzig Jahre nach der letzten großen Jakarta-Konferenz zu Open Source und Java. Im Panel: &bdquo;The TOE Framework as a Recipe for Success&ldquo; &mdash; KI-Agenten einführen, mit Technologie, Organisation und Umfeld im Gleichgewicht.",
+      "ev.abdi.watch": "Preisverleihung ansehen",
+      "ev.abdi.toe": "Folien: The TOE Framework",
+      "ev.abdi.post": "LinkedIn-Beitrag",
       "ev.rhenag.p": "Eingeladener Vortrag bei der rhenag Rheinische Energie AG im Kontext von lima, einer IT-Lösung für Energieversorger &mdash; mit anschließenden Diskussionen aus Sicht von Technologie, Organisation und Umfeld (TOE).",
       "ev.2.p": "viadee Round Table &bdquo;KI in der Softwareentwicklung&ldquo; &mdash; wie KI die Softwareentwicklung und die Organisationen darum herum grundlegend verändert, betrachtet durch das TOE-Framework.",
       "ev.itcs.p": "Tech-Talk auf der Tech-Konferenz ITCS in Köln &mdash; Erfahrungen damit, wie KI-Agenten die Art, Software zu bauen, grundlegend verändern.",
