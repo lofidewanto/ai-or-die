@@ -11,7 +11,7 @@ Published with GitHub Pages: <https://lofidewanto.github.io/ai-or-die/>
 |---|---|
 | [Homepage](https://lofidewanto.github.io/ai-or-die/) | AI or DIE: Series — overview of talks, workshops and material |
 | [Workshops AI or DIE Jakarta — all formats](https://lofidewanto.github.io/ai-or-die/workshop-jakarta/workshops-jakarta-2026-11/) ([Bahasa Indonesia](https://lofidewanto.github.io/ai-or-die/workshop-jakarta/workshops-jakarta-2026-11/?lang=id)) | Overview of the three workshop formats with comparison table — linked from the homepage |
-| [Workshop AI or DIE Jakarta](https://lofidewanto.github.io/ai-or-die/workshop-jakarta/workshop-jakarta-2026-11/) ([Bahasa Indonesia](https://lofidewanto.github.io/ai-or-die/workshop-jakarta/workshop-jakarta-2026-11/?lang=id)) | Landing page for the one-day workshop in Jakarta, 19, 20 or 21 November 2026 (TBD) — Indonesian / English |
+| [Workshop AI or DIE Jakarta](https://lofidewanto.github.io/ai-or-die/workshop-jakarta/workshop-jakarta-2026-11/) ([Bahasa Indonesia](https://lofidewanto.github.io/ai-or-die/workshop-jakarta/workshop-jakarta-2026-11/?lang=id)) | Landing page for the one-day workshop at Perpustakaan Nasional RI, Jakarta, 20 November 2026 — Indonesian / English |
 | [Workshop AI or DIE Academia](https://lofidewanto.github.io/ai-or-die/workshop-jakarta/workshop-jakarta-2026-11-academia/) ([Bahasa Indonesia](https://lofidewanto.github.io/ai-or-die/workshop-jakarta/workshop-jakarta-2026-11-academia/?lang=id)) | Alternative 1 (green): 3-hour academic edition, theory first with hands-on examples — 100 seats, IDR 100.000 |
 | [Workshop AI or DIE Executive](https://lofidewanto.github.io/ai-or-die/workshop-jakarta/workshop-jakarta-2026-11-executive/) ([Bahasa Indonesia](https://lofidewanto.github.io/ai-or-die/workshop-jakarta/workshop-jakarta-2026-11-executive/?lang=id)) | Alternative 2 (purple): 5-hour executive edition for leaders and managers, hands-on managerial work — 30 seats, IDR 1.500.000 |
 | [Career timeline](https://lofidewanto.github.io/ai-or-die/cv-lofi-dewanto.html) | Dr. Lofi Dewanto, 1995–2026 |
@@ -37,9 +37,9 @@ Published with GitHub Pages: <https://lofidewanto.github.io/ai-or-die/>
 
 | | |
 |---|---|
-| **Date** | 19, 20 or 21 November 2026 — **to be confirmed** |
+| **Date** | Friday, 20 November 2026 |
 | **Time** | 09:30 – 17:00 WIB |
-| **Venue** | Jakarta (to be confirmed) — reliable Wi-Fi for 50+ laptops required |
+| **Venue** | Perpustakaan Nasional RI, Jakarta — reliable Wi-Fi for 50+ laptops required |
 | **Fee** | **IDR 500.000** per person, fixed price — includes lunch, two coffee breaks, materials, certificate |
 | **Seats** | Max. **50 participants**, 5 mentors (about 1 mentor per 10 participants) |
 | **Language** | Bahasa Indonesia (the website can switch between Indonesian and English) |

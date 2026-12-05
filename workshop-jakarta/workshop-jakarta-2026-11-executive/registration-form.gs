@@ -13,7 +13,7 @@
 
 const MAX_PARTICIPANTS = 30;
 const FORM_TITLE = 'Pendaftaran Workshop AI or DIE Executive — Jakarta, November 2026';
-const DATE_LINE = 'Tanggal: 19, 20 atau 21 November 2026 (menyusul) · 09:30 – 14:30 WIB · Jakarta (lokasi menyusul)\n';
+const DATE_LINE = 'Tanggal: Senin, 23 November 2026 · 09:30 – 14:30 WIB · Ascott Jakarta\n';
 const WHATSAPP_MOVA = 'https://wa.me/6285121336927';
 const CLOSED_MESSAGE =
   'Maaf, semua 30 kursi Workshop AI or DIE Executive Jakarta sudah terisi. ' +

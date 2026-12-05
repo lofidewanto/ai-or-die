@@ -12,7 +12,7 @@
 
 const MAX_PARTICIPANTS = 50;
 const FORM_TITLE = 'Pendaftaran Workshop AI or DIE — Jakarta, November 2026';
-const DATE_LINE = 'Tanggal: 19, 20 atau 21 November 2026 (menyusul) · 09:30 – 17:00 WIB · Jakarta (lokasi menyusul)\n';
+const DATE_LINE = 'Tanggal: Jumat, 20 November 2026 · 09:30 – 17:00 WIB · Perpustakaan Nasional RI, Jakarta\n';
 const WHATSAPP_MOVA = 'https://wa.me/6285121336927';
 const CLOSED_MESSAGE =
   'Maaf, semua 50 kursi Workshop AI or DIE Jakarta sudah terisi. ' +
