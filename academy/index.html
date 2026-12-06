@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI or DIE Academy — AI Training by Dr. Lofi Dewanto</title>
+  <meta name="description" content="AI or DIE Academy: AI training by Dr. Lofi Dewanto for students, developers and leaders. Three formats, in-house or online, in English, German or Bahasa Indonesia.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI or DIE Academy — AI Training by Dr. Lofi Dewanto">
+  <meta property="og:description" content="AI or DIE Academy: AI training by Dr. Lofi Dewanto for students, developers and leaders. Three formats, in-house or online, in English, German or Bahasa Indonesia.">
+  <meta property="og:url" content="https://lofidewanto.github.io/ai-or-die/academy/">
+  <meta property="og:image" content="https://lofidewanto.github.io/ai-or-die/favicon.png">
+  <link rel="icon" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script>
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem("aiordie-theme"); } catch (e) {}
+      if (!theme) theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <style>
+    /* ── Design tokens (Mova Intelligence style, red edition) ── */
+    :root {
+      --brand: #d70015;
+      --brand-strong: #e3001b;
+      --brand-soft: rgba(215, 0, 21, 0.08);
+      --accent: #ff8a00;
+      --success: #29a745;
+      --bg: #fbfbfd;
+      --bg-secondary: #f5f5f7;
+      --bg-elevated-strong: #ffffff;
+      --bg-inverse: #1d1d1f;
+      --text: #1d1d1f;
+      --text-on-inverse: #f5f5f7;
+      --muted: #6e6e73;
+      --muted-strong: #515154;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-soft: rgba(0, 0, 0, 0.06);
+      --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.05);
+      --shadow-lg: 0 6px 24px rgba(0,0,0,0.06), 0 24px 60px rgba(0,0,0,0.08);
+      --nav-bg: rgba(251, 251, 253, 0.72);
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --radius-pill: 980px;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --brand: #ff453a;
+      --brand-strong: #ff6961;
+      --brand-soft: rgba(255, 69, 58, 0.14);
+      --accent: #ff9f0a;
+      --success: #34c759;
+      --bg: #000000;
+      --bg-secondary: #1d1d1f;
+      --bg-elevated-strong: #1d1d1f;
+      --bg-inverse: #1d1d1f;
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --muted-strong: #c7c7cc;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.5);
+      --shadow-lg: 0 12px 36px rgba(0,0,0,0.55), 0 30px 80px rgba(0,0,0,0.6);
+      --nav-bg: rgba(0, 0, 0, 0.72);
+      color-scheme: dark;
+    }
+
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: -0.003em;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    h1, h2, h3, h4 {
+      font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--text);
+    }
+    p { margin: 0; line-height: 1.55; }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { color: var(--brand-strong); text-decoration: underline; text-underline-offset: 3px; }
+    :target { scroll-margin-top: 64px; }
+
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 576px) { .container { padding: 0 24px; } }
+    .section { padding: 6rem 0; }
+    .section-heading { max-width: 48rem; margin-bottom: 3rem; }
+    .section-heading.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .display-2 { font-size: clamp(2.6rem, 6vw, 4.75rem); letter-spacing: -0.045em; line-height: 1.02; }
+    .display-5 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.035em; line-height: 1.05; }
+    .lead { font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.45; color: var(--muted-strong); margin-top: 1rem; }
+    .muted { color: var(--muted); }
+    .eyebrow { display: inline-block; color: var(--brand); font-size: 1.0625rem; font-weight: 500; margin-bottom: 0.75rem; }
+    .hero-eyebrow { color: var(--brand); font-size: clamp(1.0625rem, 1.6vw, 1.25rem); font-weight: 500; margin-bottom: 1rem; }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* ── Nav ── */
+    header { position: sticky; top: 0; z-index: 100; }
+    .navbar {
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; }
+    .brand { font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; color: var(--text); }
+    .brand:hover { color: var(--text); text-decoration: none; }
+    .brand span { color: var(--brand); }
+    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted-strong); font-size: 0.82rem; padding: 0.4rem 0.75rem; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      height: 2rem; padding: 0 0.7rem;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: transparent; color: var(--muted-strong);
+      font: 500 0.78rem/1 inherit; cursor: pointer;
+    }
+    .theme-toggle:hover { color: var(--text); }
+    @media (max-width: 860px) { .nav-links { display: none; } }
+
+    /* ── Buttons ── */
+    .btn-brand {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 44px; padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-pill); border: 0;
+      background: var(--brand); color: #fff;
+      font-size: 1.0625rem; letter-spacing: -0.012em;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-brand:hover { background: var(--brand-strong); color: #fff; text-decoration: none; }
+    .btn-brand:active { transform: scale(0.98); }
+    .btn-brand.sm { min-height: 0; padding: 0.35rem 0.95rem; font-size: 0.78rem; font-weight: 500; }
+    .link-cta { font-size: 1.0625rem; }
+    .link-cta::after { content: " ›"; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: calc(100svh - 52px);
+      display: flex; align-items: center;
+      padding: 4rem 0;
+      text-align: center;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(215, 0, 21, 0.07), transparent 70%), var(--bg);
+    }
+    :root[data-theme="dark"] .hero {
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 69, 58, 0.13), transparent 70%), var(--bg);
+    }
+    .hero-stage { max-width: 60rem; margin: 0 auto; }
+    .news-pill {
+      display: inline-flex; align-items: center; gap: 0.6rem; max-width: 100%;
+      padding: 0.35rem 1rem 0.35rem 0.4rem; margin-bottom: 2rem;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: var(--bg-elevated-strong); box-shadow: var(--shadow);
+      color: var(--text); font-size: 0.9375rem; text-align: left;
+    }
+    .news-pill:hover { border-color: var(--brand); color: var(--text); text-decoration: none; }
+    .news-pill .bi { color: var(--brand); }
+    .news-pill-label {
+      flex-shrink: 0; padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill); background: var(--brand); color: #fff;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .hero h1 { margin-bottom: 1.5rem; }
+    .hero-lead { font-size: clamp(1.1875rem, 1.85vw, 1.5rem); line-height: 1.35; color: var(--muted-strong); max-width: 44rem; margin: 0 auto; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.75rem; margin-top: 2rem; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 2.5rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.9rem; border-radius: var(--radius-pill);
+      background: var(--bg-secondary); border: 1px solid var(--border-soft);
+      color: var(--muted-strong); font-size: 0.875rem;
+    }
+    .chip .bi { color: var(--brand); }
+
+    /* ── Grid & cards ── */
+    .grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    .card {
+      height: 100%; padding: 2rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .card h3 { font-size: 1.1875rem; margin: 1.25rem 0 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.97rem; }
+    .icon-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 3rem; height: 3rem; border-radius: 50%;
+      background: var(--brand-soft); color: var(--brand); font-size: 1.25rem;
+    }
+    .tag-chip {
+      display: inline-flex; padding: 0.3rem 0.75rem; border-radius: var(--radius-pill);
+      background: var(--brand-soft); color: var(--brand);
+      font-size: 0.75rem; font-weight: 500;
+    }
+
+    /* ── Metrics ── */
+    .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; text-align: center; }
+    @media (min-width: 800px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
+    .metric strong {
+      display: block; font-family: "SF Pro Display", -apple-system, "Inter", sans-serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1;
+    }
+    .metric span { display: block; margin-top: 0.4rem; font-size: 0.9375rem; color: var(--muted); }
+
+    /* ── Agenda timeline ── */
+    .agenda { position: relative; max-width: 52rem; margin: 0 auto; }
+    .agenda::before {
+      content: ""; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--brand), var(--accent), transparent 95%); opacity: 0.5;
+    }
+    .step { position: relative; padding: 1.25rem 1.5rem 1.25rem 3.5rem; border-radius: var(--radius-lg); transition: background 0.2s; }
+    .step:hover { background: var(--bg-secondary); }
+    .step::before {
+      content: ""; position: absolute; left: 0.575rem; top: 1.6rem;
+      width: 1.15rem; height: 1.15rem; border-radius: 50%;
+      background: var(--bg); border: 2.5px solid var(--brand);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .step:hover::before { background: var(--brand); box-shadow: 0 0 0 4px rgba(215, 0, 21, 0.15); }
+    .step.break::before { border-color: var(--muted); border-width: 2px; }
+    .step-time { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; color: var(--brand); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; margin-bottom: 0.3rem; }
+    .step.break .step-time { color: var(--muted); }
+    .step h3 { font-size: 1.15rem; }
+    .step p { color: var(--muted); font-size: 0.95rem; margin-top: 0.35rem; }
+
+    /* ── Lists ── */
+    .check-list { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+    .check-list li { display: flex; gap: 0.75rem; margin-bottom: 0.8rem; color: var(--muted-strong); font-size: 0.97rem; line-height: 1.45; }
+    .check-list li .bi { color: var(--success); margin-top: 0.15rem; flex-shrink: 0; }
+    .check-list.no li .bi { color: var(--muted); }
+
+    /* ── Pricing ── */
+    .price-card {
+      max-width: 34rem; margin: 0 auto; padding: 2.5rem;
+      background: var(--bg-elevated-strong);
+      border: 1px solid var(--border); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg); text-align: left;
+    }
+    .price { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.75rem 0 0.25rem; }
+    .price strong { font-family: "SF Pro Display", -apple-system, "Inter", sans-serif; font-size: clamp(2.5rem, 5vw, 3.25rem); font-weight: 600; letter-spacing: -0.04em; }
+    .price span { color: var(--muted); }
+
+    /* ── Speaker ── */
+    .speaker { display: grid; gap: 2rem; align-items: center; }
+    @media (min-width: 860px) { .speaker { grid-template-columns: 1fr 1.4fr; } }
+    .speaker-tile {
+      aspect-ratio: 1; border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem; color: #fff;
+    }
+    .speaker-tile .initials { font-family: "SF Pro Display", -apple-system, "Inter", sans-serif; font-size: clamp(4rem, 10vw, 7rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+    .speaker-tile p { opacity: 0.9; margin-top: 0.75rem; }
+    .pill-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .pill-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.35rem 0.85rem; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); color: var(--text);
+      font-size: 0.8125rem; font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); background: var(--brand); color: #fff; text-decoration: none; }
+
+    /* ── FAQ ── */
+    .faq { max-width: 48rem; margin: 0 auto; }
+    .faq details { border-bottom: 1px solid var(--border); padding: 1.25rem 0; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 1.0625rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--brand); font-weight: 400; font-size: 1.4rem; line-height: 1; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details p { color: var(--muted); margin-top: 0.75rem; }
+
+    /* ── CTA banner ── */
+    .cta-banner {
+      padding: 5rem 2.5rem; text-align: center;
+      background: var(--bg-inverse); color: var(--text-on-inverse);
+      border: 1px solid var(--border-soft); border-radius: var(--radius-xl);
+    }
+    .cta-banner h2 { color: var(--text-on-inverse); }
+    .cta-banner .lead { color: rgba(245, 245, 247, 0.78); max-width: 40rem; margin: 1.5rem auto 2rem; }
+    .cta-note { margin-top: 1.5rem; }
+    .cta-note a { color: #ff6961; font-size: 1rem; }
+    .cta-note a:hover { color: #ff8a80; }
+    @media (max-width: 991px) { .section { padding: 4rem 0; } .cta-banner { padding: 3rem 1.5rem; border-radius: var(--radius-lg); } }
+
+    /* ── Footer ── */
+    footer { padding: 3rem 0 2rem; border-top: 1px solid var(--border-soft); background: var(--bg-secondary); font-size: 0.8125rem; color: var(--muted); }
+    .footer-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 760px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+    footer h2 { font-size: 0.875rem; margin-bottom: 0.75rem; }
+    footer a { display: block; color: var(--muted); line-height: 1.9; }
+    footer a:hover { color: var(--text); }
+
+    /* ── Reveal ── */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ── Language switch ── */
+    .lang-switch {
+      display: inline-flex; height: 2rem; padding: 2px;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+    }
+    .lang-switch button {
+      border: 0; border-radius: var(--radius-pill);
+      padding: 0 0.6rem; background: transparent; color: var(--muted-strong);
+      font: 500 0.75rem/1 inherit; letter-spacing: 0.02em; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-switch button:hover { color: var(--text); }
+    .lang-switch button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+    @media (max-width: 480px) {
+      .theme-toggle [data-theme-label] { display: none; }
+    }
+      .agenda-divider { position: relative; padding: 2rem 0 0.75rem 3.5rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .agenda-more { text-align: center; margin-top: 2.5rem; }
+    .step-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 0.6rem; }
+    .step-links .link-cta { font-size: 0.95rem; }
+    ::selection { background: rgba(215, 0, 21, 0.22); }
+    /* ── Workshop formats ── */
+    .fmt-full { --fmt: #0071e3; --fmt-soft: rgba(0, 113, 227, 0.08); }
+    .fmt-acad { --fmt: #15803d; --fmt-soft: rgba(21, 128, 61, 0.08); }
+    .fmt-exec { --fmt: #7c3aed; --fmt-soft: rgba(124, 58, 237, 0.08); }
+    :root[data-theme="dark"] .fmt-full { --fmt: #2997ff; --fmt-soft: rgba(41, 151, 255, 0.12); }
+    :root[data-theme="dark"] .fmt-acad { --fmt: #22a447; --fmt-soft: rgba(34, 164, 71, 0.14); }
+    :root[data-theme="dark"] .fmt-exec { --fmt: #8b5cf6; --fmt-soft: rgba(139, 92, 246, 0.14); }
+    .fmt-card { display: flex; flex-direction: column; border-top: 4px solid var(--fmt); }
+    .fmt-card .icon-badge, .fmt-card .tag-chip { background: var(--fmt-soft); color: var(--fmt); }
+    .fmt-card .check-list li .bi { color: var(--fmt); }
+    .card .fmt-price { margin: 1rem 0 0.25rem; font-family: "SF Pro Display", -apple-system, "Inter", sans-serif; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
+    .card .fmt-price span { font-size: 0.9375rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+    .fmt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: auto; padding-top: 1.5rem; }
+    .fmt-card .btn-brand { background: var(--fmt); }
+    .fmt-card .btn-brand:hover { background: var(--fmt); filter: brightness(1.08); }
+    .fmt-card .link-cta { color: var(--fmt); font-size: 0.97rem; }
+    .compare-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-elevated-strong); }
+    .compare { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: 0.9375rem; }
+    .compare th, .compare td { padding: 0.9rem 1.1rem; text-align: left; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+    .compare thead th { font-weight: 600; }
+    .compare thead th.fmt-full, .compare thead th.fmt-acad, .compare thead th.fmt-exec { color: var(--fmt); }
+    .compare tbody th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+    /* ── Academy ── */
+    .mod-card { display: flex; flex-direction: column; }
+    .mod-num { font-family: "SF Pro Display", -apple-system, "Inter", sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; color: var(--brand); }
+    .mod-card h3 { margin-top: 0.5rem; }
+    .mod-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 1.25rem; }
+    .mod-tags .tag-chip { background: var(--fmt-soft); color: var(--fmt); }
+    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.25rem; }
+    .legend .tag-chip { background: var(--fmt-soft); color: var(--fmt); }
+    .faq { max-width: 48rem; margin: 0 auto; }
+    .faq details { border-bottom: 1px solid var(--border); padding: 1.25rem 0; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 1.0625rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--brand); font-weight: 400; font-size: 1.4rem; line-height: 1; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details p { color: var(--muted); margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Primary">
+      <div class="container nav-inner">
+        <a class="brand" href="../">AI <span>or</span> DIE <span style="color:var(--muted-strong);font-weight:500">Academy</span></a>
+        <ul class="nav-links">
+          <li><a href="#programs" data-i18n="nav.programs">Programs</a></li>
+          <li><a href="#modules" data-i18n="nav.modules">Modules</a></li>
+          <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          <li><a href="../" data-i18n="nav.series">Series</a></li>
+        </ul>
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language / Bahasa / Sprache">
+            <button type="button" data-lang="en" aria-pressed="true" title="English">EN</button>
+            <button type="button" data-lang="id" aria-pressed="false" title="Bahasa Indonesia">ID</button>
+            <button type="button" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          </div>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" data-theme-icon></i><span data-theme-label>Light</span>
+          </button>
+          <a class="btn-brand sm" href="#contact" data-i18n="nav.request">Request training</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" style="min-height:auto;padding:6rem 0 4rem">
+      <div class="container">
+        <div class="hero-stage">
+          <p class="hero-eyebrow reveal" data-i18n="hero.eyebrow">AI or DIE Academy &middot; Dr. Lofi Dewanto</p>
+          <div class="reveal">
+            <a class="news-pill" href="../workshop-jakarta/workshops-jakarta-2026-11/">
+              <span class="news-pill-label" data-i18n="hero.pill.label">Recent</span>
+              <span data-i18n="hero.pill.text">Jakarta, November 2026 &mdash; three workshop formats, delivered in Bahasa Indonesia</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+          <h1 class="display-2 reveal" data-i18n="hero.title">Learn AI.<br><span class="text-gradient">Don&rsquo;t DIE.</span></h1>
+          <p class="hero-lead reveal" data-i18n="hero.lead">Hands-on AI training for students, developers and leaders &mdash; from how LLMs really work, to building your own AI agents, to an AI roadmap for your organisation.</p>
+          <div class="hero-actions reveal">
+            <a class="btn-brand" href="#programs" data-i18n="hero.cta">Explore the programs</a>
+            <a class="link-cta" href="#contact" data-i18n="hero.link">Request a training</a>
+          </div>
+          <div class="chips reveal">
+            <span class="chip"><i class="bi bi-building"></i> <span data-i18n="chip.where">In-house, open or online</span></span>
+            <span class="chip"><i class="bi bi-translate"></i> <span data-i18n="chip.lang">English &middot; Deutsch &middot; Bahasa Indonesia</span></span>
+            <span class="chip"><i class="bi bi-laptop"></i> <span data-i18n="chip.hands">Hands-on, on your own laptop</span></span>
+            <span class="chip"><i class="bi bi-person-video3"></i> Dr. Lofi Dewanto</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs -->
+    <section class="section" id="programs" style="padding-top:0">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <h2 class="display-5" data-i18n="prog.title">One Message. Three Programs.</h2>
+          <p class="lead" data-i18n="prog.lead">Same message, different depth &mdash; choose by role and by how much time your team has.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card fmt-card fmt-acad reveal">
+            <span class="icon-badge"><i class="bi bi-mortarboard"></i></span>
+            <h3 data-i18n="f.acad.t">Academia</h3>
+            <p data-i18n="f.acad.p">Theory first: how LLMs and AI agents really work &mdash; with hands-on examples on your own laptop.</p>
+            <p class="fmt-price" data-i18n="f.price">On request <span>/ in-house or open</span></p>
+            <ul class="check-list">
+              <li><i class="bi bi-clock"></i> <span data-i18n="f.acad.1">3 hours &middot; half a day</span></li>
+              <li><i class="bi bi-people"></i> <span data-i18n="f.acad.2">Up to 100 participants</span></li>
+              <li><i class="bi bi-person-check"></i> <span data-i18n="f.acad.3">Students, lecturers and researchers</span></li>
+              <li><i class="bi bi-journal-code"></i> <span data-i18n="f.acad.4">Code walk-through, no coding required</span></li>
+            </ul>
+            <div class="fmt-actions">
+              <a class="btn-brand" href="#contact" data-i18n="f.request">Request</a>
+              <a class="link-cta" href="../workshop-jakarta/workshop-jakarta-2026-11-academia/" data-i18n="f.example">Jakarta edition</a>
+            </div>
+          </article>
+          <article class="card fmt-card fmt-full reveal">
+            <span class="icon-badge"><i class="bi bi-code-slash"></i></span>
+            <h3 data-i18n="f.full.t">Developer</h3>
+            <p data-i18n="f.full.p">From the why to your own agent: OpenCode and Claude Code, agent security, and an agent you build with Spring Boot and Spring AI.</p>
+            <p class="fmt-price" data-i18n="f.price">On request <span>/ in-house or open</span></p>
+            <ul class="check-list">
+              <li><i class="bi bi-clock"></i> <span data-i18n="f.full.1">1 day &middot; about 7 hours</span></li>
+              <li><i class="bi bi-people"></i> <span data-i18n="f.full.2">Up to 50 participants</span></li>
+              <li><i class="bi bi-person-check"></i> <span data-i18n="f.full.3">Developers, tech leads and final-year students</span></li>
+              <li><i class="bi bi-terminal"></i> <span data-i18n="f.full.4">Hands-on labs in Java, with solutions</span></li>
+            </ul>
+            <div class="fmt-actions">
+              <a class="btn-brand" href="#contact" data-i18n="f.request">Request</a>
+              <a class="link-cta" href="../workshop-jakarta/workshop-jakarta-2026-11/" data-i18n="f.example">Jakarta edition</a>
+            </div>
+          </article>
+          <article class="card fmt-card fmt-exec reveal">
+            <span class="icon-badge"><i class="bi bi-briefcase"></i></span>
+            <h3 data-i18n="f.exec.t">Executive</h3>
+            <p data-i18n="f.exec.p">For leaders and managers: AI agents without the jargon, hands-on managerial work, governance &mdash; and a roadmap for your organisation.</p>
+            <p class="fmt-price" data-i18n="f.price">On request <span>/ in-house or open</span></p>
+            <ul class="check-list">
+              <li><i class="bi bi-clock"></i> <span data-i18n="f.exec.1">5 hours &middot; including lunch</span></li>
+              <li><i class="bi bi-people"></i> <span data-i18n="f.exec.2">Up to 30 participants</span></li>
+              <li><i class="bi bi-person-check"></i> <span data-i18n="f.exec.3">CEOs, directors, heads of department, managers</span></li>
+              <li><i class="bi bi-map"></i> <span data-i18n="f.exec.4">Your own AI roadmap, using the TOE framework</span></li>
+            </ul>
+            <div class="fmt-actions">
+              <a class="btn-brand" href="#contact" data-i18n="f.request">Request</a>
+              <a class="link-cta" href="../workshop-jakarta/workshop-jakarta-2026-11-executive/" data-i18n="f.example">Jakarta edition</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare -->
+    <section class="section" id="compare" style="background:var(--bg-secondary)">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <h2 class="display-5" data-i18n="cmp.title">Compare the Programs</h2>
+          <p class="lead" data-i18n="cmp.lead">Every program can be tailored to your industry, your tools and your schedule.</p>
+        </div>
+        <div class="compare-wrap reveal">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th></th>
+                <th class="fmt-acad" data-i18n="f.acad.t">Academia</th>
+                <th class="fmt-full" data-i18n="f.full.t">Developer</th>
+                <th class="fmt-exec" data-i18n="f.exec.t">Executive</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th data-i18n="cmp.dur">Duration</th><td data-i18n="cmp.dur.a">3 hours</td><td data-i18n="cmp.dur.f">1 day</td><td data-i18n="cmp.dur.e">5 hours</td></tr>
+              <tr><th data-i18n="cmp.seats">Group size</th><td data-i18n="cmp.seats.a">up to 100</td><td data-i18n="cmp.seats.f">up to 50</td><td data-i18n="cmp.seats.e">up to 30</td></tr>
+              <tr><th data-i18n="cmp.mentors">Mentors</th><td data-i18n="cmp.mentors.a">1 per 20</td><td data-i18n="cmp.mentors.f">1 per 10</td><td data-i18n="cmp.mentors.e">1 per 10</td></tr>
+              <tr><th data-i18n="cmp.focus">Focus</th><td data-i18n="cmp.focus.a">Theory of LLMs and agents, with hands-on examples</td><td data-i18n="cmp.focus.f">Hands-on labs &mdash; build your own agent in Java</td><td data-i18n="cmp.focus.e">Strategy, governance and managerial work with agents</td></tr>
+              <tr><th data-i18n="cmp.code">Coding</th><td data-i18n="cmp.code.a">Optional &mdash; code walk-through</td><td data-i18n="cmp.code.f">Yes &mdash; Spring Boot &amp; Spring AI</td><td data-i18n="cmp.code.e">No &mdash; live demo only</td></tr>
+              <tr><th data-i18n="cmp.mode">Delivery</th><td data-i18n="cmp.mode.a">On-site or online</td><td data-i18n="cmp.mode.f">On-site (online possible)</td><td data-i18n="cmp.mode.e">On-site</td></tr>
+              <tr><th data-i18n="cmp.take">You take home</th><td data-i18n="cmp.take.a">Understanding, examples repository, certificate</td><td data-i18n="cmp.take.f">Your own agent, labs &amp; solutions, certificate</td><td data-i18n="cmp.take.e">AI roadmap canvas, templates, certificate</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modules -->
+    <section class="section" id="modules">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <h2 class="display-5" data-i18n="mod.title">What You Learn.</h2>
+          <p class="lead" data-i18n="mod.lead">Eight modules, combined per program &mdash; theory, live demos and code you can take home.</p>
+          <div class="legend">
+            <span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span>
+            <span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span>
+            <span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span>
+          </div>
+        </div>
+        <div class="grid grid-4">
+          <article class="card mod-card reveal">
+            <span class="mod-num">01</span>
+            <h3 data-i18n="m.1.t">AI or DIE</h3>
+            <p data-i18n="m.1.p">Disrupted, Irrelevant, Extinct &mdash; or AI-native. From RAD and MDA to low-code to AI agents, and the maturity model up to agentic AI.</p>
+            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+          </article>
+          <article class="card mod-card reveal">
+            <span class="mod-num">02</span>
+            <h3 data-i18n="m.2.t">LLMs, AGI &amp; agents</h3>
+            <p data-i18n="m.2.p">How an LLM is made, the anatomy of an agent &mdash; memory, RAG, tools, MCP &mdash; and apps vs. services vs. agents.</p>
+            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+          </article>
+          <article class="card mod-card reveal">
+            <span class="mod-num">03</span>
+            <h3 data-i18n="m.3.t">Spec-driven development</h3>
+            <p data-i18n="m.3.p">OpenCode and Claude Code from GitHub issue to finished feature: specify, plan, tasks, implement.</p>
+            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span></div>
+          </article>
+          <article class="card mod-card reveal">
+            <span class="mod-num">04</span>
+            <h3 data-i18n="m.4.t">Beyond code</h3>
+            <p data-i18n="m.4.p">Agents for presentations, research, documents and analysis &mdash; everyday knowledge work with AI.</p>
+            <div class="mod-tags"><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+          </article>
+          <article class="card mod-card reveal">
+            <span class="mod-num">05</span>
+            <h3 data-i18n="m.5.t">Security &amp; agents</h3>
+            <p data-i18n="m.5.p">An agent can do everything it is allowed to do: rights, sandboxes, secrets, prompt injection, human in the loop and data protection.</p>
+            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+          </article>
+          <article class="card mod-card reveal">
+            <span class="mod-num">06</span>
+            <h3 data-i18n="m.6.t">Your own agent in Java</h3>
+            <p data-i18n="m.6.p">&ldquo;Chat as Code&rdquo; with Spring Boot and Spring AI: <code>ChatClient</code>, memory, RAG, <code>@Tool</code> and MCP.</p>
+            <div class="mod-tags"><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span></div>
+          </article>
+          <article class="card mod-card reveal">
+            <span class="mod-num">07</span>
+            <h3 data-i18n="m.7.t">TOE &amp; AI roadmap</h3>
+            <p data-i18n="m.7.p">Technology, organisation, environment: a management lens for adopting AI &mdash; and a roadmap you build for your own organisation.</p>
+            <div class="mod-tags"><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+          </article>
+          <article class="card mod-card reveal">
+            <span class="mod-num">08</span>
+            <h3 data-i18n="m.8.t">The future of work</h3>
+            <p data-i18n="m.8.p">Product builders, micro-teams and the mindset shift &mdash; &ldquo;Don&rsquo;t DIE, or at least DIE Hard.&rdquo;</p>
+            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how" style="background:var(--bg-secondary)">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <h2 class="display-5" data-i18n="how.title">How It Works.</h2>
+          <p class="lead" data-i18n="how.lead">From the first message to the follow-up &mdash; four steps.</p>
+        </div>
+        <div class="agenda">
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="how.step">Step</span> 1</div>
+            <h3 data-i18n="how.1.t">Talk to us</h3>
+            <p data-i18n="how.1.p">Tell us who your participants are, how many, in which language and what they should be able to do afterwards.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="how.step">Step</span> 2</div>
+            <h3 data-i18n="how.2.t">Tailor the program</h3>
+            <p data-i18n="how.2.p">We pick the program and modules, and adapt the examples to your industry &mdash; from insurance and energy to libraries, hospitality and e-commerce.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="how.step">Step</span> 3</div>
+            <h3 data-i18n="how.3.t">Train &mdash; hands-on</h3>
+            <p data-i18n="how.3.p">At your site, at a venue or online. Participants work on their own laptops, supported by mentors.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="how.step">Step</span> 4</div>
+            <h3 data-i18n="how.4.t">Follow up</h3>
+            <p data-i18n="how.4.p">Materials, labs and solutions to keep, a certificate of participation and an alumni group for follow-up questions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Track record -->
+    <section class="section" id="record">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2 class="display-5" data-i18n="rec.title">Built on Practice.</h2>
+          <p class="lead" data-i18n="rec.lead">The Academy grows out of the AI or DIE series &mdash; keynotes, workshops and AI agents delivered for real businesses.</p>
+        </div>
+        <div class="metrics reveal">
+          <div class="metric"><strong class="text-gradient">30</strong><span data-i18n="rec.m1">years of enterprise software</span></div>
+          <div class="metric"><strong class="text-gradient">600+</strong><span data-i18n="rec.m2">librarians in one AI webinar</span></div>
+          <div class="metric"><strong class="text-gradient">2006</strong><span data-i18n="rec.m3">first workshop in Jakarta</span></div>
+          <div class="metric"><strong class="text-gradient">3</strong><span data-i18n="rec.m4">training languages</span></div>
+        </div>
+        <div class="agenda" style="margin-top:4rem">
+          <div class="step reveal">
+            <div class="step-time">Nov 2026 &middot; Jakarta <span class="tag-chip">Workshop</span></div>
+            <h3 data-i18n="rec.1.t">AI or DIE Workshops Jakarta</h3>
+            <p data-i18n="rec.1.p">Three formats in Bahasa Indonesia &mdash; Academia, the full-day developer workshop at Perpustakaan Nasional RI and the Executive workshop at Ascott Jakarta.</p>
+            <p class="step-links"><a class="link-cta" href="../workshop-jakarta/workshops-jakarta-2026-11/" data-i18n="rec.1.more">All formats</a></p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time">Nov 2025 &middot; Jakarta <span class="tag-chip">Workshop</span></div>
+            <h3 data-i18n="rec.2.t">AI Agent Workshop: How Generative AI Transforms Businesses in Indonesia</h3>
+            <p data-i18n="rec.2.p">Three hours with participants from travel, rice plantations, libraries, e-commerce, construction and manufacturing &mdash; AI along the customer journey.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="rec.3.date">Germany</span> <span class="tag-chip">Workshop</span></div>
+            <h3>KI in der Softwareentwicklung</h3>
+            <p data-i18n="rec.3.p">In-house workshop in German: from GitHub Copilot to LLM-based applications &mdash; with a dedicated security module on AI agents.</p>
+            <p class="step-links">
+              <a class="link-cta" href="../ki-softwareentwicklung/public/index.html" data-i18n="rec.slides">Slides</a>
+              <a class="link-cta" href="../ki-softwareentwicklung/public/security.html" data-i18n="rec.3.sec">Security slides</a>
+            </p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time">2024 &middot; IEEE AGERS <span class="tag-chip">Tutorial</span></div>
+            <h3>Java Programming for Geoscientists</h3>
+            <p data-i18n="rec.4.p">Every slide linked to ChatGPT, so participants could explore each topic interactively.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Always included -->
+    <section class="section" id="same" style="background:var(--bg-secondary)">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2 class="display-5" data-i18n="same.title">Always Included.</h2>
+          <p class="lead" data-i18n="same.lead">Whichever program you choose, these are the same.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-person-video3"></i></span>
+            <h3 data-i18n="same.1.t">The trainer</h3>
+            <p data-i18n="same.1.p">Dr. Lofi Dewanto &mdash; three decades of enterprise software, from Java and open source to AI agents.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-laptop"></i></span>
+            <h3 data-i18n="same.2.t">Your own laptop</h3>
+            <p data-i18n="same.2.p">With OpenCode (free models) or Claude Code installed. No paid subscription needed to take part.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-translate"></i></span>
+            <h3 data-i18n="same.3.t">Your language</h3>
+            <p data-i18n="same.3.p">Held in English, German or Bahasa Indonesia &mdash; slides and materials included.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-shield-lock"></i></span>
+            <h3 data-i18n="same.4.t">Security &amp; responsibility</h3>
+            <p data-i18n="same.4.p">An agent can do everything it is allowed to do &mdash; every program covers how to stay in control.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-award"></i></span>
+            <h3 data-i18n="same.5.t">Certificate &amp; alumni group</h3>
+            <p data-i18n="same.5.p">A certificate of participation and an alumni group for follow-up questions.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-buildings"></i></span>
+            <h3 data-i18n="same.6.t">Real cases</h3>
+            <p data-i18n="same.6.p">Built on AI agents delivered by Mova Intelligence &mdash; restaurants, hospitals, e-commerce and travel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <h2 class="display-5" data-i18n="faq.title">Questions &amp; Answers</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary data-i18n="faq.1.q">Is the training open to the public or in-house?</summary>
+            <p data-i18n="faq.1.a">Both. We run open editions &mdash; like the Jakarta workshops in November 2026 &mdash; and in-house trainings for a single company, university or institution.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.2.q">How much does it cost?</summary>
+            <p data-i18n="faq.2.a">It depends on the program, group size, location and language. Send us your request and you get a quote. For reference, the open Jakarta editions cost IDR 100.000 (Academia), IDR 500.000 (full day) and IDR 1.500.000 (Executive) per person.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.3.q">Can the content be adapted to our industry?</summary>
+            <p data-i18n="faq.3.a">Yes &mdash; that is the default. Examples and exercises are chosen to match your domain, tools and level of experience.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.4.q">What do participants need?</summary>
+            <p data-i18n="faq.4.a">A laptop with an AI agent installed (OpenCode with free models, or Claude Code) and a reliable internet connection. The Developer program also needs JDK 21, Maven, Git and an IDE. We send a setup guide in advance.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.5.q">Is online training possible?</summary>
+            <p data-i18n="faq.5.a">Academia works well online. Developer and Executive are best on-site, where mentors can help at the laptop and groups can work together.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="contact" style="padding-top:0">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2 class="display-5" data-i18n="cta.title">AI or DIE. Your Choice.</h2>
+          <p class="lead" data-i18n="cta.lead">Bring the AI or DIE Academy to your team, university or event &mdash; tell us who should learn what, and we propose the right program.</p>
+          <a class="btn-brand" href="https://wa.me/6285121336927?text=Halo%20Mova%2C%20saya%20tertarik%20dengan%20AI%20or%20DIE%20Academy%3A%20" target="_blank" rel="noreferrer"><i class="bi bi-whatsapp"></i> <span data-i18n="cta.btn">Ask Mova on WhatsApp</span></a>
+          <p class="cta-note"><a href="https://www.linkedin.com/in/dr-lofi-dewanto-5812a012/" target="_blank" rel="noreferrer"><i class="bi bi-linkedin"></i> <span data-i18n="cta.li">Or contact Lofi on LinkedIn</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="brand" style="margin-bottom:0.75rem">AI <span>or</span> DIE Academy</p>
+          <p data-i18n="foot.tag">AI training by Dr. Lofi Dewanto</p>
+        </div>
+        <div>
+          <h2 data-i18n="nav.programs">Programs</h2>
+          <a href="#programs" data-i18n="f.acad.t">Academia</a>
+          <a href="#programs" data-i18n="f.full.t">Developer</a>
+          <a href="#programs" data-i18n="f.exec.t">Executive</a>
+        </div>
+        <div>
+          <h2 data-i18n="nav.series">Series</h2>
+          <a href="../" data-i18n="foot.home">AI or DIE homepage</a>
+          <a href="../workshop-jakarta/workshops-jakarta-2026-11/" data-i18n="foot.jkt">Workshops Jakarta</a>
+          <a href="../cv-lofi-dewanto.html" data-i18n="foot.cv">Career timeline</a>
+        </div>
+        <div>
+          <h2 data-i18n="foot.more">More</h2>
+          <a href="https://wa.me/6285121336927" target="_blank" rel="noreferrer">WhatsApp Mova</a>
+          <a href="https://sessionize.com/dewanto/" target="_blank" rel="noreferrer">Sessionize</a>
+          <a href="https://mova-intelligence.com" target="_blank" rel="noreferrer">Mova Intelligence</a>
+        </div>
+      </div>
+      <p style="margin-top:2rem">Copyright &copy; 2026 Dr. Lofi Dewanto &middot; AI or DIE Series</p>
+    </div>
+  </footer>
+
+  <script>
+    /* Indonesian and German strings; English is taken from the page itself. */
+    const I18N_ID = {
+      "meta.title": "AI or DIE Academy — Pelatihan AI oleh Dr. Lofi Dewanto",
+      "meta.description": "AI or DIE Academy: pelatihan AI oleh Dr. Lofi Dewanto untuk mahasiswa, developer dan pemimpin. Tiga format, in-house atau online, dalam Bahasa Indonesia, Inggris atau Jerman.",
+      "theme.light": "Terang",
+      "theme.dark": "Gelap",
+
+      "nav.programs": "Program",
+      "nav.modules": "Modul",
+      "nav.how": "Cara kerja",
+      "nav.faq": "FAQ",
+      "nav.series": "Seri",
+      "nav.request": "Minta pelatihan",
+
+      "hero.eyebrow": "AI or DIE Academy &middot; Dr. Lofi Dewanto",
+      "hero.pill.label": "Terbaru",
+      "hero.pill.text": "Jakarta, November 2026 &mdash; tiga format workshop dalam Bahasa Indonesia",
+      "hero.title": "Belajar AI.<br><span class=\"text-gradient\">Don&rsquo;t DIE.</span>",
+      "hero.lead": "Pelatihan AI praktis untuk mahasiswa, developer dan pemimpin &mdash; dari cara kerja LLM yang sesungguhnya, membangun agen AI sendiri, hingga roadmap AI untuk organisasi Anda.",
+      "hero.cta": "Lihat programnya",
+      "hero.link": "Minta pelatihan",
+      "chip.where": "In-house, terbuka atau online",
+      "chip.lang": "Bahasa Indonesia &middot; English &middot; Deutsch",
+      "chip.hands": "Praktik langsung di laptop sendiri",
+
+      "prog.title": "Satu Pesan. Tiga Program.",
+      "prog.lead": "Pesan yang sama, kedalaman berbeda &mdash; pilih sesuai peran dan waktu yang dimiliki tim Anda.",
+      "f.price": "Sesuai permintaan <span>/ in-house atau terbuka</span>",
+      "f.request": "Minta",
+      "f.example": "Edisi Jakarta",
+      "f.acad.t": "Akademia",
+      "f.acad.p": "Teori lebih dulu: cara kerja LLM dan agen AI yang sesungguhnya &mdash; dengan contoh praktik di laptop Anda sendiri.",
+      "f.acad.1": "3 jam &middot; setengah hari",
+      "f.acad.2": "Hingga 100 peserta",
+      "f.acad.3": "Mahasiswa, dosen dan peneliti",
+      "f.acad.4": "Penelusuran kode, tanpa wajib coding",
+      "f.full.t": "Developer",
+      "f.full.p": "Dari alasan hingga agen Anda sendiri: OpenCode dan Claude Code, keamanan agen, dan agen yang Anda bangun dengan Spring Boot dan Spring AI.",
+      "f.full.1": "1 hari &middot; sekitar 7 jam",
+      "f.full.2": "Hingga 50 peserta",
+      "f.full.3": "Developer, tech lead dan mahasiswa tingkat akhir",
+      "f.full.4": "Lab praktik dengan Java, beserta solusinya",
+      "f.exec.t": "Executive",
+      "f.exec.p": "Untuk pemimpin dan manajer: agen AI tanpa jargon, praktik pekerjaan manajerial, tata kelola &mdash; dan roadmap untuk organisasi Anda.",
+      "f.exec.1": "5 jam &middot; termasuk makan siang",
+      "f.exec.2": "Hingga 30 peserta",
+      "f.exec.3": "CEO, direktur, kepala divisi, manajer",
+      "f.exec.4": "Roadmap AI sendiri, dengan kerangka TOE",
+
+      "cmp.title": "Bandingkan Programnya",
+      "cmp.lead": "Setiap program dapat disesuaikan dengan industri, tools dan jadwal Anda.",
+      "cmp.dur": "Durasi",
+      "cmp.dur.a": "3 jam",
+      "cmp.dur.f": "1 hari",
+      "cmp.dur.e": "5 jam",
+      "cmp.seats": "Ukuran kelompok",
+      "cmp.seats.a": "hingga 100",
+      "cmp.seats.f": "hingga 50",
+      "cmp.seats.e": "hingga 30",
+      "cmp.mentors": "Mentor",
+      "cmp.mentors.a": "1 per 20",
+      "cmp.mentors.f": "1 per 10",
+      "cmp.mentors.e": "1 per 10",
+      "cmp.focus": "Fokus",
+      "cmp.focus.a": "Teori LLM dan agen, dengan contoh praktik",
+      "cmp.focus.f": "Lab praktik &mdash; bangun agen sendiri dengan Java",
+      "cmp.focus.e": "Strategi, tata kelola dan pekerjaan manajerial dengan agen",
+      "cmp.code": "Pemrograman",
+      "cmp.code.a": "Opsional &mdash; penelusuran kode",
+      "cmp.code.f": "Ya &mdash; Spring Boot &amp; Spring AI",
+      "cmp.code.e": "Tidak &mdash; hanya demo langsung",
+      "cmp.mode": "Penyelenggaraan",
+      "cmp.mode.a": "Tatap muka atau online",
+      "cmp.mode.f": "Tatap muka (online memungkinkan)",
+      "cmp.mode.e": "Tatap muka",
+      "cmp.take": "Yang Anda bawa pulang",
+      "cmp.take.a": "Pemahaman, repository contoh, sertifikat",
+      "cmp.take.f": "Agen sendiri, lab &amp; solusi, sertifikat",
+      "cmp.take.e": "AI roadmap canvas, template, sertifikat",
+
+      "mod.title": "Yang Anda Pelajari.",
+      "mod.lead": "Delapan modul, dikombinasikan per program &mdash; teori, demo langsung dan kode yang bisa Anda bawa pulang.",
+      "m.1.t": "AI or DIE",
+      "m.1.p": "Disrupted, Irrelevant, Extinct &mdash; atau AI-native. Dari RAD dan MDA ke low-code hingga agen AI, serta model kematangan sampai agentic AI.",
+      "m.2.t": "LLM, AGI &amp; agen",
+      "m.2.p": "Bagaimana LLM dibuat, anatomi sebuah agen &mdash; memori, RAG, tools, MCP &mdash; serta aplikasi vs. layanan vs. agen.",
+      "m.3.t": "Spec-driven development",
+      "m.3.p": "OpenCode dan Claude Code dari GitHub issue hingga fitur selesai: specify, plan, tasks, implement.",
+      "m.4.t": "Lebih dari kode",
+      "m.4.p": "Agen untuk presentasi, riset, dokumen dan analisis &mdash; pekerjaan pengetahuan sehari-hari dengan AI.",
+      "m.5.t": "Keamanan &amp; agen",
+      "m.5.p": "Agen dapat melakukan semua yang diizinkan baginya: hak akses, sandbox, secret, prompt injection, human in the loop dan perlindungan data (UU PDP).",
+      "m.6.t": "Agen sendiri dengan Java",
+      "m.6.p": "&ldquo;Chat as Code&rdquo; dengan Spring Boot dan Spring AI: <code>ChatClient</code>, memori, RAG, <code>@Tool</code> dan MCP.",
+      "m.7.t": "TOE &amp; roadmap AI",
+      "m.7.p": "Teknologi, organisasi, lingkungan: kerangka manajemen untuk mengadopsi AI &mdash; dan roadmap yang Anda susun untuk organisasi Anda sendiri.",
+      "m.8.t": "Masa depan pekerjaan",
+      "m.8.p": "Product builder, micro-team dan perubahan pola pikir &mdash; &ldquo;Don&rsquo;t DIE, or at least DIE Hard.&rdquo;",
+
+      "how.title": "Cara Kerjanya.",
+      "how.lead": "Dari pesan pertama hingga tindak lanjut &mdash; empat langkah.",
+      "how.step": "Langkah",
+      "how.1.t": "Hubungi kami",
+      "how.1.p": "Ceritakan siapa peserta Anda, berapa orang, dalam bahasa apa, dan apa yang harus mampu mereka lakukan setelahnya.",
+      "how.2.t": "Program disesuaikan",
+      "how.2.p": "Kami memilih program dan modul, lalu menyesuaikan contoh dengan industri Anda &mdash; dari asuransi dan energi hingga perpustakaan, perhotelan dan e-commerce.",
+      "how.3.t": "Pelatihan &mdash; praktik langsung",
+      "how.3.p": "Di lokasi Anda, di venue atau online. Peserta bekerja di laptop sendiri, didampingi mentor.",
+      "how.4.t": "Tindak lanjut",
+      "how.4.p": "Materi, lab dan solusi untuk disimpan, sertifikat keikutsertaan dan grup alumni untuk pertanyaan lanjutan.",
+
+      "rec.title": "Berbasis Praktik.",
+      "rec.lead": "Academy ini tumbuh dari seri AI or DIE &mdash; keynote, workshop dan agen AI yang telah diterapkan untuk bisnis nyata.",
+      "rec.m1": "tahun di software enterprise",
+      "rec.m2": "pustakawan dalam satu webinar AI",
+      "rec.m3": "workshop pertama di Jakarta",
+      "rec.m4": "bahasa pelatihan",
+      "rec.1.t": "Workshop AI or DIE Jakarta",
+      "rec.1.p": "Tiga format dalam Bahasa Indonesia &mdash; Akademia, workshop developer sehari penuh di Perpustakaan Nasional RI dan workshop Executive di Ascott Jakarta.",
+      "rec.1.more": "Semua format",
+      "rec.2.t": "Workshop Agen AI: Bagaimana Generative AI Mengubah Bisnis di Indonesia",
+      "rec.2.p": "Tiga jam bersama peserta dari bidang travel, perkebunan padi, perpustakaan, e-commerce, konstruksi dan manufaktur &mdash; AI sepanjang customer journey.",
+      "rec.3.date": "Jerman",
+      "rec.3.p": "Workshop in-house dalam Bahasa Jerman: dari GitHub Copilot hingga aplikasi berbasis LLM &mdash; dengan modul keamanan khusus untuk agen AI.",
+      "rec.3.sec": "Slide keamanan",
+      "rec.slides": "Slide",
+      "rec.4.p": "Setiap slide terhubung ke ChatGPT sehingga peserta dapat mengeksplorasi setiap topik secara interaktif.",
+
+      "same.title": "Selalu Termasuk.",
+      "same.lead": "Program mana pun yang Anda pilih, hal-hal ini sama.",
+      "same.1.t": "Trainer",
+      "same.1.p": "Dr. Lofi Dewanto &mdash; tiga dekade software enterprise, dari Java dan open source hingga agen AI.",
+      "same.2.t": "Laptop sendiri",
+      "same.2.p": "Dengan OpenCode (model gratis) atau Claude Code terinstal. Tidak perlu langganan berbayar untuk ikut.",
+      "same.3.t": "Bahasa Anda",
+      "same.3.p": "Dalam Bahasa Indonesia, Inggris atau Jerman &mdash; termasuk slide dan materi.",
+      "same.4.t": "Keamanan &amp; tanggung jawab",
+      "same.4.p": "Agen dapat melakukan semua yang diizinkan baginya &mdash; setiap program membahas cara tetap memegang kendali.",
+      "same.5.t": "Sertifikat &amp; grup alumni",
+      "same.5.p": "Sertifikat keikutsertaan dan grup alumni untuk pertanyaan lanjutan.",
+      "same.6.t": "Kasus nyata",
+      "same.6.p": "Berdasarkan agen AI yang diterapkan Mova Intelligence &mdash; restoran, rumah sakit, e-commerce dan travel.",
+
+      "faq.title": "Tanya &amp; Jawab",
+      "faq.1.q": "Apakah pelatihan terbuka untuk umum atau in-house?",
+      "faq.1.a": "Keduanya. Kami menyelenggarakan edisi terbuka &mdash; seperti workshop Jakarta pada November 2026 &mdash; dan pelatihan in-house untuk satu perusahaan, universitas atau institusi.",
+      "faq.2.q": "Berapa biayanya?",
+      "faq.2.a": "Tergantung program, ukuran kelompok, lokasi dan bahasa. Kirimkan permintaan Anda dan Anda akan menerima penawaran. Sebagai acuan, edisi terbuka di Jakarta: IDR 100.000 (Akademia), IDR 500.000 (sehari penuh) dan IDR 1.500.000 (Executive) per orang.",
+      "faq.3.q": "Apakah materi dapat disesuaikan dengan industri kami?",
+      "faq.3.a": "Ya &mdash; itu standarnya. Contoh dan latihan dipilih sesuai domain, tools dan tingkat pengalaman Anda.",
+      "faq.4.q": "Apa yang dibutuhkan peserta?",
+      "faq.4.a": "Laptop dengan agen AI terinstal (OpenCode dengan model gratis, atau Claude Code) dan koneksi internet yang stabil. Program Developer juga membutuhkan JDK 21, Maven, Git dan IDE. Panduan instalasi kami kirim sebelumnya.",
+      "faq.5.q": "Apakah pelatihan online memungkinkan?",
+      "faq.5.a": "Akademia berjalan baik secara online. Developer dan Executive paling baik tatap muka, agar mentor dapat membantu langsung di laptop dan kelompok dapat bekerja sama.",
+
+      "cta.title": "AI or DIE. Pilihan Anda.",
+      "cta.lead": "Hadirkan AI or DIE Academy ke tim, universitas atau acara Anda &mdash; ceritakan siapa yang perlu belajar apa, dan kami usulkan program yang tepat.",
+      "cta.btn": "Tanya Mova via WhatsApp",
+      "cta.li": "Atau hubungi Lofi via LinkedIn",
+
+      "foot.tag": "Pelatihan AI oleh Dr. Lofi Dewanto",
+      "foot.home": "Beranda AI or DIE",
+      "foot.jkt": "Workshop Jakarta",
+      "foot.cv": "Perjalanan karier",
+      "foot.more": "Lainnya"
+    };
+
+    const I18N_DE = {
+      "meta.title": "AI or DIE Academy — KI-Trainings von Dr. Lofi Dewanto",
+      "meta.description": "AI or DIE Academy: KI-Trainings von Dr. Lofi Dewanto für Studierende, Entwicklungsteams und Führungskräfte. Drei Formate, inhouse oder online, auf Deutsch, Englisch oder Bahasa Indonesia.",
+      "theme.light": "Hell",
+      "theme.dark": "Dunkel",
+
+      "nav.programs": "Programme",
+      "nav.modules": "Module",
+      "nav.how": "Ablauf",
+      "nav.faq": "FAQ",
+      "nav.series": "Reihe",
+      "nav.request": "Training anfragen",
+
+      "hero.eyebrow": "AI or DIE Academy &middot; Dr. Lofi Dewanto",
+      "hero.pill.label": "Aktuell",
+      "hero.pill.text": "Jakarta, November 2026 &mdash; drei Workshop-Formate auf Bahasa Indonesia",
+      "hero.title": "KI lernen.<br><span class=\"text-gradient\">Don&rsquo;t DIE.</span>",
+      "hero.lead": "Praxisnahe KI-Trainings für Studierende, Entwicklungsteams und Führungskräfte &mdash; von der Funktionsweise von LLMs über eigene KI-Agenten bis zur KI-Roadmap für Ihre Organisation.",
+      "hero.cta": "Programme ansehen",
+      "hero.link": "Training anfragen",
+      "chip.where": "Inhouse, offen oder online",
+      "chip.lang": "Deutsch &middot; English &middot; Bahasa Indonesia",
+      "chip.hands": "Praxis auf dem eigenen Laptop",
+
+      "prog.title": "Eine Botschaft. Drei Programme.",
+      "prog.lead": "Dieselbe Botschaft, unterschiedliche Tiefe &mdash; wählen Sie nach Rolle und verfügbarer Zeit Ihres Teams.",
+      "f.price": "Auf Anfrage <span>/ inhouse oder offen</span>",
+      "f.request": "Anfragen",
+      "f.example": "Jakarta-Edition",
+      "f.acad.t": "Academia",
+      "f.acad.p": "Theorie zuerst: wie LLMs und KI-Agenten wirklich funktionieren &mdash; mit Praxisbeispielen auf dem eigenen Laptop.",
+      "f.acad.1": "3 Stunden &middot; halber Tag",
+      "f.acad.2": "Bis zu 100 Teilnehmende",
+      "f.acad.3": "Studierende, Lehrende und Forschende",
+      "f.acad.4": "Code-Walkthrough, Programmieren optional",
+      "f.full.t": "Developer",
+      "f.full.p": "Vom Warum zum eigenen Agenten: OpenCode und Claude Code, Agenten-Security und ein Agent, den Sie mit Spring Boot und Spring AI bauen.",
+      "f.full.1": "1 Tag &middot; ca. 7 Stunden",
+      "f.full.2": "Bis zu 50 Teilnehmende",
+      "f.full.3": "Entwicklerinnen und Entwickler, Tech Leads, Studierende im Abschluss",
+      "f.full.4": "Praxis-Labs in Java, mit Lösungen",
+      "f.exec.t": "Executive",
+      "f.exec.p": "Für Führungskräfte: KI-Agenten ohne Fachjargon, praktische Managementarbeit, Governance &mdash; und eine Roadmap für Ihre Organisation.",
+      "f.exec.1": "5 Stunden &middot; inkl. Mittagessen",
+      "f.exec.2": "Bis zu 30 Teilnehmende",
+      "f.exec.3": "Geschäftsführung, Bereichs- und Abteilungsleitung, Management",
+      "f.exec.4": "Eigene KI-Roadmap mit dem TOE-Framework",
+
+      "cmp.title": "Die Programme im Vergleich",
+      "cmp.lead": "Jedes Programm lässt sich an Ihre Branche, Ihre Tools und Ihren Zeitplan anpassen.",
+      "cmp.dur": "Dauer",
+      "cmp.dur.a": "3 Stunden",
+      "cmp.dur.f": "1 Tag",
+      "cmp.dur.e": "5 Stunden",
+      "cmp.seats": "Gruppengröße",
+      "cmp.seats.a": "bis 100",
+      "cmp.seats.f": "bis 50",
+      "cmp.seats.e": "bis 30",
+      "cmp.mentors": "Mentoring",
+      "cmp.mentors.a": "1 pro 20",
+      "cmp.mentors.f": "1 pro 10",
+      "cmp.mentors.e": "1 pro 10",
+      "cmp.focus": "Fokus",
+      "cmp.focus.a": "Theorie von LLMs und Agenten, mit Praxisbeispielen",
+      "cmp.focus.f": "Praxis-Labs &mdash; eigener Agent in Java",
+      "cmp.focus.e": "Strategie, Governance und Managementarbeit mit Agenten",
+      "cmp.code": "Programmieren",
+      "cmp.code.a": "Optional &mdash; Code-Walkthrough",
+      "cmp.code.f": "Ja &mdash; Spring Boot &amp; Spring AI",
+      "cmp.code.e": "Nein &mdash; nur Live-Demo",
+      "cmp.mode": "Durchführung",
+      "cmp.mode.a": "Vor Ort oder online",
+      "cmp.mode.f": "Vor Ort (online möglich)",
+      "cmp.mode.e": "Vor Ort",
+      "cmp.take": "Sie nehmen mit",
+      "cmp.take.a": "Verständnis, Beispiel-Repository, Zertifikat",
+      "cmp.take.f": "Eigener Agent, Labs &amp; Lösungen, Zertifikat",
+      "cmp.take.e": "KI-Roadmap-Canvas, Vorlagen, Zertifikat",
+
+      "mod.title": "Was Sie lernen.",
+      "mod.lead": "Acht Module, je Programm kombiniert &mdash; Theorie, Live-Demos und Code zum Mitnehmen.",
+      "m.1.t": "AI or DIE",
+      "m.1.p": "Disrupted, Irrelevant, Extinct &mdash; oder AI-native. Von RAD und MDA über Low-Code zu KI-Agenten, und das Reifegradmodell bis Agentic AI.",
+      "m.2.t": "LLMs, AGI &amp; Agenten",
+      "m.2.p": "Wie ein LLM entsteht, die Anatomie eines Agenten &mdash; Memory, RAG, Tools, MCP &mdash; und Apps vs. Services vs. Agenten.",
+      "m.3.t": "Spec-Driven Development",
+      "m.3.p": "OpenCode und Claude Code vom GitHub-Issue bis zum fertigen Feature: specify, plan, tasks, implement.",
+      "m.4.t": "Mehr als Code",
+      "m.4.p": "Agenten für Präsentationen, Recherche, Dokumente und Analysen &mdash; alltägliche Wissensarbeit mit KI.",
+      "m.5.t": "Security &amp; Agenten",
+      "m.5.p": "Ein Agent kann alles, was er darf: Rechte, Sandboxes, Secrets, Prompt Injection, Human in the Loop und Datenschutz.",
+      "m.6.t": "Eigener Agent in Java",
+      "m.6.p": "&bdquo;Chat as Code&ldquo; mit Spring Boot und Spring AI: <code>ChatClient</code>, Memory, RAG, <code>@Tool</code> und MCP.",
+      "m.7.t": "TOE &amp; KI-Roadmap",
+      "m.7.p": "Technologie, Organisation, Umfeld: eine Management-Perspektive für die KI-Einführung &mdash; und eine Roadmap für Ihre eigene Organisation.",
+      "m.8.t": "Die Zukunft der Arbeit",
+      "m.8.p": "Product Builder, Micro-Teams und der Wandel im Denken &mdash; &bdquo;Don&rsquo;t DIE, or at least DIE Hard.&ldquo;",
+
+      "how.title": "So funktioniert&rsquo;s.",
+      "how.lead": "Von der ersten Nachricht bis zum Follow-up &mdash; vier Schritte.",
+      "how.step": "Schritt",
+      "how.1.t": "Sprechen Sie uns an",
+      "how.1.p": "Wer nimmt teil, wie viele, in welcher Sprache &mdash; und was sollen die Teilnehmenden danach können?",
+      "how.2.t": "Programm zuschneiden",
+      "how.2.p": "Wir wählen Programm und Module und passen die Beispiele an Ihre Branche an &mdash; von Versicherung und Energie bis zu Bibliotheken, Hotellerie und E-Commerce.",
+      "how.3.t": "Trainieren &mdash; praxisnah",
+      "how.3.p": "Bei Ihnen vor Ort, in einer Location oder online. Die Teilnehmenden arbeiten auf dem eigenen Laptop, begleitet von Mentoren.",
+      "how.4.t": "Nachbereitung",
+      "how.4.p": "Materialien, Labs und Lösungen zum Behalten, ein Teilnahmezertifikat und eine Alumni-Gruppe für Rückfragen.",
+
+      "rec.title": "Aus der Praxis.",
+      "rec.lead": "Die Academy wächst aus der Reihe AI or DIE &mdash; Keynotes, Workshops und KI-Agenten, die für echte Unternehmen gebaut wurden.",
+      "rec.m1": "Jahre Enterprise-Software",
+      "rec.m2": "Bibliothekarinnen und Bibliothekare in einem KI-Webinar",
+      "rec.m3": "erster Workshop in Jakarta",
+      "rec.m4": "Trainingssprachen",
+      "rec.1.t": "AI or DIE Workshops Jakarta",
+      "rec.1.p": "Drei Formate auf Bahasa Indonesia &mdash; Academia, der ganztägige Developer-Workshop in der Perpustakaan Nasional RI und der Executive-Workshop im Ascott Jakarta.",
+      "rec.1.more": "Alle Formate",
+      "rec.2.t": "KI-Agenten-Workshop: Wie generative KI Unternehmen in Indonesien verändert",
+      "rec.2.p": "Drei Stunden mit Teilnehmenden aus Reisebranche, Reisanbau, Bibliotheken, E-Commerce, Bauwesen und Fertigung &mdash; KI entlang der Customer Journey.",
+      "rec.3.date": "Deutschland",
+      "rec.3.p": "Inhouse-Workshop auf Deutsch: von GitHub Copilot bis zu LLM-basierten Anwendungen &mdash; mit eigenem Security-Modul zu KI-Agenten.",
+      "rec.3.sec": "Security-Folien",
+      "rec.slides": "Folien",
+      "rec.4.p": "Jede Folie war mit ChatGPT verknüpft, sodass die Teilnehmenden jedes Thema interaktiv erkunden konnten.",
+
+      "same.title": "Immer dabei.",
+      "same.lead": "Egal welches Programm Sie wählen &mdash; das ist immer gleich.",
+      "same.1.t": "Der Trainer",
+      "same.1.p": "Dr. Lofi Dewanto &mdash; drei Jahrzehnte Enterprise-Software, von Java und Open Source bis zu KI-Agenten.",
+      "same.2.t": "Der eigene Laptop",
+      "same.2.p": "Mit OpenCode (kostenlose Modelle) oder Claude Code. Für die Teilnahme ist kein bezahltes Abo nötig.",
+      "same.3.t": "Ihre Sprache",
+      "same.3.p": "Auf Deutsch, Englisch oder Bahasa Indonesia &mdash; inklusive Folien und Materialien.",
+      "same.4.t": "Security &amp; Verantwortung",
+      "same.4.p": "Ein Agent kann alles, was er darf &mdash; jedes Programm zeigt, wie Sie die Kontrolle behalten.",
+      "same.5.t": "Zertifikat &amp; Alumni-Gruppe",
+      "same.5.p": "Ein Teilnahmezertifikat und eine Alumni-Gruppe für Rückfragen.",
+      "same.6.t": "Echte Fälle",
+      "same.6.p": "Basierend auf KI-Agenten, die Mova Intelligence umgesetzt hat &mdash; Restaurants, Krankenhäuser, E-Commerce und Reisen.",
+
+      "faq.title": "Fragen &amp; Antworten",
+      "faq.1.q": "Sind die Trainings offen oder inhouse?",
+      "faq.1.a": "Beides. Es gibt offene Editionen &mdash; wie die Workshops in Jakarta im November 2026 &mdash; und Inhouse-Trainings für ein Unternehmen, eine Hochschule oder eine Institution.",
+      "faq.2.q": "Was kostet ein Training?",
+      "faq.2.a": "Das hängt von Programm, Gruppengröße, Ort und Sprache ab. Senden Sie uns Ihre Anfrage, und Sie erhalten ein Angebot. Zur Orientierung: Die offenen Jakarta-Editionen kosteten IDR 100.000 (Academia), IDR 500.000 (ganztägig) und IDR 1.500.000 (Executive) pro Person.",
+      "faq.3.q": "Lassen sich die Inhalte an unsere Branche anpassen?",
+      "faq.3.a": "Ja &mdash; das ist der Normalfall. Beispiele und Übungen werden passend zu Ihrer Domäne, Ihren Tools und Ihrem Erfahrungsstand gewählt.",
+      "faq.4.q": "Was brauchen die Teilnehmenden?",
+      "faq.4.a": "Einen Laptop mit installiertem KI-Agenten (OpenCode mit kostenlosen Modellen oder Claude Code) und stabiles Internet. Für das Developer-Programm zusätzlich JDK 21, Maven, Git und eine IDE. Eine Installationsanleitung kommt vorab.",
+      "faq.5.q": "Ist ein Online-Training möglich?",
+      "faq.5.a": "Academia funktioniert gut online. Developer und Executive wirken am besten vor Ort, wo Mentoren direkt am Laptop helfen und Gruppen zusammenarbeiten können.",
+
+      "cta.title": "AI or DIE. Ihre Wahl.",
+      "cta.lead": "Holen Sie die AI or DIE Academy in Ihr Team, Ihre Hochschule oder auf Ihr Event &mdash; sagen Sie uns, wer was lernen soll, und wir schlagen das passende Programm vor.",
+      "cta.btn": "Mova per WhatsApp fragen",
+      "cta.li": "Oder Lofi über LinkedIn kontaktieren",
+
+      "foot.tag": "KI-Trainings von Dr. Lofi Dewanto",
+      "foot.home": "AI or DIE Startseite",
+      "foot.jkt": "Workshops Jakarta",
+      "foot.cv": "Karriereverlauf",
+      "foot.more": "Mehr"
+    };
+
+    const I18N = { id: I18N_ID, de: I18N_DE };
+
+    (() => {
+      const root = document.documentElement;
+      const nodes = document.querySelectorAll("[data-i18n]");
+      const metaDesc = document.querySelector('meta[name="description"]');
+      const english = {
+        "meta.title": document.title,
+        "meta.description": metaDesc.content,
+        "theme.light": "Light",
+        "theme.dark": "Dark"
+      };
+      nodes.forEach((el) => { english[el.dataset.i18n] = el.innerHTML; });
+
+      let lang = "en";
+      const t = (key) => (I18N[lang] && I18N[lang][key]) || english[key];
+
+      /* ── Theme ── */
+      const icon = document.querySelector("[data-theme-icon]");
+      const label = document.querySelector("[data-theme-label]");
+      const renderTheme = () => {
+        const dark = root.getAttribute("data-theme") === "dark";
+        icon.className = dark ? "bi bi-moon-stars-fill" : "bi bi-sun-fill";
+        label.textContent = t(dark ? "theme.dark" : "theme.light");
+      };
+      document.querySelector("[data-theme-toggle]").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("aiordie-theme", next); } catch (e) {}
+        renderTheme();
+      });
+
+      /* ── Language ── */
+      const setLang = (next, persist) => {
+        lang = I18N[next] ? next : "en";
+        root.lang = lang;
+        document.title = t("meta.title");
+        metaDesc.content = t("meta.description");
+        nodes.forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
+        document.querySelectorAll("[data-lang]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        });
+        renderTheme();
+        if (persist) {
+          try { localStorage.setItem("aiordie-lang", lang); } catch (e) {}
+          const url = new URL(window.location.href);
+          url.searchParams.set("lang", lang);
+          try { history.replaceState(null, "", url); } catch (e) {}
+        }
+      };
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => setLang(btn.dataset.lang, true));
+      });
+
+      let initial = new URLSearchParams(window.location.search).get("lang");
+      if (!initial) { try { initial = localStorage.getItem("aiordie-lang"); } catch (e) {} }
+      if (!initial) initial = (navigator.language || "").toLowerCase().slice(0, 2);
+      setLang(initial, false);
+
+      /* ── Reveal on scroll ── */
+      const items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
