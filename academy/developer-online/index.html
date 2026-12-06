@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI or DIE Developer Online — Live Online Workshop</title>
+  <meta name="description" content="AI or DIE Developer Online: a 6-hour live online workshop &mdash; AI, LLMs and agents, OpenCode and Claude Code, agent security, and building your own agent with Spring Boot and Spring AI. Up to 50 participants.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI or DIE Developer Online — Live Online Workshop">
+  <meta property="og:description" content="A 6-hour live online workshop: AI agents, OpenCode and Claude Code, agent security, and your own agent with Spring Boot and Spring AI.">
+  <meta property="og:url" content="https://lofidewanto.github.io/ai-or-die/academy/developer-online/">
+  <meta property="og:image" content="https://lofidewanto.github.io/ai-or-die/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI or DIE — The AI or DIE Series by Dr. Lofi Dewanto">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script>
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem("aiordie-theme"); } catch (e) {}
+      if (!theme) theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <style>
+    /* ── Design tokens (Developer Online: orange) ── */
+    :root {
+      --brand: #c2410c;
+      --brand-strong: #b13a0a;
+      --brand-soft: rgba(194, 65, 12, 0.08);
+      --accent: #f59e0b;
+      --success: #29a745;
+      --bg: #fbfbfd;
+      --bg-secondary: #f5f5f7;
+      --bg-elevated-strong: #ffffff;
+      --bg-inverse: #1d1d1f;
+      --text: #1d1d1f;
+      --text-on-inverse: #f5f5f7;
+      --muted: #6e6e73;
+      --muted-strong: #515154;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-soft: rgba(0, 0, 0, 0.06);
+      --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.05);
+      --shadow-lg: 0 6px 24px rgba(0,0,0,0.06), 0 24px 60px rgba(0,0,0,0.08);
+      --nav-bg: rgba(251, 251, 253, 0.72);
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --radius-pill: 980px;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --brand: #ff9f0a;
+      --brand-strong: #ffb340;
+      --brand-soft: rgba(255, 159, 10, 0.14);
+      --accent: #ff6961;
+      --success: #34c759;
+      --bg: #000000;
+      --bg-secondary: #1d1d1f;
+      --bg-elevated-strong: #1d1d1f;
+      --bg-inverse: #1d1d1f;
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --muted-strong: #c7c7cc;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.5);
+      --shadow-lg: 0 12px 36px rgba(0,0,0,0.55), 0 30px 80px rgba(0,0,0,0.6);
+      --nav-bg: rgba(0, 0, 0, 0.72);
+      color-scheme: dark;
+    }
+
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: -0.003em;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    h1, h2, h3, h4 {
+      font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--text);
+    }
+    p { margin: 0; line-height: 1.55; }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { color: var(--brand-strong); text-decoration: underline; text-underline-offset: 3px; }
+    :target { scroll-margin-top: 64px; }
+
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 576px) { .container { padding: 0 24px; } }
+    .section { padding: 6rem 0; }
+    .section-heading { max-width: 48rem; margin-bottom: 3rem; }
+    .section-heading.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .display-2 { font-size: clamp(2.6rem, 6vw, 4.75rem); letter-spacing: -0.045em; line-height: 1.02; }
+    .display-5 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.035em; line-height: 1.05; }
+    .lead { font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.45; color: var(--muted-strong); margin-top: 1rem; }
+    .muted { color: var(--muted); }
+    .eyebrow { display: inline-block; color: var(--brand); font-size: 1.0625rem; font-weight: 500; margin-bottom: 0.75rem; }
+    .hero-eyebrow { color: var(--brand); font-size: clamp(1.0625rem, 1.6vw, 1.25rem); font-weight: 500; margin-bottom: 1rem; }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* ── Nav ── */
+    header { position: sticky; top: 0; z-index: 100; }
+    .navbar {
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; }
+    .brand { font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+    .brand:hover { color: var(--text); text-decoration: none; }
+    .brand span { color: var(--brand); }
+    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted-strong); font-size: 0.82rem; padding: 0.4rem 0.75rem; white-space: nowrap; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      height: 2rem; padding: 0 0.7rem;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: transparent; color: var(--muted-strong);
+      font: 500 0.78rem/1 inherit; cursor: pointer;
+    }
+    .theme-toggle:hover { color: var(--text); }
+    .navbar { position: relative; }
+    .nav-toggle {
+      display: none; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; padding: 0;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: transparent; color: var(--text); font-size: 1.15rem; cursor: pointer;
+    }
+    .nav-links .nav-cta-mobile { display: none; }
+    @media (max-width: 1180px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        padding: 0.5rem 16px 1rem; background: var(--bg);
+        border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg);
+        max-height: calc(100vh - 52px); overflow-y: auto;
+      }
+      .navbar.nav-open .nav-links { display: flex; }
+      .nav-links a { display: block; font-size: 1rem; padding: 0.85rem 0.25rem; color: var(--text); border-bottom: 1px solid var(--border-soft); }
+      .nav-links .nav-cta-mobile a { border-bottom: 0; margin-top: 0.9rem; text-align: center; color: #fff; }
+    }
+    @media (max-width: 560px) {
+      .nav-actions > .btn-brand { display: none; }
+      .nav-links .nav-cta-mobile { display: block; }
+    }
+
+    /* ── Buttons ── */
+    .btn-brand {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 44px; padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-pill); border: 0;
+      background: var(--brand); color: #fff;
+      font-size: 1.0625rem; letter-spacing: -0.012em;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-brand:hover { background: var(--brand-strong); color: #fff; text-decoration: none; }
+    .btn-brand:active { transform: scale(0.98); }
+    .btn-brand.sm { min-height: 0; padding: 0.35rem 0.95rem; font-size: 0.78rem; font-weight: 500; }
+    .link-cta { font-size: 1.0625rem; }
+    .link-cta::after { content: " ›"; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: calc(100svh - 52px);
+      display: flex; align-items: center;
+      padding: 4rem 0;
+      text-align: center;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(194, 65, 12, 0.07), transparent 70%), var(--bg);
+    }
+    :root[data-theme="dark"] .hero {
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 159, 10, 0.14), transparent 70%), var(--bg);
+    }
+    .hero-stage { max-width: 60rem; margin: 0 auto; }
+    .news-pill {
+      display: inline-flex; align-items: center; gap: 0.6rem; max-width: 100%;
+      padding: 0.35rem 1rem 0.35rem 0.4rem; margin-bottom: 2rem;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: var(--bg-elevated-strong); box-shadow: var(--shadow);
+      color: var(--text); font-size: 0.9375rem; text-align: left;
+    }
+    .news-pill:hover { border-color: var(--brand); color: var(--text); text-decoration: none; }
+    .news-pill .bi { color: var(--brand); }
+    .news-pill-label {
+      flex-shrink: 0; padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill); background: var(--brand); color: #fff;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .hero h1 { margin-bottom: 1.5rem; }
+    .hero-lead { font-size: clamp(1.1875rem, 1.85vw, 1.5rem); line-height: 1.35; color: var(--muted-strong); max-width: 44rem; margin: 0 auto; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.75rem; margin-top: 2rem; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 2.5rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.9rem; border-radius: var(--radius-pill);
+      background: var(--bg-secondary); border: 1px solid var(--border-soft);
+      color: var(--muted-strong); font-size: 0.875rem;
+    }
+    .chip .bi { color: var(--brand); }
+
+    /* ── Grid & cards ── */
+    .grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    .card {
+      height: 100%; padding: 2rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .card h3 { font-size: 1.1875rem; margin: 1.25rem 0 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.97rem; }
+    .icon-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 3rem; height: 3rem; border-radius: 50%;
+      background: var(--brand-soft); color: var(--brand); font-size: 1.25rem;
+    }
+    .tag-chip {
+      display: inline-flex; padding: 0.3rem 0.75rem; border-radius: var(--radius-pill);
+      background: var(--brand-soft); color: var(--brand);
+      font-size: 0.75rem; font-weight: 500;
+    }
+
+    /* ── Metrics ── */
+    .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; text-align: center; }
+    @media (min-width: 800px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
+    .metric strong {
+      display: block; font-family: "SF Pro Display", -apple-system, "Inter", sans-serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1;
+    }
+    .metric span { display: block; margin-top: 0.4rem; font-size: 0.9375rem; color: var(--muted); }
+
+    /* ── Agenda timeline ── */
+    .agenda { position: relative; max-width: 52rem; margin: 0 auto; }
+    .agenda::before {
+      content: ""; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--brand), var(--accent), transparent 95%); opacity: 0.5;
+    }
+    .step { position: relative; padding: 1.25rem 1.5rem 1.25rem 3.5rem; border-radius: var(--radius-lg); transition: background 0.2s; }
+    .step:hover { background: var(--bg-secondary); }
+    .step::before {
+      content: ""; position: absolute; left: 0.575rem; top: 1.6rem;
+      width: 1.15rem; height: 1.15rem; border-radius: 50%;
+      background: var(--bg); border: 2.5px solid var(--brand);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .step:hover::before { background: var(--brand); box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.15); }
+    .step.break::before { border-color: var(--muted); border-width: 2px; }
+    .step-time { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; color: var(--brand); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; margin-bottom: 0.3rem; }
+    .step.break .step-time { color: var(--muted); }
+    .step h3 { font-size: 1.15rem; }
+    .step p { color: var(--muted); font-size: 0.95rem; margin-top: 0.35rem; }
+
+    /* ── Lists ── */
+    .check-list { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+    .check-list li { display: flex; gap: 0.75rem; margin-bottom: 0.8rem; color: var(--muted-strong); font-size: 0.97rem; line-height: 1.45; }
+    .check-list li .bi { color: var(--success); margin-top: 0.15rem; flex-shrink: 0; }
+    .check-list.no li .bi { color: var(--muted); }
+
+    /* ── Pricing ── */
+    .price-card {
+      max-width: 34rem; margin: 0 auto; padding: 2.5rem;
+      background: var(--bg-elevated-strong);
+      border: 1px solid var(--border); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg); text-align: left;
+    }
+    .price { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.75rem 0 0.25rem; }
+    .price strong { font-family: "SF Pro Display", -apple-system, "Inter", sans-serif; font-size: clamp(2.5rem, 5vw, 3.25rem); font-weight: 600; letter-spacing: -0.04em; }
+    .price span { color: var(--muted); }
+
+    /* ── Speaker ── */
+    .speaker { display: grid; gap: 2rem; align-items: center; }
+    @media (min-width: 860px) { .speaker { grid-template-columns: 1fr 1.4fr; } }
+    .speaker-tile {
+      aspect-ratio: 1; border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem; color: #fff;
+    }
+    .speaker-tile .initials { font-family: "SF Pro Display", -apple-system, "Inter", sans-serif; font-size: clamp(4rem, 10vw, 7rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+    .speaker-tile p { opacity: 0.9; margin-top: 0.75rem; }
+    .pill-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .pill-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.35rem 0.85rem; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); color: var(--text);
+      font-size: 0.8125rem; font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); background: var(--brand); color: #fff; text-decoration: none; }
+
+    /* ── FAQ ── */
+    .faq { max-width: 48rem; margin: 0 auto; }
+    .faq details { border-bottom: 1px solid var(--border); padding: 1.25rem 0; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 1.0625rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--brand); font-weight: 400; font-size: 1.4rem; line-height: 1; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details p { color: var(--muted); margin-top: 0.75rem; }
+
+    /* ── CTA banner ── */
+    .cta-banner {
+      padding: 5rem 2.5rem; text-align: center;
+      background: var(--bg-inverse); color: var(--text-on-inverse);
+      border: 1px solid var(--border-soft); border-radius: var(--radius-xl);
+    }
+    .cta-banner h2 { color: var(--text-on-inverse); }
+    .cta-banner .lead { color: rgba(245, 245, 247, 0.78); max-width: 40rem; margin: 1.5rem auto 2rem; }
+    .cta-note { margin-top: 1.5rem; }
+    .cta-note a { color: #ff9f0a; font-size: 1rem; }
+    .cta-note a:hover { color: #ffb340; }
+    @media (max-width: 991px) { .section { padding: 4rem 0; } .cta-banner { padding: 3rem 1.5rem; border-radius: var(--radius-lg); } }
+
+    /* ── Footer ── */
+    footer { padding: 3rem 0 2rem; border-top: 1px solid var(--border-soft); background: var(--bg-secondary); font-size: 0.8125rem; color: var(--muted); }
+    .footer-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 760px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+    footer h2 { font-size: 0.875rem; margin-bottom: 0.75rem; }
+    footer a { display: block; color: var(--muted); line-height: 1.9; }
+    footer a:hover { color: var(--text); }
+
+    /* ── Reveal ── */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ── Language switch ── */
+    .lang-switch {
+      display: inline-flex; height: 2rem; padding: 2px;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+    }
+    .lang-switch button {
+      border: 0; border-radius: var(--radius-pill);
+      padding: 0 0.6rem; background: transparent; color: var(--muted-strong);
+      font: 500 0.75rem/1 inherit; letter-spacing: 0.02em; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-switch button:hover { color: var(--text); }
+    .lang-switch button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+    @media (max-width: 480px) {
+      .theme-toggle [data-theme-label] { display: none; }
+    }
+    /* Orange is light in dark mode: dark text on filled orange keeps contrast. */
+    :root[data-theme="dark"] .btn-brand,
+    :root[data-theme="dark"] .btn-brand:hover,
+    :root[data-theme="dark"] .lang-switch button[aria-pressed="true"],
+    :root[data-theme="dark"] .pill-link:hover { color: #1d1d1f; }
+    .hero-eyebrow .bi { margin-right: 0.35rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Primary">
+      <div class="container nav-inner">
+        <a class="brand" href="../../">AI <span>or</span> DIE</a>
+        <ul class="nav-links" id="site-nav-links">
+          <li><a href="#why" data-i18n="nav.why">Why</a></li>
+          <li><a href="#outcomes" data-i18n="nav.outcomes">What you build</a></li>
+          <li><a href="#agenda" data-i18n="nav.agenda">Agenda</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Booking</a></li>
+          <li><a href="#speaker" data-i18n="nav.speaker">Trainer</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          <li><a href="../#programs" data-i18n="nav.formats">All programs</a></li>
+        </ul>
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language / Bahasa / Sprache">
+            <button type="button" data-lang="en" aria-pressed="true" title="English">EN</button>
+            <button type="button" data-lang="id" aria-pressed="false" title="Bahasa Indonesia">ID</button>
+            <button type="button" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          </div>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" data-theme-icon></i><span data-theme-label>Light</span>
+          </button>
+          <a class="btn-brand sm" href="#register" data-i18n="nav.register">Request</a>
+          <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav-links">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-stage">
+          <p class="hero-eyebrow reveal"><i class="bi bi-camera-video"></i><span data-i18n="hero.eyebrow">AI or DIE Academy &middot; Developer Online</span></p>
+          <h1 class="display-2 reveal" data-i18n="hero.title">AI or DIE. Live Online.<br><span class="text-gradient">Your Choice.</span></h1>
+          <p class="hero-lead reveal" data-i18n="hero.lead">Understand AI, LLMs and agents, work with OpenCode and Claude Code &mdash; and build your own agent with Spring Boot and Spring AI. From wherever you are.</p>
+          <div class="hero-actions reveal">
+            <a class="btn-brand" href="#register" data-i18n="hero.cta">Request this workshop</a>
+            <a class="link-cta" href="#agenda" data-i18n="hero.link">See the agenda</a>
+          </div>
+          <div class="chips reveal">
+            <span class="chip"><i class="bi bi-camera-video"></i> <span data-i18n="chip.online">Online &mdash; live via video call</span></span>
+            <span class="chip"><i class="bi bi-hourglass-split"></i> <span data-i18n="chip.dur">6 hours</span></span>
+            <span class="chip"><i class="bi bi-people"></i> <span data-i18n="chip.seats">Max. 50 participants</span></span>
+            <span class="chip"><i class="bi bi-translate"></i> <span data-i18n="chip.lang">English &middot; Deutsch &middot; Bahasa Indonesia</span></span>
+            <span class="chip"><i class="bi bi-laptop"></i> <span data-i18n="chip.laptop">On your own laptop</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2 class="display-5" data-i18n="why.title">AI does not add features.<br>It changes how software is built.<br><span class="text-gradient">And it changes our lives as a whole.</span></h2>
+          <p class="lead" data-i18n="why.lead">Desktop to web. Monolith to cloud. Now: applications to agents. Teams that adapt thrive &mdash; teams that ignore it fall behind. That is the message of <em>AI or DIE</em>.</p>
+          <p class="muted" style="margin-top:0.75rem" data-i18n="why.text">This online workshop turns the keynote into practice: from the why, through the theory, to agents you use every day &mdash; and one you build yourself in Java. Same content as the on-site Developer program, compressed into six live hours.</p>
+        </div>
+        <div class="metrics reveal">
+          <div class="metric"><strong>6</strong><span data-i18n="metric.1">hours, theory &amp; hands-on</span></div>
+          <div class="metric"><strong>6</strong><span data-i18n="metric.2">sessions, from why to how</span></div>
+          <div class="metric"><strong>50</strong><span data-i18n="metric.3">seats &middot; 1 mentor per 10</span></div>
+          <div class="metric"><strong>1</strong><span data-i18n="metric.4">own agent &mdash; built by you</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcomes -->
+    <section class="section" id="outcomes" style="padding-top:0">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2 class="display-5" data-i18n="out.title">What You Will Learn</h2>
+          <p class="lead" data-i18n="out.lead">Six sessions, one goal: understand how AI agents work, use them safely in your daily work &mdash; and build your own agent in Java.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-lightning-charge"></i></span>
+            <h3 data-i18n="out.1.t">AI or DIE &mdash; why now</h3>
+            <p data-i18n="out.1.p">Disrupted, irrelevant, extinct &mdash; or AI-native. Technology, organisation and environment, and the path from digitalisation to agentic AI.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-cpu"></i></span>
+            <h3 data-i18n="out.2.t">AI, LLMs &amp; agents</h3>
+            <p data-i18n="out.2.p">How an LLM is made, why it is a &ldquo;clever parrot&rdquo;, and what turns it into an agent: memory, RAG, tools and MCP.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-terminal"></i></span>
+            <h3 data-i18n="out.3.t">Working with AI agents</h3>
+            <p data-i18n="out.3.p">OpenCode and Claude Code for spec-driven development &mdash; and far beyond code: presentations, stock analysis, research.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-shield-lock"></i></span>
+            <h3 data-i18n="out.4.t">Security &amp; agents</h3>
+            <p data-i18n="out.4.p">An agent can do everything you are allowed to do. Rights, sandboxes, secrets and prompt injection &mdash; how to stay in control.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-boxes"></i></span>
+            <h3 data-i18n="out.5.t">Your own agent with Spring AI</h3>
+            <p data-i18n="out.5.p">A concrete example, &ldquo;Warung Digital&rdquo;: a restaurant assistant built with Spring Boot, Spring AI, NVIDIA models, RAG and tools.</p>
+          </article>
+          <article class="card reveal">
+            <span class="icon-badge"><i class="bi bi-rocket-takeoff"></i></span>
+            <h3 data-i18n="out.6.t">The future of software work</h3>
+            <p data-i18n="out.6.p">From developer to &ldquo;product builder&rdquo;, micro-teams and a new mindset: describe the goal, let agents handle the how.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agenda -->
+    <section class="section" id="agenda" style="background:var(--bg-secondary)">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <h2 class="display-5" data-i18n="ag.title">The Workshop at a Glance</h2>
+          <p class="lead" data-i18n="ag.lead">Six live hours online, with short breaks &mdash; date and time are agreed with you.</p>
+        </div>
+        <div class="agenda">
+          <div class="step break reveal">
+            <div class="step-time" data-i18n="ag.0.k">Before we start</div>
+            <h3 data-i18n="ag.0.t">Join the call &amp; setup check</h3>
+            <p data-i18n="ag.0.p">Join the video call a few minutes early and check that OpenCode or Claude Code runs on your laptop. Mentors help in a breakout room if something is missing.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="ag.session">Session</span> <span class="tag-chip">01</span></div>
+            <h3 data-i18n="ag.1.t">Introduction: AI or DIE</h3>
+            <p data-i18n="ag.1.p">Disrupted. Irrelevant. Extinct. &mdash; or AI-native? Lessons from six months of building software with AI agents, the TOE framework (technology, organisation, environment), the maturity model from digitalisation to agentic AI, and how software development evolved: RAD &rarr; MDA &rarr; low-code &rarr; AI agents.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="ag.session">Session</span> <span class="tag-chip">02</span></div>
+            <h3 data-i18n="ag.2.t">Theory: AI, LLMs and agents</h3>
+            <p data-i18n="ag.2.p">What an LLM is and how it is trained, the road to AGI, the anatomy of an agent (LLM as brain, memory, RAG, tools, MCP), apps vs. services vs. agents, agentic AI with autonomy and multi-step planning &mdash; and today&rsquo;s agent landscape: Claude, OpenCode, Copilot, ChatGPT, Gemini, OpenClaw and more.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="ag.session">Session</span> <span class="tag-chip">03a</span></div>
+            <h3 data-i18n="ag.3.t">Software development with AI agents</h3>
+            <p data-i18n="ag.3.p">OpenCode and Claude Code in action. Spec-driven development: specify &rarr; plan &rarr; tasks &rarr; implement. Live demo: from a GitHub issue to a finished Spring Boot feature, built autonomously. IDE-centred vs. conversation-centred work.</p>
+          </div>
+          <div class="step break reveal">
+            <h3 data-i18n="ag.break1">Break</h3>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="ag.session">Session</span> <span class="tag-chip">03b</span></div>
+            <h3 data-i18n="ag.4.t">Beyond code: agents for everyday work</h3>
+            <p data-i18n="ag.4.p">Hands-on: let an agent create a presentation, analyse the stock market from public data, research a topic or automate documents. Pick your challenge and discover what else is possible. Stock analysis is for learning only &mdash; not investment advice.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="ag.session">Session</span> <span class="tag-chip">04</span></div>
+            <h3 data-i18n="ag.5.t">Security and agents: what matters</h3>
+            <p data-i18n="ag.5.p">Agent server vs. agent client: an agent can do everything you are allowed to do &mdash; delete data, install software, change systems. Least privilege, sandboxes (Docker, NVIDIA OpenShell), secrets and tokens, prompt injection, human in the loop, and data protection.</p>
+          </div>
+          <div class="step break reveal">
+            <h3 data-i18n="ag.break2">Short break</h3>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="ag.session">Session</span> <span class="tag-chip">05</span></div>
+            <h3 data-i18n="ag.6.t">Build your own agent with Spring Boot &amp; Spring AI</h3>
+            <p data-i18n="ag.6.p">Concrete example &ldquo;Warung Digital&rdquo;: a restaurant assistant that knows the menu, takes orders and books tables. <code>ChatClient</code>, conversation memory, RAG over menu and FAQ, <code>@Tool</code> methods and MCP &mdash; using NVIDIA models from build.nvidia.com (or Claude). Low-code vs. &ldquo;love-code&rdquo;.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-time"><span data-i18n="ag.session">Session</span> <span class="tag-chip">06</span></div>
+            <h3 data-i18n="ag.7.t">The future &amp; closing</h3>
+            <p data-i18n="ag.7.p">The &ldquo;product builder&rdquo; role and micro-teams, from imperative to descriptive thinking &mdash; &ldquo;Don&rsquo;t DIE, or at least DIE Hard.&rdquo; Q&amp;A, certificates and a group screenshot.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audience -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2 class="display-5" data-i18n="aud.title">Exclusive. Small. Committed.</h2>
+          <p class="lead" data-i18n="aud.lead">Online, but not anonymous: cameras on, hands on the keyboard.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card reveal">
+            <h3 style="margin-top:0" data-i18n="aud.yes">This is for you if you are&hellip;</h3>
+            <ul class="check-list">
+              <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="aud.yes.1">A software developer &mdash; Java preferred, any OOP language is fine</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="aud.yes.2">A tech lead or architect evaluating AI agents for your company</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="aud.yes.3">A final-year Informatics or Information Systems student</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="aud.yes.4">A distributed team that wants to learn together without travelling</span></li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin-top:0" data-i18n="aud.no">Probably not for you if&hellip;</h3>
+            <ul class="check-list no">
+              <li><i class="bi bi-dash-circle"></i> <span data-i18n="aud.no.1">You have never programmed and want to build the Spring AI agent alone</span></li>
+              <li><i class="bi bi-dash-circle"></i> <span data-i18n="aud.no.2">You are looking for a recorded lecture to watch later</span></li>
+              <li><i class="bi bi-dash-circle"></i> <span data-i18n="aud.no.3">You cannot join with your own laptop, OpenCode or Claude Code and a stable connection</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="section" id="pricing" style="background:var(--bg-secondary)">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <h2 class="display-5" data-i18n="price.title">One Workshop. Everything Included.</h2>
+          <p class="lead" data-i18n="price.lead">In-house for your team or as an open edition &mdash; you get a quote for your group.</p>
+        </div>
+        <div class="price-card reveal">
+          <span class="tag-chip" data-i18n="price.tag">Live online workshop &middot; 6 hours</span>
+          <div class="price"><strong data-i18n="price.amount">On request</strong><span data-i18n="price.per">/ online only</span></div>
+          <p class="muted" data-i18n="price.pre"><strong>Prerequisite:</strong> your own laptop with OpenCode (free OpenCode or NVIDIA models) or Claude Code (Claude models such as Opus) installed, a stable internet connection, a webcam and a microphone.</p>
+          <ul class="check-list">
+            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="price.1">Six live hours with the trainer and mentors in breakout rooms</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="price.2">Workshop repository with all labs and solutions</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="price.3">Slides, prompts and spec templates</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="price.4">Certificate of participation</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="price.5">Alumni group for follow-up questions</span></li>
+          </ul>
+          <a class="btn-brand" href="#register" style="width:100%;margin-top:1rem" data-i18n="price.cta">Request this workshop</a>
+          <p class="muted" style="font-size:0.8125rem;margin-top:0.75rem;text-align:center" data-i18n="price.pay">Tell us your group size, language and preferred dates &middot; max. 50 participants per edition</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speaker -->
+    <section class="section" id="speaker">
+      <div class="container">
+        <div class="speaker">
+          <div class="speaker-tile reveal">
+            <div class="initials">LD</div>
+            <p data-i18n="spk.roles">Java &amp; Open-Source Pioneer &middot; Enterprise Architect &middot; AI &amp; Agentic Systems Advocate</p>
+          </div>
+          <div class="reveal">
+            <p class="eyebrow" data-i18n="spk.eyebrow">Your trainer</p>
+            <h2 class="display-5">Dr. Lofi Dewanto</h2>
+            <p class="lead" data-i18n="spk.lead">Three decades at the leading edge of enterprise software &mdash; from Java and open source, through enterprise architecture and the cloud, to AI agents.</p>
+            <ul class="check-list">
+              <li><i class="bi bi-star-fill" style="color:var(--brand)"></i> <span data-i18n="spk.1">Founder of OpenUSS, one of Germany&rsquo;s earliest open-source e-learning platforms</span></li>
+              <li><i class="bi bi-star-fill" style="color:var(--brand)"></i> <span data-i18n="spk.2">Head of Sales Applications, Java Competence Center at DEVK Versicherungen</span></li>
+              <li><i class="bi bi-star-fill" style="color:var(--brand)"></i> <span data-i18n="spk.3">Speaker at JAX, JCON, JDConf, FrOSCon, Navigate &mdash; and Perpustakaan Nasional RI</span></li>
+              <li><i class="bi bi-star-fill" style="color:var(--brand)"></i> <span data-i18n="spk.4">Advisor to Mova Tech / Mova Intelligence on &ldquo;Chat as Code&rdquo; AI agents</span></li>
+            </ul>
+            <p class="muted" data-i18n="spk.co">Together with Irfin Afifudin &mdash; CEO/CTO of <a href="https://mova-intelligence.com/teams/" target="_blank" rel="noreferrer">Mova Intelligence</a>, over 20 years leading software development teams.</p>
+            <div class="pill-links">
+              <a class="pill-link" href="https://www.linkedin.com/in/dr-lofi-dewanto-5812a012/" target="_blank" rel="noreferrer"><i class="bi bi-linkedin"></i> LinkedIn</a>
+              <a class="pill-link" href="https://github.com/lofidewanto" target="_blank" rel="noreferrer"><i class="bi bi-github"></i> GitHub</a>
+              <a class="pill-link" href="https://lofidewanto.medium.com/" target="_blank" rel="noreferrer"><i class="bi bi-medium"></i> Medium</a>
+              <a class="pill-link" href="https://youtu.be/TU8Uts9LfiU" target="_blank" rel="noreferrer"><i class="bi bi-youtube"></i> <span data-i18n="spk.talk">Chat as Code talk</span></a>
+              <a class="pill-link" href="../../cv-lofi-dewanto-green-dark.html"><i class="bi bi-person-lines-fill"></i> <span data-i18n="spk.cv">Full career timeline</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real cases -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2 class="display-5" data-i18n="cases.title">Built on Real Cases</h2>
+          <p class="lead" data-i18n="cases.lead">The labs are based on conversational-AI agents delivered for businesses across industries.</p>
+        </div>
+        <div class="grid grid-4">
+          <article class="card reveal"><span class="icon-badge"><i class="bi bi-cup-hot"></i></span><h3 data-i18n="cases.1">Restaurant &amp; Food</h3><p>MakanChat</p></article>
+          <article class="card reveal"><span class="icon-badge"><i class="bi bi-hospital"></i></span><h3 data-i18n="cases.2">Healthcare</h3><p>Mandaya Hospital</p></article>
+          <article class="card reveal"><span class="icon-badge"><i class="bi bi-bag"></i></span><h3>eCommerce</h3><p>Galva &amp; Kaze Rice</p></article>
+          <article class="card reveal"><span class="icon-badge"><i class="bi bi-airplane"></i></span><h3 data-i18n="cases.4">Travel &amp; Tourism</h3><p>Goldenrama</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="background:var(--bg-secondary)">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <h2 class="display-5" data-i18n="faq.title">Questions</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary data-i18n="faq.1.q">What do I need to prepare?</summary>
+            <p data-i18n="faq.1.a">Your own laptop with an AI agent installed &mdash; <strong>OpenCode or Claude Code</strong>. This is a prerequisite for taking part. For Session 5 you also need JDK 21, Maven, Git and an IDE. Plus a stable internet connection, a webcam and a microphone. You receive the setup guide in advance.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.2.q">When does it take place?</summary>
+            <p data-i18n="faq.2.a">There is no fixed date. Each edition is scheduled on request &mdash; in-house for your team or as an open edition. The six hours can run on one day or be split over two half days.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.3.q">Do I need to know Java?</summary>
+            <p data-i18n="faq.3.a">Only for Session 5. Sessions 1&ndash;4 and 6 need no programming &mdash; and in Session 3 the agent does the coding. For Session 5, any object-oriented language background is enough, and a checkpoint branch lets you catch up.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.4.q">Do I need an API key or a paid AI subscription?</summary>
+            <p data-i18n="faq.4.a">No. Everything runs over the internet with free models: OpenCode brings its own free models (OpenCode Zen), and NVIDIA offers free models at build.nvidia.com &mdash; you only need a free account. The Spring AI lab uses the free NVIDIA models. If you have Claude Code, you can use Claude models such as Opus.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.5.q">How does hands-on work online?</summary>
+            <p data-i18n="faq.5.a">The trainer demonstrates live with screen sharing; for the labs, participants move into breakout rooms of about ten, each with a mentor who can look at your shared screen and help.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.6.q">Which language is the workshop in?</summary>
+            <p data-i18n="faq.6.a">English, German or Bahasa Indonesia &mdash; you choose per edition. This website is available in all three languages.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.7.q">How is it different from the on-site Developer program?</summary>
+            <p data-i18n="faq.7.a">The content is the same. On-site takes a full day of about seven hours with lunch and coffee breaks; online is compressed into six live hours with short breaks, and you join from wherever you are.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="register">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2 class="display-5" data-i18n="cta.title">AI or DIE. Your Choice.</h2>
+          <p class="lead" data-i18n="cta.lead">Spend six hours building the future instead of reading about it &mdash; from your desk. Tell us who should take part and we propose a date.</p>
+          <a class="btn-brand" href="https://wa.me/6285121336927?text=Halo%20Mova%2C%20saya%20tertarik%20dengan%20AI%20or%20DIE%20Developer%20Online%3A%20" target="_blank" rel="noreferrer"><i class="bi bi-whatsapp"></i> <span data-i18n="cta.btn">Ask Mova on WhatsApp</span></a>
+          <p class="cta-note"><a href="https://www.linkedin.com/in/dr-lofi-dewanto-5812a012/" target="_blank" rel="noreferrer"><i class="bi bi-linkedin"></i> <span data-i18n="cta.li">Or contact Lofi on LinkedIn</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="brand" style="margin-bottom:0.75rem">AI <span>or</span> DIE</p>
+          <p data-i18n="foot.tag">Developer Online &middot; live online workshop &middot; 6 hours</p>
+        </div>
+        <div>
+          <h2>Workshop</h2>
+          <a href="#outcomes" data-i18n="nav.outcomes">What you build</a>
+          <a href="#agenda" data-i18n="nav.agenda">Agenda</a>
+          <a href="#pricing" data-i18n="nav.pricing">Booking</a>
+          <a href="../#programs" data-i18n="nav.formats">All programs</a>
+        </div>
+        <div>
+          <h2 data-i18n="nav.speaker">Trainer</h2>
+          <a href="#speaker">Dr. Lofi Dewanto</a>
+          <a href="../../cv-lofi-dewanto-green-dark.html" data-i18n="foot.cv">Career timeline</a>
+          <a href="https://sessionize.com/dewanto/" target="_blank" rel="noreferrer">Sessionize</a>
+        </div>
+        <div>
+          <h2 data-i18n="foot.more">More</h2>
+          <a href="../" data-i18n="foot.academy">AI or DIE Academy</a>
+          <a href="#faq" data-i18n="nav.faq">FAQ</a>
+          <a href="https://wa.me/6285121336927?text=Halo%20Mova%2C%20saya%20tertarik%20dengan%20AI%20or%20DIE%20Developer%20Online%3A%20" target="_blank" rel="noreferrer">WhatsApp Mova</a>
+          <a href="https://mova-intelligence.com" target="_blank" rel="noreferrer">Mova Intelligence</a>
+        </div>
+      </div>
+      <p style="margin-top:2rem">Copyright &copy; 2026 Dr. Lofi Dewanto &middot; AI or DIE Series</p>
+    </div>
+  </footer>
+
+  <script>
+    /* Indonesian and German strings; English is taken from the page itself. */
+    const I18N_ID = {
+      "meta.title": "AI or DIE Developer Online — Workshop Live Online",
+      "meta.description": "AI or DIE Developer Online: workshop live online 6 jam &mdash; AI, LLM dan agen, OpenCode dan Claude Code, keamanan agen, serta membangun agen sendiri dengan Spring Boot dan Spring AI. Hingga 50 peserta.",
+      "theme.light": "Terang",
+      "theme.dark": "Gelap",
+
+      "nav.why": "Mengapa",
+      "nav.outcomes": "Yang Anda bangun",
+      "nav.agenda": "Agenda",
+      "nav.pricing": "Pemesanan",
+      "nav.speaker": "Trainer",
+      "nav.faq": "FAQ",
+      "nav.formats": "Semua program",
+      "nav.register": "Minta",
+
+      "hero.eyebrow": "AI or DIE Academy &middot; Developer Online",
+      "hero.title": "AI or DIE. Live Online.<br><span class=\"text-gradient\">Pilihan Anda.</span>",
+      "hero.lead": "Pahami AI, LLM dan agen, bekerja dengan OpenCode dan Claude Code &mdash; dan bangun agen Anda sendiri dengan Spring Boot dan Spring AI. Dari mana pun Anda berada.",
+      "hero.cta": "Minta workshop ini",
+      "hero.link": "Lihat agenda",
+      "chip.online": "Online &mdash; live via video call",
+      "chip.dur": "6 jam",
+      "chip.seats": "Maks. 50 peserta",
+      "chip.lang": "Bahasa Indonesia &middot; English &middot; Deutsch",
+      "chip.laptop": "Di laptop sendiri",
+
+      "why.title": "AI bukan sekadar fitur tambahan.<br>AI mengubah cara software dibangun.<br><span class=\"text-gradient\">Dan mengubah hidup kita secara keseluruhan.</span>",
+      "why.lead": "Dari desktop ke web. Dari monolit ke cloud. Kini: dari aplikasi ke agen. Tim yang beradaptasi akan berkembang &mdash; tim yang mengabaikannya akan tertinggal. Itulah pesan <em>AI or DIE</em>.",
+      "why.text": "Workshop online ini mengubah keynote menjadi praktik: dari alasan, melalui teori, hingga agen yang Anda gunakan setiap hari &mdash; dan satu agen yang Anda bangun sendiri dengan Java. Materi sama dengan program Developer tatap muka, dipadatkan menjadi enam jam live.",
+      "metric.1": "jam, teori &amp; praktik",
+      "metric.2": "sesi, dari alasan hingga praktik",
+      "metric.3": "kursi &middot; 1 mentor per 10",
+      "metric.4": "agen milik sendiri &mdash; buatan Anda",
+
+      "out.title": "Yang Akan Anda Pelajari",
+      "out.lead": "Enam sesi, satu tujuan: memahami cara kerja agen AI, menggunakannya dengan aman dalam pekerjaan sehari-hari &mdash; dan membangun agen Anda sendiri dengan Java.",
+      "out.1.t": "AI or DIE &mdash; mengapa sekarang",
+      "out.1.p": "Disrupted, irrelevant, extinct &mdash; atau AI-native. Teknologi, organisasi dan lingkungan, serta perjalanan dari digitalisasi menuju agentic AI.",
+      "out.2.t": "AI, LLM &amp; agen",
+      "out.2.p": "Bagaimana LLM dibuat, mengapa ia seperti &ldquo;burung beo yang pintar&rdquo;, dan apa yang menjadikannya agen: memori, RAG, tools dan MCP.",
+      "out.3.t": "Bekerja dengan agen AI",
+      "out.3.p": "OpenCode dan Claude Code untuk spec-driven development &mdash; dan jauh melampaui kode: presentasi, analisis saham, riset.",
+      "out.4.t": "Keamanan &amp; agen",
+      "out.4.p": "Agen dapat melakukan semua yang boleh Anda lakukan. Hak akses, sandbox, secret dan prompt injection &mdash; cara tetap memegang kendali.",
+      "out.5.t": "Agen Anda sendiri dengan Spring AI",
+      "out.5.p": "Contoh konkret, &ldquo;Warung Digital&rdquo;: asisten restoran yang dibangun dengan Spring Boot, Spring AI, model NVIDIA, RAG dan tools.",
+      "out.6.t": "Masa depan pekerjaan software",
+      "out.6.p": "Dari developer menjadi &ldquo;product builder&rdquo;, micro-team dan pola pikir baru: tentukan tujuannya, biarkan agen mengurus caranya.",
+
+      "ag.title": "Sekilas Workshop",
+      "ag.lead": "Enam jam live online, dengan jeda singkat &mdash; tanggal dan waktu disepakati bersama Anda.",
+      "ag.session": "Sesi",
+      "ag.0.k": "Sebelum mulai",
+      "ag.0.t": "Bergabung ke call &amp; cek instalasi",
+      "ag.0.p": "Bergabunglah ke video call beberapa menit lebih awal dan pastikan OpenCode atau Claude Code berjalan di laptop Anda. Mentor membantu di breakout room jika ada yang kurang.",
+      "ag.1.t": "Pembukaan: AI or DIE",
+      "ag.1.p": "Disrupted. Irrelevant. Extinct. &mdash; atau AI-native? Pelajaran dari enam bulan membangun software dengan agen AI, kerangka TOE (teknologi, organisasi, lingkungan), model kematangan dari digitalisasi hingga agentic AI, dan evolusi pengembangan software: RAD &rarr; MDA &rarr; low-code &rarr; agen AI.",
+      "ag.2.t": "Teori: AI, LLM dan agen",
+      "ag.2.p": "Apa itu LLM dan bagaimana ia dilatih, jalan menuju AGI, anatomi sebuah agen (LLM sebagai otak, memori, RAG, tools, MCP), aplikasi vs. layanan vs. agen, agentic AI dengan otonomi dan perencanaan multi-langkah &mdash; serta lanskap agen saat ini: Claude, OpenCode, Copilot, ChatGPT, Gemini, OpenClaw dan lainnya.",
+      "ag.3.t": "Pengembangan software dengan agen AI",
+      "ag.3.p": "OpenCode dan Claude Code beraksi. Spec-driven development: specify &rarr; plan &rarr; tasks &rarr; implement. Demo langsung: dari GitHub issue menjadi fitur Spring Boot yang selesai, dibangun secara otonom. Kerja berbasis IDE vs. berbasis percakapan.",
+      "ag.break1": "Istirahat",
+      "ag.4.t": "Lebih dari kode: agen untuk pekerjaan sehari-hari",
+      "ag.4.p": "Praktik: minta agen membuat presentasi, menganalisis pasar saham dari data publik, meriset sebuah topik atau mengotomatiskan dokumen. Pilih tantangan Anda dan temukan kemungkinan lainnya. Analisis saham hanya untuk pembelajaran &mdash; bukan saran investasi.",
+      "ag.5.t": "Keamanan dan agen: apa yang penting",
+      "ag.5.p": "Agent server vs. agent client: agen dapat melakukan semua yang boleh Anda lakukan &mdash; menghapus data, menginstal software, mengubah sistem. Least privilege, sandbox (Docker, NVIDIA OpenShell), secret dan token, prompt injection, human in the loop, serta perlindungan data.",
+      "ag.break2": "Jeda singkat",
+      "ag.6.t": "Bangun agen Anda sendiri dengan Spring Boot &amp; Spring AI",
+      "ag.6.p": "Contoh konkret &ldquo;Warung Digital&rdquo;: asisten restoran yang mengenal menu, menerima pesanan dan memesan meja. <code>ChatClient</code>, memori percakapan, RAG untuk menu dan FAQ, method <code>@Tool</code> dan MCP &mdash; menggunakan model NVIDIA dari build.nvidia.com (atau Claude). Low-code vs. &ldquo;love-code&rdquo;.",
+      "ag.7.t": "Masa depan &amp; penutupan",
+      "ag.7.p": "Peran &ldquo;product builder&rdquo; dan micro-team, dari berpikir imperatif ke deskriptif &mdash; &ldquo;Don&rsquo;t DIE, or at least DIE Hard.&rdquo; Tanya jawab, sertifikat dan screenshot bersama.",
+
+      "aud.title": "Eksklusif. Kecil. Berkomitmen.",
+      "aud.lead": "Online, tapi tidak anonim: kamera menyala, tangan di keyboard.",
+      "aud.yes": "Workshop ini untuk Anda jika Anda&hellip;",
+      "aud.yes.1": "Software developer &mdash; diutamakan Java, bahasa OOP lain juga bisa",
+      "aud.yes.2": "Tech lead atau arsitek yang sedang mengevaluasi agen AI untuk perusahaan",
+      "aud.yes.3": "Mahasiswa tingkat akhir Informatika atau Sistem Informasi",
+      "aud.yes.4": "Tim yang tersebar dan ingin belajar bersama tanpa perlu bepergian",
+      "aud.no": "Mungkin bukan untuk Anda jika&hellip;",
+      "aud.no.1": "Anda belum pernah memprogram dan ingin membangun agen Spring AI sendirian",
+      "aud.no.2": "Anda mencari rekaman kuliah untuk ditonton nanti",
+      "aud.no.3": "Anda tidak dapat bergabung dengan laptop sendiri, OpenCode atau Claude Code dan koneksi yang stabil",
+
+      "price.title": "Satu Workshop. Semua Termasuk.",
+      "price.lead": "In-house untuk tim Anda atau sebagai edisi terbuka &mdash; Anda menerima penawaran sesuai kelompok Anda.",
+      "price.tag": "Workshop live online &middot; 6 jam",
+      "price.amount": "Sesuai permintaan",
+      "price.per": "/ hanya online",
+      "price.pre": "<strong>Prasyarat:</strong> laptop sendiri dengan OpenCode (model gratis OpenCode atau NVIDIA) atau Claude Code (model Claude seperti Opus) terinstal, koneksi internet yang stabil, webcam dan mikrofon.",
+      "price.1": "Enam jam live bersama trainer dan mentor di breakout room",
+      "price.2": "Repository workshop dengan semua lab dan solusi",
+      "price.3": "Slide, prompt dan template spesifikasi",
+      "price.4": "Sertifikat keikutsertaan",
+      "price.5": "Grup alumni untuk pertanyaan lanjutan",
+      "price.cta": "Minta workshop ini",
+      "price.pay": "Sampaikan jumlah peserta, bahasa dan tanggal yang Anda inginkan &middot; maks. 50 peserta per edisi",
+
+      "spk.roles": "Pionir Java &amp; Open Source &middot; Enterprise Architect &middot; Advokat AI &amp; Agentic Systems",
+      "spk.eyebrow": "Trainer Anda",
+      "spk.lead": "Tiga dekade di garis depan software enterprise &mdash; dari Java dan open source, arsitektur enterprise dan cloud, hingga agen AI.",
+      "spk.1": "Pendiri OpenUSS, salah satu platform e-learning open source pertama di Jerman",
+      "spk.2": "Head of Sales Applications, Java Competence Center di DEVK Versicherungen",
+      "spk.3": "Pembicara di JAX, JCON, JDConf, FrOSCon, Navigate &mdash; dan Perpustakaan Nasional RI",
+      "spk.4": "Advisor Mova Tech / Mova Intelligence untuk agen AI &ldquo;Chat as Code&rdquo;",
+      "spk.co": "Bersama Irfin Afifudin &mdash; CEO/CTO <a href=\"https://mova-intelligence.com/teams/\" target=\"_blank\" rel=\"noreferrer\">Mova Intelligence</a>, lebih dari 20 tahun memimpin tim pengembangan software.",
+      "spk.talk": "Talk Chat as Code",
+      "spk.cv": "Perjalanan karier lengkap",
+
+      "cases.title": "Berdasarkan Kasus Nyata",
+      "cases.lead": "Lab disusun berdasarkan agen AI percakapan yang telah diterapkan untuk bisnis dari berbagai industri.",
+      "cases.1": "Restoran &amp; Kuliner",
+      "cases.2": "Kesehatan",
+      "cases.4": "Travel &amp; Pariwisata",
+
+      "faq.title": "Pertanyaan",
+      "faq.1.q": "Apa yang perlu saya siapkan?",
+      "faq.1.a": "Laptop sendiri dengan agen AI terinstal &mdash; <strong>OpenCode atau Claude Code</strong>. Ini adalah prasyarat untuk mengikuti workshop. Untuk Sesi 5 Anda juga memerlukan JDK 21, Maven, Git dan sebuah IDE. Ditambah koneksi internet yang stabil, webcam dan mikrofon. Panduan instalasi kami kirim sebelumnya.",
+      "faq.2.q": "Kapan workshop diadakan?",
+      "faq.2.a": "Tidak ada tanggal tetap. Setiap edisi dijadwalkan sesuai permintaan &mdash; in-house untuk tim Anda atau sebagai edisi terbuka. Enam jam dapat berlangsung dalam satu hari atau dibagi menjadi dua kali setengah hari.",
+      "faq.3.q": "Apakah saya harus menguasai Java?",
+      "faq.3.a": "Hanya untuk Sesi 5. Sesi 1&ndash;4 dan 6 tidak memerlukan pemrograman &mdash; dan di Sesi 3 agenlah yang menulis kode. Untuk Sesi 5, latar belakang bahasa berorientasi objek apa pun sudah cukup, dan checkpoint branch membantu Anda menyusul.",
+      "faq.4.q": "Apakah saya perlu API key atau langganan AI berbayar?",
+      "faq.4.a": "Tidak. Semua berjalan melalui internet dengan model gratis: OpenCode punya model gratis sendiri (OpenCode Zen), dan NVIDIA menyediakan model gratis di build.nvidia.com &mdash; cukup dengan akun gratis. Lab Spring AI menggunakan model gratis NVIDIA. Jika Anda punya Claude Code, Anda dapat menggunakan model Claude seperti Opus.",
+      "faq.5.q": "Bagaimana praktik berjalan secara online?",
+      "faq.5.a": "Trainer melakukan demo langsung dengan berbagi layar; untuk lab, peserta masuk ke breakout room berisi sekitar sepuluh orang, masing-masing dengan mentor yang dapat melihat layar yang Anda bagikan dan membantu.",
+      "faq.6.q": "Workshop menggunakan bahasa apa?",
+      "faq.6.a": "Bahasa Indonesia, Inggris atau Jerman &mdash; Anda memilih per edisi. Website ini tersedia dalam ketiga bahasa tersebut.",
+      "faq.7.q": "Apa bedanya dengan program Developer tatap muka?",
+      "faq.7.a": "Materinya sama. Tatap muka berlangsung sehari penuh sekitar tujuh jam dengan makan siang dan rehat kopi; online dipadatkan menjadi enam jam live dengan jeda singkat, dan Anda bergabung dari mana pun Anda berada.",
+
+      "cta.title": "AI or DIE. Pilihan Anda.",
+      "cta.lead": "Luangkan enam jam untuk membangun masa depan, bukan hanya membacanya &mdash; dari meja Anda. Ceritakan siapa yang akan ikut, dan kami usulkan tanggalnya.",
+      "cta.btn": "Tanya Mova via WhatsApp",
+      "cta.li": "Atau hubungi Lofi via LinkedIn",
+
+      "foot.tag": "Developer Online &middot; workshop live online &middot; 6 jam",
+      "foot.cv": "Perjalanan karier",
+      "foot.more": "Lainnya",
+      "foot.academy": "AI or DIE Academy"
+    };
+
+    const I18N_DE = {
+      "meta.title": "AI or DIE Developer Online — Live-Online-Workshop",
+      "meta.description": "AI or DIE Developer Online: 6-stündiger Live-Online-Workshop &mdash; KI, LLMs und Agenten, OpenCode und Claude Code, Agenten-Security und ein eigener Agent mit Spring Boot und Spring AI. Bis zu 50 Teilnehmende.",
+      "theme.light": "Hell",
+      "theme.dark": "Dunkel",
+
+      "nav.why": "Warum",
+      "nav.outcomes": "Was Sie bauen",
+      "nav.agenda": "Agenda",
+      "nav.pricing": "Buchung",
+      "nav.speaker": "Trainer",
+      "nav.faq": "FAQ",
+      "nav.formats": "Alle Programme",
+      "nav.register": "Anfragen",
+
+      "hero.eyebrow": "AI or DIE Academy &middot; Developer Online",
+      "hero.title": "AI or DIE. Live online.<br><span class=\"text-gradient\">Ihre Wahl.</span>",
+      "hero.lead": "KI, LLMs und Agenten verstehen, mit OpenCode und Claude Code arbeiten &mdash; und Ihren eigenen Agenten mit Spring Boot und Spring AI bauen. Von überall aus.",
+      "hero.cta": "Workshop anfragen",
+      "hero.link": "Agenda ansehen",
+      "chip.online": "Online &mdash; live per Videocall",
+      "chip.dur": "6 Stunden",
+      "chip.seats": "Max. 50 Teilnehmende",
+      "chip.lang": "Deutsch &middot; English &middot; Bahasa Indonesia",
+      "chip.laptop": "Auf dem eigenen Laptop",
+
+      "why.title": "KI ergänzt keine Features.<br>KI verändert, wie Software entsteht.<br><span class=\"text-gradient\">Und sie verändert unser ganzes Leben.</span>",
+      "why.lead": "Vom Desktop ins Web. Vom Monolithen in die Cloud. Jetzt: von Anwendungen zu Agenten. Teams, die sich anpassen, wachsen &mdash; Teams, die es ignorieren, fallen zurück. Das ist die Botschaft von <em>AI or DIE</em>.",
+      "why.text": "Dieser Online-Workshop macht aus der Keynote Praxis: vom Warum über die Theorie bis zu Agenten, die Sie täglich nutzen &mdash; und einem, den Sie selbst in Java bauen. Gleiche Inhalte wie das Developer-Programm vor Ort, verdichtet auf sechs Live-Stunden.",
+      "metric.1": "Stunden, Theorie &amp; Praxis",
+      "metric.2": "Sessions, vom Warum zum Wie",
+      "metric.3": "Plätze &middot; 1 Mentor pro 10",
+      "metric.4": "eigener Agent &mdash; von Ihnen gebaut",
+
+      "out.title": "Was Sie lernen",
+      "out.lead": "Sechs Sessions, ein Ziel: verstehen, wie KI-Agenten funktionieren, sie sicher im Arbeitsalltag einsetzen &mdash; und einen eigenen Agenten in Java bauen.",
+      "out.1.t": "AI or DIE &mdash; warum jetzt",
+      "out.1.p": "Disrupted, irrelevant, extinct &mdash; oder AI-native. Technologie, Organisation und Umfeld, und der Weg von der Digitalisierung zu Agentic AI.",
+      "out.2.t": "KI, LLMs &amp; Agenten",
+      "out.2.p": "Wie ein LLM entsteht, warum es ein &bdquo;kluger Papagei&ldquo; ist, und was es zum Agenten macht: Memory, RAG, Tools und MCP.",
+      "out.3.t": "Arbeiten mit KI-Agenten",
+      "out.3.p": "OpenCode und Claude Code für Spec-Driven Development &mdash; und weit über Code hinaus: Präsentationen, Aktienanalyse, Recherche.",
+      "out.4.t": "Security &amp; Agenten",
+      "out.4.p": "Ein Agent kann alles, was Sie dürfen. Rechte, Sandboxes, Secrets und Prompt Injection &mdash; so behalten Sie die Kontrolle.",
+      "out.5.t": "Eigener Agent mit Spring AI",
+      "out.5.p": "Ein konkretes Beispiel, &bdquo;Warung Digital&ldquo;: ein Restaurant-Assistent mit Spring Boot, Spring AI, NVIDIA-Modellen, RAG und Tools.",
+      "out.6.t": "Die Zukunft der Softwarearbeit",
+      "out.6.p": "Vom Developer zum &bdquo;Product Builder&ldquo;, Micro-Teams und ein neues Denken: das Ziel beschreiben, das Wie den Agenten überlassen.",
+
+      "ag.title": "Der Workshop im Überblick",
+      "ag.lead": "Sechs Live-Stunden online, mit kurzen Pausen &mdash; Termin und Uhrzeit stimmen wir mit Ihnen ab.",
+      "ag.session": "Session",
+      "ag.0.k": "Vor dem Start",
+      "ag.0.t": "In den Call &amp; Setup-Check",
+      "ag.0.p": "Kommen Sie ein paar Minuten früher in den Videocall und prüfen Sie, ob OpenCode oder Claude Code auf Ihrem Laptop läuft. Mentoren helfen im Breakout-Room, falls etwas fehlt.",
+      "ag.1.t": "Einführung: AI or DIE",
+      "ag.1.p": "Disrupted. Irrelevant. Extinct. &mdash; oder AI-native? Erfahrungen aus sechs Monaten Softwareentwicklung mit KI-Agenten, das TOE-Framework (Technologie, Organisation, Umfeld), das Reifegradmodell von der Digitalisierung bis Agentic AI und die Entwicklung der Softwareentwicklung: RAD &rarr; MDA &rarr; Low-Code &rarr; KI-Agenten.",
+      "ag.2.t": "Theorie: KI, LLMs und Agenten",
+      "ag.2.p": "Was ein LLM ist und wie es trainiert wird, der Weg zu AGI, die Anatomie eines Agenten (LLM als Gehirn, Memory, RAG, Tools, MCP), Apps vs. Services vs. Agenten, Agentic AI mit Autonomie und mehrstufiger Planung &mdash; und die heutige Agenten-Landschaft: Claude, OpenCode, Copilot, ChatGPT, Gemini, OpenClaw und mehr.",
+      "ag.3.t": "Softwareentwicklung mit KI-Agenten",
+      "ag.3.p": "OpenCode und Claude Code in Aktion. Spec-Driven Development: specify &rarr; plan &rarr; tasks &rarr; implement. Live-Demo: vom GitHub-Issue zum fertigen Spring-Boot-Feature, autonom gebaut. IDE-zentriertes vs. gesprächszentriertes Arbeiten.",
+      "ag.break1": "Pause",
+      "ag.4.t": "Mehr als Code: Agenten für den Arbeitsalltag",
+      "ag.4.p": "Praxis: Lassen Sie einen Agenten eine Präsentation erstellen, den Aktienmarkt aus öffentlichen Daten analysieren, ein Thema recherchieren oder Dokumente automatisieren. Wählen Sie Ihre Challenge und entdecken Sie, was noch möglich ist. Die Aktienanalyse dient nur dem Lernen &mdash; keine Anlageberatung.",
+      "ag.5.t": "Security und Agenten: worauf es ankommt",
+      "ag.5.p": "Agent-Server vs. Agent-Client: Ein Agent kann alles, was Sie dürfen &mdash; Daten löschen, Software installieren, Systeme ändern. Least Privilege, Sandboxes (Docker, NVIDIA OpenShell), Secrets und Tokens, Prompt Injection, Human in the Loop und Datenschutz.",
+      "ag.break2": "Kurze Pause",
+      "ag.6.t": "Eigener Agent mit Spring Boot &amp; Spring AI",
+      "ag.6.p": "Konkretes Beispiel &bdquo;Warung Digital&ldquo;: ein Restaurant-Assistent, der die Speisekarte kennt, Bestellungen aufnimmt und Tische reserviert. <code>ChatClient</code>, Gesprächs-Memory, RAG über Speisekarte und FAQ, <code>@Tool</code>-Methoden und MCP &mdash; mit NVIDIA-Modellen von build.nvidia.com (oder Claude). Low-Code vs. &bdquo;Love-Code&ldquo;.",
+      "ag.7.t": "Die Zukunft &amp; Abschluss",
+      "ag.7.p": "Die Rolle &bdquo;Product Builder&ldquo; und Micro-Teams, vom imperativen zum deskriptiven Denken &mdash; &bdquo;Don&rsquo;t DIE, or at least DIE Hard.&ldquo; Q&amp;A, Zertifikate und ein gemeinsamer Screenshot.",
+
+      "aud.title": "Exklusiv. Klein. Verbindlich.",
+      "aud.lead": "Online, aber nicht anonym: Kamera an, Hände auf der Tastatur.",
+      "aud.yes": "Das ist für Sie, wenn Sie&hellip;",
+      "aud.yes.1": "Softwareentwicklerin oder -entwickler sind &mdash; Java bevorzugt, jede OOP-Sprache passt",
+      "aud.yes.2": "als Tech Lead oder Architekt KI-Agenten für Ihr Unternehmen bewerten",
+      "aud.yes.3": "Informatik oder Wirtschaftsinformatik im Abschlussjahr studieren",
+      "aud.yes.4": "in einem verteilten Team gemeinsam lernen wollen, ohne zu reisen",
+      "aud.no": "Eher nichts für Sie, wenn&hellip;",
+      "aud.no.1": "Sie noch nie programmiert haben und den Spring-AI-Agenten allein bauen wollen",
+      "aud.no.2": "Sie eine Aufzeichnung suchen, die Sie später ansehen",
+      "aud.no.3": "Sie nicht mit eigenem Laptop, OpenCode oder Claude Code und stabiler Verbindung teilnehmen können",
+
+      "price.title": "Ein Workshop. Alles inklusive.",
+      "price.lead": "Inhouse für Ihr Team oder als offene Edition &mdash; Sie erhalten ein Angebot für Ihre Gruppe.",
+      "price.tag": "Live-Online-Workshop &middot; 6 Stunden",
+      "price.amount": "Auf Anfrage",
+      "price.per": "/ nur online",
+      "price.pre": "<strong>Voraussetzung:</strong> eigener Laptop mit OpenCode (kostenlose OpenCode- oder NVIDIA-Modelle) oder Claude Code (Claude-Modelle wie Opus), stabile Internetverbindung, Webcam und Mikrofon.",
+      "price.1": "Sechs Live-Stunden mit Trainer und Mentoren in Breakout-Rooms",
+      "price.2": "Workshop-Repository mit allen Labs und Lösungen",
+      "price.3": "Folien, Prompts und Spec-Vorlagen",
+      "price.4": "Teilnahmezertifikat",
+      "price.5": "Alumni-Gruppe für Rückfragen",
+      "price.cta": "Workshop anfragen",
+      "price.pay": "Nennen Sie uns Gruppengröße, Sprache und Wunschtermine &middot; max. 50 Teilnehmende pro Edition",
+
+      "spk.roles": "Java- &amp; Open-Source-Pionier &middot; Enterprise Architect &middot; Fürsprecher für KI &amp; Agentic Systems",
+      "spk.eyebrow": "Ihr Trainer",
+      "spk.lead": "Drei Jahrzehnte an der Spitze der Enterprise-Software &mdash; von Java und Open Source über Enterprise-Architektur und Cloud bis zu KI-Agenten.",
+      "spk.1": "Gründer von OpenUSS, einer der frühesten Open-Source-E-Learning-Plattformen in Deutschland",
+      "spk.2": "Head of Sales Applications, Java Competence Center bei der DEVK Versicherungen",
+      "spk.3": "Speaker auf JAX, JCON, JDConf, FrOSCon, Navigate &mdash; und in der Perpustakaan Nasional RI",
+      "spk.4": "Berater von Mova Tech / Mova Intelligence für &bdquo;Chat as Code&ldquo;-KI-Agenten",
+      "spk.co": "Gemeinsam mit Irfin Afifudin &mdash; CEO/CTO von <a href=\"https://mova-intelligence.com/teams/\" target=\"_blank\" rel=\"noreferrer\">Mova Intelligence</a>, über 20 Jahre Erfahrung in der Leitung von Softwareentwicklungsteams.",
+      "spk.talk": "Chat-as-Code-Talk",
+      "spk.cv": "Vollständiger Karriereverlauf",
+
+      "cases.title": "Aus echten Projekten",
+      "cases.lead": "Die Labs basieren auf Conversational-AI-Agenten, die für Unternehmen verschiedener Branchen umgesetzt wurden.",
+      "cases.1": "Restaurant &amp; Gastronomie",
+      "cases.2": "Gesundheitswesen",
+      "cases.4": "Reisen &amp; Tourismus",
+
+      "faq.title": "Fragen",
+      "faq.1.q": "Was muss ich vorbereiten?",
+      "faq.1.a": "Einen eigenen Laptop mit installiertem KI-Agenten &mdash; <strong>OpenCode oder Claude Code</strong>. Das ist Voraussetzung für die Teilnahme. Für Session 5 brauchen Sie außerdem JDK 21, Maven, Git und eine IDE. Dazu eine stabile Internetverbindung, Webcam und Mikrofon. Die Installationsanleitung erhalten Sie vorab.",
+      "faq.2.q": "Wann findet der Workshop statt?",
+      "faq.2.a": "Es gibt keinen festen Termin. Jede Edition wird auf Anfrage geplant &mdash; inhouse für Ihr Team oder als offene Edition. Die sechs Stunden können an einem Tag stattfinden oder auf zwei halbe Tage verteilt werden.",
+      "faq.3.q": "Muss ich Java können?",
+      "faq.3.a": "Nur für Session 5. Die Sessions 1&ndash;4 und 6 kommen ohne Programmieren aus &mdash; und in Session 3 programmiert der Agent. Für Session 5 genügt Erfahrung mit einer beliebigen objektorientierten Sprache, und ein Checkpoint-Branch hilft beim Aufholen.",
+      "faq.4.q": "Brauche ich einen API-Key oder ein bezahltes KI-Abo?",
+      "faq.4.a": "Nein. Alles läuft über das Internet mit kostenlosen Modellen: OpenCode bringt eigene kostenlose Modelle mit (OpenCode Zen), und NVIDIA bietet kostenlose Modelle auf build.nvidia.com &mdash; Sie brauchen nur ein kostenloses Konto. Das Spring-AI-Lab nutzt die kostenlosen NVIDIA-Modelle. Mit Claude Code können Sie Claude-Modelle wie Opus nutzen.",
+      "faq.5.q": "Wie funktioniert Praxis online?",
+      "faq.5.a": "Der Trainer zeigt live per Bildschirmfreigabe; für die Labs gehen die Teilnehmenden in Breakout-Rooms mit etwa zehn Personen, jeweils mit einem Mentor, der sich Ihren geteilten Bildschirm ansehen und helfen kann.",
+      "faq.6.q": "In welcher Sprache findet der Workshop statt?",
+      "faq.6.a": "Auf Deutsch, Englisch oder Bahasa Indonesia &mdash; Sie wählen pro Edition. Diese Website gibt es in allen drei Sprachen.",
+      "faq.7.q": "Was ist der Unterschied zum Developer-Programm vor Ort?",
+      "faq.7.a": "Die Inhalte sind gleich. Vor Ort dauert es einen ganzen Tag mit rund sieben Stunden, Mittagessen und Kaffeepausen; online ist es auf sechs Live-Stunden mit kurzen Pausen verdichtet, und Sie nehmen von überall aus teil.",
+
+      "cta.title": "AI or DIE. Ihre Wahl.",
+      "cta.lead": "Sechs Stunden die Zukunft bauen, statt nur darüber zu lesen &mdash; vom eigenen Schreibtisch aus. Sagen Sie uns, wer teilnehmen soll, und wir schlagen einen Termin vor.",
+      "cta.btn": "Mova per WhatsApp fragen",
+      "cta.li": "Oder Lofi über LinkedIn kontaktieren",
+
+      "foot.tag": "Developer Online &middot; Live-Online-Workshop &middot; 6 Stunden",
+      "foot.cv": "Karriereverlauf",
+      "foot.more": "Mehr",
+      "foot.academy": "AI or DIE Academy"
+    };
+
+    const I18N = { id: I18N_ID, de: I18N_DE };
+
+    (() => {
+      const root = document.documentElement;
+      const nodes = document.querySelectorAll("[data-i18n]");
+      const metaDesc = document.querySelector('meta[name="description"]');
+      const english = {
+        "meta.title": document.title,
+        "meta.description": metaDesc.content,
+        "theme.light": "Light",
+        "theme.dark": "Dark"
+      };
+      nodes.forEach((el) => { english[el.dataset.i18n] = el.innerHTML; });
+
+      let lang = "en";
+      const t = (key) => (I18N[lang] && I18N[lang][key]) || english[key];
+
+      /* ── Theme ── */
+      const icon = document.querySelector("[data-theme-icon]");
+      const label = document.querySelector("[data-theme-label]");
+      const renderTheme = () => {
+        const dark = root.getAttribute("data-theme") === "dark";
+        icon.className = dark ? "bi bi-moon-stars-fill" : "bi bi-sun-fill";
+        label.textContent = t(dark ? "theme.dark" : "theme.light");
+      };
+      document.querySelector("[data-theme-toggle]").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("aiordie-theme", next); } catch (e) {}
+        renderTheme();
+      });
+
+      /* ── Language ── */
+      const setLang = (next, persist) => {
+        lang = I18N[next] ? next : "en";
+        root.lang = lang;
+        document.title = t("meta.title");
+        metaDesc.content = t("meta.description");
+        nodes.forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
+        document.querySelectorAll("[data-lang]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        });
+        renderTheme();
+        if (persist) {
+          try { localStorage.setItem("aiordie-lang", lang); } catch (e) {}
+          const url = new URL(window.location.href);
+          url.searchParams.set("lang", lang);
+          try { history.replaceState(null, "", url); } catch (e) {}
+        }
+      };
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => setLang(btn.dataset.lang, true));
+      });
+
+      let initial = new URLSearchParams(window.location.search).get("lang");
+      if (!initial) { try { initial = localStorage.getItem("aiordie-lang"); } catch (e) {} }
+      if (!initial) initial = (navigator.language || "").toLowerCase().slice(0, 2);
+      setLang(initial, false);
+
+      /* ── Reveal on scroll ── */
+      const items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach((el) => observer.observe(el));
+    })();
+  </script>
+  <script>
+    (() => {
+      const nav = document.querySelector(".navbar");
+      const btn = nav && nav.querySelector(".nav-toggle");
+      const links = nav && nav.querySelector(".nav-links");
+      if (!btn || !links) return;
+      const cta = nav.querySelector(".nav-actions > .btn-brand");
+      if (cta) {
+        const li = document.createElement("li");
+        li.className = "nav-cta-mobile";
+        li.appendChild(cta.cloneNode(true));
+        links.appendChild(li);
+      }
+      const icon = btn.querySelector("i");
+      const setOpen = (open) => {
+        nav.classList.toggle("nav-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        icon.className = open ? "bi bi-x-lg" : "bi bi-list";
+      };
+      btn.addEventListener("click", () => setOpen(!nav.classList.contains("nav-open")));
+      links.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+      document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setOpen(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+      window.addEventListener("resize", () => { if (getComputedStyle(btn).display === "none") setOpen(false); });
+    })();
+  </script>
+</body>
+</html>

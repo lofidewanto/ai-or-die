@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI or DIE Academy — AI Training by Dr. Lofi Dewanto &amp; Irfin Afifudin</title>
-  <meta name="description" content="AI or DIE Academy: AI training by Dr. Lofi Dewanto and Irfin Afifudin for students, developers and leaders. Three formats, in-house or online, in English, German or Bahasa Indonesia.">
+  <meta name="description" content="AI or DIE Academy: AI training by Dr. Lofi Dewanto and Irfin Afifudin for students, developers and leaders. Four formats, in-house or online, in English, German or Bahasa Indonesia.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI or DIE Academy — AI Training by Dr. Lofi Dewanto &amp; Irfin Afifudin">
-  <meta property="og:description" content="AI or DIE Academy: AI training by Dr. Lofi Dewanto and Irfin Afifudin for students, developers and leaders. Three formats, in-house or online, in English, German or Bahasa Indonesia.">
+  <meta property="og:description" content="AI or DIE Academy: AI training by Dr. Lofi Dewanto and Irfin Afifudin for students, developers and leaders. Four formats, in-house or online, in English, German or Bahasa Indonesia.">
   <meta property="og:url" content="https://lofidewanto.github.io/ai-or-die/academy/">
   <meta property="og:image" content="https://lofidewanto.github.io/ai-or-die/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -144,7 +144,31 @@
       font: 500 0.78rem/1 inherit; cursor: pointer;
     }
     .theme-toggle:hover { color: var(--text); }
-    @media (max-width: 860px) { .nav-links { display: none; } }
+    .navbar { position: relative; }
+    .nav-toggle {
+      display: none; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; padding: 0;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: transparent; color: var(--text); font-size: 1.15rem; cursor: pointer;
+    }
+    .nav-links .nav-cta-mobile { display: none; }
+    @media (max-width: 860px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        padding: 0.5rem 16px 1rem; background: var(--bg);
+        border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg);
+        max-height: calc(100vh - 52px); overflow-y: auto;
+      }
+      .navbar.nav-open .nav-links { display: flex; }
+      .nav-links a { display: block; font-size: 1rem; padding: 0.85rem 0.25rem; color: var(--text); border-bottom: 1px solid var(--border-soft); }
+      .nav-links .nav-cta-mobile a { border-bottom: 0; margin-top: 0.9rem; text-align: center; color: #fff; }
+    }
+    @media (max-width: 560px) {
+      .nav-actions > .btn-brand { display: none; }
+      .nav-links .nav-cta-mobile { display: block; }
+    }
 
     /* ── Buttons ── */
     .btn-brand {
@@ -354,9 +378,11 @@
     .fmt-full { --fmt: #0071e3; --fmt-soft: rgba(0, 113, 227, 0.08); }
     .fmt-acad { --fmt: #15803d; --fmt-soft: rgba(21, 128, 61, 0.08); }
     .fmt-exec { --fmt: #7c3aed; --fmt-soft: rgba(124, 58, 237, 0.08); }
+    .fmt-online { --fmt: #c2410c; --fmt-soft: rgba(194, 65, 12, 0.08); }
     :root[data-theme="dark"] .fmt-full { --fmt: #2997ff; --fmt-soft: rgba(41, 151, 255, 0.12); }
     :root[data-theme="dark"] .fmt-acad { --fmt: #22a447; --fmt-soft: rgba(34, 164, 71, 0.14); }
     :root[data-theme="dark"] .fmt-exec { --fmt: #8b5cf6; --fmt-soft: rgba(139, 92, 246, 0.14); }
+    :root[data-theme="dark"] .fmt-online { --fmt: #ff9f0a; --fmt-soft: rgba(255, 159, 10, 0.14); }
     .fmt-card { display: flex; flex-direction: column; border-top: 4px solid var(--fmt); }
     .fmt-card .icon-badge, .fmt-card .tag-chip { background: var(--fmt-soft); color: var(--fmt); }
     .fmt-card .check-list li .bi { color: var(--fmt); }
@@ -367,11 +393,11 @@
     .fmt-card .btn-brand:hover { background: var(--fmt); filter: brightness(1.08); }
     .fmt-card .link-cta { color: var(--fmt); font-size: 0.97rem; }
     .compare-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-elevated-strong); }
-    .compare { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: 0.9375rem; }
+    .compare { width: 100%; min-width: 48rem; border-collapse: collapse; font-size: 0.9375rem; }
     .compare th, .compare td { padding: 0.9rem 1.1rem; text-align: left; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
     .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
     .compare thead th { font-weight: 600; }
-    .compare thead th.fmt-full, .compare thead th.fmt-acad, .compare thead th.fmt-exec { color: var(--fmt); }
+    .compare thead th.fmt-full, .compare thead th.fmt-acad, .compare thead th.fmt-exec, .compare thead th.fmt-online { color: var(--fmt); }
     .compare tbody th { color: var(--muted); font-weight: 500; white-space: nowrap; }
     /* ── Academy ── */
     .mod-card { display: flex; flex-direction: column; }
@@ -395,7 +421,7 @@
     <nav class="navbar" aria-label="Primary">
       <div class="container nav-inner">
         <a class="brand" href="../">AI <span>or</span> DIE <span style="color:var(--muted-strong);font-weight:500">Academy</span></a>
-        <ul class="nav-links">
+        <ul class="nav-links" id="site-nav-links">
           <li><a href="#programs" data-i18n="nav.programs">Programs</a></li>
           <li><a href="#modules" data-i18n="nav.modules">Modules</a></li>
           <li><a href="#how" data-i18n="nav.how">How it works</a></li>
@@ -412,6 +438,9 @@
             <i class="bi bi-sun-fill" data-theme-icon></i><span data-theme-label>Light</span>
           </button>
           <a class="btn-brand sm" href="#contact" data-i18n="nav.request">Request training</a>
+          <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav-links">
+            <i class="bi bi-list"></i>
+          </button>
         </div>
       </div>
     </nav>
@@ -450,10 +479,10 @@
     <section class="section" id="programs" style="padding-top:0">
       <div class="container">
         <div class="section-heading center reveal">
-          <h2 class="display-5" data-i18n="prog.title">One Message. Three Programs.</h2>
+          <h2 class="display-5" data-i18n="prog.title">One Message. Four Programs.</h2>
           <p class="lead" data-i18n="prog.lead">Same message, different depth &mdash; choose by role and by how much time your team has.</p>
         </div>
-        <div class="grid grid-3">
+        <div class="grid grid-4">
           <article class="card fmt-card fmt-acad reveal">
             <span class="icon-badge"><i class="bi bi-mortarboard"></i></span>
             <h3 data-i18n="f.acad.t">Academia</h3>
@@ -484,6 +513,22 @@
             <div class="fmt-actions">
               <a class="btn-brand" href="#contact" data-i18n="f.request">Request</a>
               <a class="link-cta" href="../workshop-jakarta/workshop-jakarta-2026-11/" data-i18n="f.example">Jakarta edition</a>
+            </div>
+          </article>
+          <article class="card fmt-card fmt-online reveal">
+            <span class="icon-badge"><i class="bi bi-camera-video"></i></span>
+            <h3 data-i18n="f.online.t">Developer Online</h3>
+            <p data-i18n="f.online.p">The Developer program, live online: OpenCode and Claude Code, agent security, and an agent you build with Spring Boot and Spring AI.</p>
+            <p class="fmt-price" data-i18n="f.price.online">On request <span>/ online only</span></p>
+            <ul class="check-list">
+              <li><i class="bi bi-clock"></i> <span data-i18n="f.online.1">6 hours &middot; live online</span></li>
+              <li><i class="bi bi-people"></i> <span data-i18n="f.full.2">Up to 50 participants</span></li>
+              <li><i class="bi bi-person-check"></i> <span data-i18n="f.full.3">Developers, tech leads and final-year students</span></li>
+              <li><i class="bi bi-terminal"></i> <span data-i18n="f.full.4">Hands-on labs in Java, with solutions</span></li>
+            </ul>
+            <div class="fmt-actions">
+              <a class="btn-brand" href="#contact" data-i18n="f.request">Request</a>
+              <a class="link-cta" href="developer-online/" data-i18n="f.online.more">Details</a>
             </div>
           </article>
           <article class="card fmt-card fmt-exec reveal">
@@ -520,17 +565,18 @@
                 <th></th>
                 <th class="fmt-acad" data-i18n="f.acad.t">Academia</th>
                 <th class="fmt-full" data-i18n="f.full.t">Developer</th>
+                <th class="fmt-online" data-i18n="f.online.t">Developer Online</th>
                 <th class="fmt-exec" data-i18n="f.exec.t">Executive</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th data-i18n="cmp.dur">Duration</th><td data-i18n="cmp.dur.a">3 hours</td><td data-i18n="cmp.dur.f">1 day</td><td data-i18n="cmp.dur.e">5 hours</td></tr>
-              <tr><th data-i18n="cmp.seats">Group size</th><td data-i18n="cmp.seats.a">up to 100</td><td data-i18n="cmp.seats.f">up to 50</td><td data-i18n="cmp.seats.e">up to 30</td></tr>
-              <tr><th data-i18n="cmp.mentors">Mentors</th><td data-i18n="cmp.mentors.a">1 per 20</td><td data-i18n="cmp.mentors.f">1 per 10</td><td data-i18n="cmp.mentors.e">1 per 10</td></tr>
-              <tr><th data-i18n="cmp.focus">Focus</th><td data-i18n="cmp.focus.a">Theory of LLMs and agents, with hands-on examples</td><td data-i18n="cmp.focus.f">Hands-on labs &mdash; build your own agent in Java</td><td data-i18n="cmp.focus.e">Strategy, governance and managerial work with agents</td></tr>
-              <tr><th data-i18n="cmp.code">Coding</th><td data-i18n="cmp.code.a">Optional &mdash; code walk-through</td><td data-i18n="cmp.code.f">Yes &mdash; Spring Boot &amp; Spring AI</td><td data-i18n="cmp.code.e">No &mdash; live demo only</td></tr>
-              <tr><th data-i18n="cmp.mode">Delivery</th><td data-i18n="cmp.mode.a">On-site or online</td><td data-i18n="cmp.mode.f">On-site (online possible)</td><td data-i18n="cmp.mode.e">On-site</td></tr>
-              <tr><th data-i18n="cmp.take">You take home</th><td data-i18n="cmp.take.a">Understanding, examples repository, certificate</td><td data-i18n="cmp.take.f">Your own agent, labs &amp; solutions, certificate</td><td data-i18n="cmp.take.e">AI roadmap canvas, templates, certificate</td></tr>
+              <tr><th data-i18n="cmp.dur">Duration</th><td data-i18n="cmp.dur.a">3 hours</td><td data-i18n="cmp.dur.f">1 day</td><td data-i18n="cmp.dur.o">6 hours</td><td data-i18n="cmp.dur.e">5 hours</td></tr>
+              <tr><th data-i18n="cmp.seats">Group size</th><td data-i18n="cmp.seats.a">up to 100</td><td data-i18n="cmp.seats.f">up to 50</td><td data-i18n="cmp.seats.f">up to 50</td><td data-i18n="cmp.seats.e">up to 30</td></tr>
+              <tr><th data-i18n="cmp.mentors">Mentors</th><td data-i18n="cmp.mentors.a">1 per 20</td><td data-i18n="cmp.mentors.f">1 per 10</td><td data-i18n="cmp.mentors.f">1 per 10</td><td data-i18n="cmp.mentors.e">1 per 10</td></tr>
+              <tr><th data-i18n="cmp.focus">Focus</th><td data-i18n="cmp.focus.a">Theory of LLMs and agents, with hands-on examples</td><td data-i18n="cmp.focus.f">Hands-on labs &mdash; build your own agent in Java</td><td data-i18n="cmp.focus.f">Hands-on labs &mdash; build your own agent in Java</td><td data-i18n="cmp.focus.e">Strategy, governance and managerial work with agents</td></tr>
+              <tr><th data-i18n="cmp.code">Coding</th><td data-i18n="cmp.code.a">Optional &mdash; code walk-through</td><td data-i18n="cmp.code.f">Yes &mdash; Spring Boot &amp; Spring AI</td><td data-i18n="cmp.code.f">Yes &mdash; Spring Boot &amp; Spring AI</td><td data-i18n="cmp.code.e">No &mdash; live demo only</td></tr>
+              <tr><th data-i18n="cmp.mode">Delivery</th><td data-i18n="cmp.mode.a">On-site or online</td><td data-i18n="cmp.mode.f">On-site</td><td data-i18n="cmp.mode.o">Online only</td><td data-i18n="cmp.mode.e">On-site</td></tr>
+              <tr><th data-i18n="cmp.take">You take home</th><td data-i18n="cmp.take.a">Understanding, examples repository, certificate</td><td data-i18n="cmp.take.f">Your own agent, labs &amp; solutions, certificate</td><td data-i18n="cmp.take.f">Your own agent, labs &amp; solutions, certificate</td><td data-i18n="cmp.take.e">AI roadmap canvas, templates, certificate</td></tr>
             </tbody>
           </table>
         </div>
@@ -546,6 +592,7 @@
           <div class="legend">
             <span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span>
             <span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span>
+            <span class="tag-chip fmt-online" data-i18n="f.online.t">Developer Online</span>
             <span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span>
           </div>
         </div>
@@ -554,37 +601,37 @@
             <span class="mod-num">01</span>
             <h3 data-i18n="m.1.t">AI or DIE</h3>
             <p data-i18n="m.1.p">Disrupted, Irrelevant, Extinct &mdash; or AI-native. From RAD and MDA to low-code to AI agents, and the maturity model up to agentic AI.</p>
-            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-online" data-i18n="f.online.t">Developer Online</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
           </article>
           <article class="card mod-card reveal">
             <span class="mod-num">02</span>
             <h3 data-i18n="m.2.t">LLMs, AGI &amp; agents</h3>
             <p data-i18n="m.2.p">How an LLM is made, the anatomy of an agent &mdash; memory, RAG, tools, MCP &mdash; and apps vs. services vs. agents.</p>
-            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-online" data-i18n="f.online.t">Developer Online</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
           </article>
           <article class="card mod-card reveal">
             <span class="mod-num">03</span>
             <h3 data-i18n="m.3.t">Spec-driven development</h3>
             <p data-i18n="m.3.p">OpenCode and Claude Code from GitHub issue to finished feature: specify, plan, tasks, implement.</p>
-            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span></div>
+            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-online" data-i18n="f.online.t">Developer Online</span></div>
           </article>
           <article class="card mod-card reveal">
             <span class="mod-num">04</span>
             <h3 data-i18n="m.4.t">Beyond code</h3>
             <p data-i18n="m.4.p">Agents for presentations, research, documents and analysis &mdash; everyday knowledge work with AI.</p>
-            <div class="mod-tags"><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+            <div class="mod-tags"><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-online" data-i18n="f.online.t">Developer Online</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
           </article>
           <article class="card mod-card reveal">
             <span class="mod-num">05</span>
             <h3 data-i18n="m.5.t">Security &amp; agents</h3>
             <p data-i18n="m.5.p">An agent can do everything it is allowed to do: rights, sandboxes, secrets, prompt injection, human in the loop and data protection.</p>
-            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-online" data-i18n="f.online.t">Developer Online</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
           </article>
           <article class="card mod-card reveal">
             <span class="mod-num">06</span>
             <h3 data-i18n="m.6.t">Your own agent in Java</h3>
             <p data-i18n="m.6.p">&ldquo;Chat as Code&rdquo; with Spring Boot and Spring AI: <code>ChatClient</code>, memory, RAG, <code>@Tool</code> and MCP.</p>
-            <div class="mod-tags"><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span></div>
+            <div class="mod-tags"><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-online" data-i18n="f.online.t">Developer Online</span></div>
           </article>
           <article class="card mod-card reveal">
             <span class="mod-num">07</span>
@@ -596,7 +643,7 @@
             <span class="mod-num">08</span>
             <h3 data-i18n="m.8.t">The future of work</h3>
             <p data-i18n="m.8.p">Product builders, micro-teams and the mindset shift &mdash; &ldquo;Don&rsquo;t DIE, or at least DIE Hard.&rdquo;</p>
-            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
+            <div class="mod-tags"><span class="tag-chip fmt-acad" data-i18n="f.acad.t">Academia</span><span class="tag-chip fmt-full" data-i18n="f.full.t">Developer</span><span class="tag-chip fmt-online" data-i18n="f.online.t">Developer Online</span><span class="tag-chip fmt-exec" data-i18n="f.exec.t">Executive</span></div>
           </article>
         </div>
       </div>
@@ -744,7 +791,7 @@
           </details>
           <details>
             <summary data-i18n="faq.5.q">Is online training possible?</summary>
-            <p data-i18n="faq.5.a">Academia works well online. Developer and Executive are best on-site, where mentors can help at the laptop and groups can work together.</p>
+            <p data-i18n="faq.5.a">Yes. Developer Online is the Developer program built for online delivery &mdash; same content, in 6 hours live. Academia also works well online. Developer and Executive are best on-site, where mentors can help at the laptop and groups can work together.</p>
           </details>
         </div>
       </div>
@@ -774,6 +821,7 @@
           <h2 data-i18n="nav.programs">Programs</h2>
           <a href="#programs" data-i18n="f.acad.t">Academia</a>
           <a href="#programs" data-i18n="f.full.t">Developer</a>
+          <a href="#programs" data-i18n="f.online.t">Developer Online</a>
           <a href="#programs" data-i18n="f.exec.t">Executive</a>
         </div>
         <div>
@@ -797,7 +845,7 @@
     /* Indonesian and German strings; English is taken from the page itself. */
     const I18N_ID = {
       "meta.title": "AI or DIE Academy — Pelatihan AI oleh Dr. Lofi Dewanto & Irfin Afifudin",
-      "meta.description": "AI or DIE Academy: pelatihan AI oleh Dr. Lofi Dewanto dan Irfin Afifudin untuk mahasiswa, developer dan pemimpin. Tiga format, in-house atau online, dalam Bahasa Indonesia, Inggris atau Jerman.",
+      "meta.description": "AI or DIE Academy: pelatihan AI oleh Dr. Lofi Dewanto dan Irfin Afifudin untuk mahasiswa, developer dan pemimpin. Empat format, in-house atau online, dalam Bahasa Indonesia, Inggris atau Jerman.",
       "theme.light": "Terang",
       "theme.dark": "Gelap",
 
@@ -819,7 +867,7 @@
       "chip.lang": "Bahasa Indonesia &middot; English &middot; Deutsch",
       "chip.hands": "Praktik langsung di laptop sendiri",
 
-      "prog.title": "Satu Pesan. Tiga Program.",
+      "prog.title": "Satu Pesan. Empat Program.",
       "prog.lead": "Pesan yang sama, kedalaman berbeda &mdash; pilih sesuai peran dan waktu yang dimiliki tim Anda.",
       "f.price": "Sesuai permintaan <span>/ in-house atau terbuka</span>",
       "f.request": "Minta",
@@ -836,6 +884,11 @@
       "f.full.2": "Hingga 50 peserta",
       "f.full.3": "Developer, tech lead dan mahasiswa tingkat akhir",
       "f.full.4": "Lab praktik dengan Java, beserta solusinya",
+      "f.online.t": "Developer Online",
+      "f.online.p": "Program Developer, langsung secara online: OpenCode dan Claude Code, keamanan agen, dan agen yang Anda bangun dengan Spring Boot dan Spring AI.",
+      "f.price.online": "Sesuai permintaan <span>/ hanya online</span>",
+      "f.online.1": "6 jam &middot; live online",
+      "f.online.more": "Detail",
       "f.exec.t": "Executive",
       "f.exec.p": "Untuk pemimpin dan manajer: agen AI tanpa jargon, praktik pekerjaan manajerial, tata kelola &mdash; dan roadmap untuk organisasi Anda.",
       "f.exec.1": "5 jam &middot; termasuk makan siang",
@@ -848,6 +901,7 @@
       "cmp.dur": "Durasi",
       "cmp.dur.a": "3 jam",
       "cmp.dur.f": "1 hari",
+      "cmp.dur.o": "6 jam",
       "cmp.dur.e": "5 jam",
       "cmp.seats": "Ukuran kelompok",
       "cmp.seats.a": "hingga 100",
@@ -867,7 +921,8 @@
       "cmp.code.e": "Tidak &mdash; hanya demo langsung",
       "cmp.mode": "Penyelenggaraan",
       "cmp.mode.a": "Tatap muka atau online",
-      "cmp.mode.f": "Tatap muka (online memungkinkan)",
+      "cmp.mode.f": "Tatap muka",
+      "cmp.mode.o": "Hanya online",
       "cmp.mode.e": "Tatap muka",
       "cmp.take": "Yang Anda bawa pulang",
       "cmp.take.a": "Pemahaman, repository contoh, sertifikat",
@@ -947,7 +1002,7 @@
       "faq.4.q": "Apa yang dibutuhkan peserta?",
       "faq.4.a": "Laptop dengan agen AI terinstal (OpenCode dengan model gratis, atau Claude Code) dan koneksi internet yang stabil. Program Developer juga membutuhkan JDK 21, Maven, Git dan IDE. Panduan instalasi kami kirim sebelumnya.",
       "faq.5.q": "Apakah pelatihan online memungkinkan?",
-      "faq.5.a": "Akademia berjalan baik secara online. Developer dan Executive paling baik tatap muka, agar mentor dapat membantu langsung di laptop dan kelompok dapat bekerja sama.",
+      "faq.5.a": "Ya. Developer Online adalah program Developer yang dirancang untuk online &mdash; materi yang sama, dalam 6 jam secara live. Akademia juga berjalan baik secara online. Developer dan Executive paling baik tatap muka, agar mentor dapat membantu langsung di laptop dan kelompok dapat bekerja sama.",
 
       "cta.title": "AI or DIE. Pilihan Anda.",
       "cta.lead": "Hadirkan AI or DIE Academy ke tim, universitas atau acara Anda &mdash; ceritakan siapa yang perlu belajar apa, dan kami usulkan program yang tepat.",
@@ -963,7 +1018,7 @@
 
     const I18N_DE = {
       "meta.title": "AI or DIE Academy — KI-Trainings von Dr. Lofi Dewanto & Irfin Afifudin",
-      "meta.description": "AI or DIE Academy: KI-Trainings von Dr. Lofi Dewanto und Irfin Afifudin für Studierende, Entwicklungsteams und Führungskräfte. Drei Formate, inhouse oder online, auf Deutsch, Englisch oder Bahasa Indonesia.",
+      "meta.description": "AI or DIE Academy: KI-Trainings von Dr. Lofi Dewanto und Irfin Afifudin für Studierende, Entwicklungsteams und Führungskräfte. Vier Formate, inhouse oder online, auf Deutsch, Englisch oder Bahasa Indonesia.",
       "theme.light": "Hell",
       "theme.dark": "Dunkel",
 
@@ -985,7 +1040,7 @@
       "chip.lang": "Deutsch &middot; English &middot; Bahasa Indonesia",
       "chip.hands": "Praxis auf dem eigenen Laptop",
 
-      "prog.title": "Eine Botschaft. Drei Programme.",
+      "prog.title": "Eine Botschaft. Vier Programme.",
       "prog.lead": "Dieselbe Botschaft, unterschiedliche Tiefe &mdash; wählen Sie nach Rolle und verfügbarer Zeit Ihres Teams.",
       "f.price": "Auf Anfrage <span>/ inhouse oder offen</span>",
       "f.request": "Anfragen",
@@ -1002,6 +1057,11 @@
       "f.full.2": "Bis zu 50 Teilnehmende",
       "f.full.3": "Entwicklerinnen und Entwickler, Tech Leads, Studierende im Abschluss",
       "f.full.4": "Praxis-Labs in Java, mit Lösungen",
+      "f.online.t": "Developer Online",
+      "f.online.p": "Das Developer-Programm, live online: OpenCode und Claude Code, Agenten-Security und ein Agent, den Sie mit Spring Boot und Spring AI bauen.",
+      "f.price.online": "Auf Anfrage <span>/ nur online</span>",
+      "f.online.1": "6 Stunden &middot; live online",
+      "f.online.more": "Details",
       "f.exec.t": "Executive",
       "f.exec.p": "Für Führungskräfte: KI-Agenten ohne Fachjargon, praktische Managementarbeit, Governance &mdash; und eine Roadmap für Ihre Organisation.",
       "f.exec.1": "5 Stunden &middot; inkl. Mittagessen",
@@ -1014,6 +1074,7 @@
       "cmp.dur": "Dauer",
       "cmp.dur.a": "3 Stunden",
       "cmp.dur.f": "1 Tag",
+      "cmp.dur.o": "6 Stunden",
       "cmp.dur.e": "5 Stunden",
       "cmp.seats": "Gruppengröße",
       "cmp.seats.a": "bis 100",
@@ -1033,7 +1094,8 @@
       "cmp.code.e": "Nein &mdash; nur Live-Demo",
       "cmp.mode": "Durchführung",
       "cmp.mode.a": "Vor Ort oder online",
-      "cmp.mode.f": "Vor Ort (online möglich)",
+      "cmp.mode.f": "Vor Ort",
+      "cmp.mode.o": "Nur online",
       "cmp.mode.e": "Vor Ort",
       "cmp.take": "Sie nehmen mit",
       "cmp.take.a": "Verständnis, Beispiel-Repository, Zertifikat",
@@ -1113,7 +1175,7 @@
       "faq.4.q": "Was brauchen die Teilnehmenden?",
       "faq.4.a": "Einen Laptop mit installiertem KI-Agenten (OpenCode mit kostenlosen Modellen oder Claude Code) und stabiles Internet. Für das Developer-Programm zusätzlich JDK 21, Maven, Git und eine IDE. Eine Installationsanleitung kommt vorab.",
       "faq.5.q": "Ist ein Online-Training möglich?",
-      "faq.5.a": "Academia funktioniert gut online. Developer und Executive wirken am besten vor Ort, wo Mentoren direkt am Laptop helfen und Gruppen zusammenarbeiten können.",
+      "faq.5.a": "Ja. Developer Online ist das Developer-Programm für die Online-Durchführung &mdash; gleiche Inhalte, in 6 Stunden live. Auch Academia funktioniert gut online. Developer und Executive wirken am besten vor Ort, wo Mentoren direkt am Laptop helfen und Gruppen zusammenarbeiten können.",
 
       "cta.title": "AI or DIE. Ihre Wahl.",
       "cta.lead": "Holen Sie die AI or DIE Academy in Ihr Team, Ihre Hochschule oder auf Ihr Event &mdash; sagen Sie uns, wer was lernen soll, und wir schlagen das passende Programm vor.",
@@ -1201,6 +1263,32 @@
         });
       }, { threshold: 0.12 });
       items.forEach((el) => observer.observe(el));
+    })();
+  </script>
+  <script>
+    (() => {
+      const nav = document.querySelector(".navbar");
+      const btn = nav && nav.querySelector(".nav-toggle");
+      const links = nav && nav.querySelector(".nav-links");
+      if (!btn || !links) return;
+      const cta = nav.querySelector(".nav-actions > .btn-brand");
+      if (cta) {
+        const li = document.createElement("li");
+        li.className = "nav-cta-mobile";
+        li.appendChild(cta.cloneNode(true));
+        links.appendChild(li);
+      }
+      const icon = btn.querySelector("i");
+      const setOpen = (open) => {
+        nav.classList.toggle("nav-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        icon.className = open ? "bi bi-x-lg" : "bi bi-list";
+      };
+      btn.addEventListener("click", () => setOpen(!nav.classList.contains("nav-open")));
+      links.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+      document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setOpen(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+      window.addEventListener("resize", () => { if (getComputedStyle(btn).display === "none") setOpen(false); });
     })();
   </script>
 </body>
