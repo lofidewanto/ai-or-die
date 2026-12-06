@@ -144,7 +144,31 @@
       font: 500 0.78rem/1 inherit; cursor: pointer;
     }
     .theme-toggle:hover { color: var(--text); }
-    @media (max-width: 860px) { .nav-links { display: none; } }
+    .navbar { position: relative; }
+    .nav-toggle {
+      display: none; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; padding: 0;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: transparent; color: var(--text); font-size: 1.15rem; cursor: pointer;
+    }
+    .nav-links .nav-cta-mobile { display: none; }
+    @media (max-width: 860px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        padding: 0.5rem 16px 1rem; background: var(--bg);
+        border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg);
+        max-height: calc(100vh - 52px); overflow-y: auto;
+      }
+      .navbar.nav-open .nav-links { display: flex; }
+      .nav-links a { display: block; font-size: 1rem; padding: 0.85rem 0.25rem; color: var(--text); border-bottom: 1px solid var(--border-soft); }
+      .nav-links .nav-cta-mobile a { border-bottom: 0; margin-top: 0.9rem; text-align: center; color: #fff; }
+    }
+    @media (max-width: 560px) {
+      .nav-actions > .btn-brand { display: none; }
+      .nav-links .nav-cta-mobile { display: block; }
+    }
 
     /* ── Buttons ── */
     .btn-brand {
@@ -362,7 +386,7 @@
     <nav class="navbar" aria-label="Primary">
       <div class="container nav-inner">
         <a class="brand" href="#top">AI <span>or</span> DIE</a>
-        <ul class="nav-links">
+        <ul class="nav-links" id="site-nav-links">
           <li><a href="#why" data-i18n="nav.why">Why</a></li>
           <li><a href="#events" data-i18n="nav.events">Events</a></li>
           <li><a href="#presentations" data-i18n="nav.pres">Presentations</a></li>
@@ -380,6 +404,9 @@
             <i class="bi bi-sun-fill" data-theme-icon></i><span data-theme-label>Light</span>
           </button>
           <a class="btn-brand sm" href="workshop-jakarta/workshops-jakarta-2026-11/" data-i18n="nav.workshop">Workshops Jakarta</a>
+          <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav-links">
+            <i class="bi bi-list"></i>
+          </button>
         </div>
       </div>
     </nav>
@@ -1070,6 +1097,32 @@
         });
       }, { threshold: 0.12 });
       items.forEach((el) => observer.observe(el));
+    })();
+  </script>
+  <script>
+    (() => {
+      const nav = document.querySelector(".navbar");
+      const btn = nav && nav.querySelector(".nav-toggle");
+      const links = nav && nav.querySelector(".nav-links");
+      if (!btn || !links) return;
+      const cta = nav.querySelector(".nav-actions > .btn-brand");
+      if (cta) {
+        const li = document.createElement("li");
+        li.className = "nav-cta-mobile";
+        li.appendChild(cta.cloneNode(true));
+        links.appendChild(li);
+      }
+      const icon = btn.querySelector("i");
+      const setOpen = (open) => {
+        nav.classList.toggle("nav-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        icon.className = open ? "bi bi-x-lg" : "bi bi-list";
+      };
+      btn.addEventListener("click", () => setOpen(!nav.classList.contains("nav-open")));
+      links.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+      document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setOpen(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+      window.addEventListener("resize", () => { if (getComputedStyle(btn).display === "none") setOpen(false); });
     })();
   </script>
 </body>
