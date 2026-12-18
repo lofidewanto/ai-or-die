@@ -30,3 +30,4 @@ replay_pid*
 temp/
 .DS_Store
 node_modules/
+.claude/settings.local.json
