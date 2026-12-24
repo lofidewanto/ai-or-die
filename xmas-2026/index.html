@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The History of Software Development — An Interactive Holiday Timeline Tree</title>
+  <meta name="description" content="Explore the history of software development on an interactive Christmas tree: from Turbo Pascal and model-driven development to source code chaos and the AI-driven SDLC.">
+  <meta name="theme-color" content="#fbfbfd">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The History of Software Development — An Interactive Holiday Timeline Tree">
+  <meta property="og:description" content="The four ages of software development, from Turbo Pascal to the AI-driven SDLC. Click any ornament to explore.">
+  <meta property="og:url" content="https://lofidewanto.github.io/ai-or-die/xmas-2026/">
+  <meta property="og:image" content="https://lofidewanto.github.io/ai-or-die/xmas-2026/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Christmas tree decorated with milestones of software development">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem("aiordie-theme"); } catch (e) {}
+      if (!theme) theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+<div id="app">
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header>
+    <nav class="navbar" id="navbar" aria-label="Primary">
+      <div class="container nav-inner">
+        <a class="brand" href="../">AI <span>or</span> DIE <span class="part">Holiday Tree</span></a>
+        <ul class="nav-links" id="site-nav-links">
+          <li><a href="../">Series</a></li>
+          <li><a href="../academy/">Academy</a></li>
+          <li><a href="../cv-lofi-dewanto.html">Career timeline</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle" id="theme" aria-label="Toggle theme"><i data-icon="sun-fill"></i><span data-theme-label>Light</span></button>
+          <button type="button" class="nav-toggle" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav-links"><i data-icon="list"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="hero-eyebrow">AI or DIE: Series · Christmas 2026</p>
+    <h1>The History of <span class="text-gradient">Software Development.</span></h1>
+    <p class="hero-lead">An interactive holiday timeline tree. Click any ornament or ribbon to explore the four ages, from Turbo Pascal to AI agents.</p>
+  </section>
+
+  <main>
+    <button id="navToggle" class="btn filter-toggle" aria-expanded="false" aria-controls="navigator"><i data-icon="sliders"></i> Filter &amp; search</button>
+
+    <aside id="navigator" class="panel navigator" aria-label="Timeline navigator and filters">
+      <h2>Timeline</h2>
+      <div class="pad">
+        <div id="decades" class="decades" role="group" aria-label="Filter by decade"></div>
+      </div>
+      <h2 class="mid">Categories</h2>
+      <div class="pad">
+        <div id="cats" class="cats" role="group" aria-label="Filter by category"></div>
+        <label class="search"><i data-icon="search"></i><span class="sr">Search milestones</span>
+          <input id="search" name="search" type="search" placeholder="Search milestones…" autocomplete="off"></label>
+        <div class="status"><span id="count" role="status"></span><button id="clear" class="link" hidden>Clear filters</button></div>
+      </div>
+    </aside>
+
+    <section id="stage" class="stage" aria-label="Tree of software history">
+      <canvas id="foliage" aria-hidden="true"></canvas>
+      <svg id="tree" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Milestones, newest at the top"></svg>
+      <div id="tip" class="tip" aria-hidden="true"></div>
+    </section>
+
+    <aside id="inspector" class="panel inspector" aria-label="Milestone inspector">
+      <div class="ins-head"><h2>Milestone</h2>
+        <button id="closeIns" class="icon-btn" aria-label="Close milestone"><i data-icon="x-lg"></i></button></div>
+      <div id="insBody" class="pad" aria-live="polite"></div>
+    </aside>
+  </main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="brand" style="margin-bottom:.75rem">AI <span>or</span> DIE</p>
+        <p>Talks, workshops and material by Dr. Lofi Dewanto</p>
+      </div>
+      <div>
+        <h2>Series</h2>
+        <a href="../">AI or DIE homepage</a>
+        <a href="../academy/">Academy</a>
+      </div>
+      <div>
+        <h2>Speaker</h2>
+        <a href="../cv-lofi-dewanto.html">Career timeline</a>
+        <a href="https://sessionize.com/dewanto/" target="_blank" rel="noreferrer">Sessionize</a>
+      </div>
+      <div>
+        <h2>More</h2>
+        <a href="https://www.linkedin.com/posts/dr-lofi-dewanto_mda-mdsd-openrewrite-activity-7522675943719522304-tXbF" target="_blank" rel="noreferrer">The four ages on LinkedIn</a>
+        <a href="https://mova-intelligence.com" target="_blank" rel="noreferrer">Mova Intelligence</a>
+      </div>
+    </div>
+    <p style="margin-top:2rem">Copyright &copy; 2026 Dr. Lofi Dewanto &middot; AI or DIE Series</p>
+  </div>
+</footer>
+
+  <div class="bar" role="region" aria-label="Timeline controls">
+    <div class="controls">
+      <button id="play" class="btn btn-brand"><i data-icon="play-fill"></i> <span>Play History Tour</span></button>
+      <div class="slider">
+        <input id="year" type="range" min="1940" max="2026" step="1" value="2026" aria-label="Light the tree up to year">
+        <output id="yearOut" for="year">2026</output>
+        <div id="ticks" class="ticks" aria-hidden="true"></div>
+      </div>
+      <div class="actions">
+        <button id="about" class="btn"><i data-icon="info-circle-fill"></i> <span>About Tree</span></button>
+        <button id="audio" class="btn" aria-pressed="false"><i data-icon="volume-up-fill"></i> <span>Audio Guide</span></button>
+        <button id="export" class="btn"><i data-icon="file-earmark-arrow-down-fill"></i> <span>Export PDF Timeline</span></button>
+        <button id="settings" class="btn"><i data-icon="gear-fill"></i> <span>Settings</span></button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="aboutDlg" aria-labelledby="aboutT">
+    <h2 id="aboutT">About the tree</h2>
+    <p>This tree grows from bottom to top. The roots are the theory behind computing, each ribbon is an era, and the star is the present.</p>
+    <p>The star and the <b>red ribbons</b> are the four ages of software development as defined by Dr. Lofi Dewanto <a href="https://www.linkedin.com/posts/dr-lofi-dewanto_mda-mdsd-openrewrite-activity-7522675943719522304-tXbF" target="_blank" rel="noopener">in this post</a>: Intellectual Age, Roman Age, Middle Ages and Modern Age. The dark ribbons add general computing history. Eras overlap in time.</p>
+    <ul>
+      <li><b>Click an ornament</b> to read its story, or a ribbon to light up its era. The arrow keys <kbd>←</kbd> <kbd>→</kbd> move through time.</li>
+      <li><b>Drag the year</b> at the bottom to watch the tree light up.</li>
+      <li><b>Play the tour</b> to travel from 1843 to today. Switch on the audio guide to have it read aloud.</li>
+      <li><b>Export</b> opens the print dialog. Choose "Save as PDF" there.</li>
+    </ul>
+    <p>Some topics span many years. Their place on the timeline is one representative date. Product names and logos belong to their owners.</p>
+    <p>Part of the <a href="../">AI or DIE: Series</a> by Dr. Lofi Dewanto.</p>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+
+  <dialog id="settingsDlg" aria-labelledby="setT">
+    <h2 id="setT">Settings</h2>
+    <label class="row"><span>Snowfall</span><input type="checkbox" data-set="snow"></label>
+    <label class="row"><span>Twinkling lights</span><input type="checkbox" data-set="twinkle"></label>
+    <label class="row"><span>Swinging ornaments</span><input type="checkbox" data-set="sway"></label>
+    <label class="row"><span>Tour pace</span><select data-set="pace"><option value="4">Fast (4 s)</option><option value="8">Normal (8 s)</option><option value="14">Slow (14 s)</option></select></label>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+</div>
+
+<section id="print" aria-hidden="true"></section>
+<noscript><p style="padding:2rem">This interactive tree needs JavaScript.</p></noscript>
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="tree.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
