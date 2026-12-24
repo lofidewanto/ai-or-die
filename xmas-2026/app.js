@@ -8,7 +8,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const compact = matchMedia("(max-width: 1099px)"), narrow = matchMedia("(max-width: 700px)");
 
-  const state = { selected: null, year: MAX, decade: null, era: null, cats: new Set(), query: "", audio: false, tour: false };
+  const state = { selected: null, year: MAX, decade: null, era: null, card: null, cats: new Set(), query: "", audio: false, tour: false };
   const settings = { snow: !calm, twinkle: !calm, sway: !calm, pace: 8, music: true, volume: 2 };
   try { Object.assign(settings, JSON.parse(localStorage.getItem("xmas-tree-settings"))); } catch (e) { /* storage unavailable */ }
 
@@ -43,7 +43,7 @@
 
   /* ── Selection and inspector ── */
   function select(id, { speak = state.audio } = {}) {
-    state.selected = id;
+    state.selected = id; state.card = null;
     const m = byId[id], ins = $("inspector"), body = $("insBody");
     ins.classList.toggle("empty", !m); $("closeIns").hidden = !m;
     if (m) {
@@ -57,20 +57,25 @@
     hideTip(); render(); stopSpeech();
     if (m && speak) say(id, m);
   }
-  // Clicking a ribbon lights up its era and explains it
+  // Explains an era in the inspector, without filtering the tree
+  function showEra(k) {
+    const e = ERAS[k];
+    state.card = k;
+    $("inspector").classList.remove("empty"); $("closeIns").hidden = false;
+    $("insBody").innerHTML = `<span class="tag-chip">${e.age ? "One of the four ages" : "Background era"}</span><h3>${esc(e.name)}</h3>
+      <p class="body">${esc(e.text)}</p><p class="body"><b>${e.age ? "Lesson" : "Impact"}:</b> ${esc(e.impact)}</p>
+      <ul class="era-list">${timeline.filter((m) => String(m.tier) === k).map((m) => `<li><button class="link" data-go="${m.id}">${esc(m.title)}</button> <span class="meta">${when(m)}</span></li>`).join("")}</ul>
+      ${e.age ? `<div class="ins-foot"><span></span><a href="${POST}" target="_blank" rel="noopener">Read the post</a></div>` : ""}`;
+    hydrate($("insBody")); $("inspector").scrollTop = 0;
+  }
+  // Clicking a ribbon also lights up its era
   function pickEra(k) {
     stopTour();
-    const off = state.era === k, e = ERAS[k];
+    const off = state.era === k;
     resetFilters(); select(null);
     if (!off) {
-      state.era = k;
-      $("inspector").classList.remove("empty"); $("closeIns").hidden = false;
-      $("insBody").innerHTML = `<span class="tag-chip">${e.age ? "One of the four ages" : "Background era"}</span><h3>${esc(e.name)}</h3>
-        <p class="body">${esc(e.text)}</p><p class="body"><b>${e.age ? "Lesson" : "Impact"}:</b> ${esc(e.impact)}</p>
-        <ul class="era-list">${timeline.filter((m) => String(m.tier) === k).map((m) => `<li><button class="link" data-go="${m.id}">${esc(m.title)}</button> <span class="meta">${when(m)}</span></li>`).join("")}</ul>
-        ${e.age ? `<div class="ins-foot"><span></span><a href="${POST}" target="_blank" rel="noopener">Read the post</a></div>` : ""}`;
-      hydrate($("insBody")); $("inspector").scrollTop = 0;
-      if (state.audio) say(`era-${k}`, e);
+      state.era = k; showEra(k);
+      if (state.audio) say(`era-${k}`, ERAS[k]);
     }
     render();
   }
@@ -238,7 +243,8 @@
   hydrate(document); renderTheme(); draw(); sizeSnow(); applySettings();
   const toArticle = location.hash === "#article";
   const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); return byId[id] ? id : null; };
-  select(fromHash() || (compact.matches ? null : "agile-manifesto"), { speak: false });
+  select(fromHash(), { speak: false });
+  if (!state.selected && !compact.matches) showEra("ai"); // start with the present: everything lit, Modern Age explained
 
   if (toArticle) { history.replaceState(null, "", "#article"); $("article").scrollIntoView(); }
 
@@ -290,7 +296,7 @@
     state.audio = !state.audio; $("audio").setAttribute("aria-pressed", state.audio);
     if (state.tour) { tourIndex = Math.max(0, tourIndex - 1); stopSpeech(); tourStep(); }
     else if (state.audio && byId[state.selected]) say(state.selected, byId[state.selected]);
-    else if (state.audio && state.era !== null) say(`era-${state.era}`, ERAS[state.era]);
+    else if (state.audio && state.card !== null) say(`era-${state.card}`, ERAS[state.card]);
     else stopSpeech();
   });
   $("settingsDlg").addEventListener("change", (e) => {
