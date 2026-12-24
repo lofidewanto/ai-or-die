@@ -9,8 +9,10 @@
   const compact = matchMedia("(max-width: 1099px)"), narrow = matchMedia("(max-width: 700px)");
 
   const state = { selected: null, year: MAX, decade: null, era: null, cats: new Set(), query: "", audio: false, tour: false };
-  const settings = { snow: !calm, twinkle: !calm, sway: !calm, pace: 8 };
+  const settings = { snow: !calm, twinkle: !calm, sway: !calm, pace: 8, music: true, volume: 2 };
   try { Object.assign(settings, JSON.parse(localStorage.getItem("xmas-tree-settings"))); } catch (e) { /* storage unavailable */ }
+
+  function saveSettings() { try { localStorage.setItem("xmas-tree-settings", JSON.stringify(settings)); } catch (e) { /* storage unavailable */ } }
 
   /* ── Filtering ── */
   const decadeOf = (m) => (m.year < MIN ? "roots" : Math.floor(m.year / 10) * 10);
@@ -53,7 +55,7 @@
     } else body.innerHTML = `<p class="meta">Click any ornament on the tree to read its story.</p>`;
     try { history.replaceState(null, "", m ? `#${id}` : location.pathname + location.search); } catch (e) { /* file:// */ }
     hideTip(); render(); stopSpeech();
-    if (m && speak) say(m);
+    if (m && speak) say(id, m);
   }
   // Clicking a ribbon lights up its era and explains it
   function pickEra(k) {
@@ -68,7 +70,7 @@
         <ul class="era-list">${timeline.filter((m) => String(m.tier) === k).map((m) => `<li><button class="link" data-go="${m.id}">${esc(m.title)}</button> <span class="meta">${when(m)}</span></li>`).join("")}</ul>
         ${e.age ? `<div class="ins-foot"><span></span><a href="${POST}" target="_blank" rel="noopener">Read the post</a></div>` : ""}`;
       hydrate($("insBody")); $("inspector").scrollTop = 0;
-      if (state.audio) say(e);
+      if (state.audio) say(`era-${k}`, e);
     }
     render();
   }
@@ -86,19 +88,48 @@
     scrollBy({ top: b.top - 52 - innerHeight * 0.12, behavior: calm ? "auto" : "smooth" });
   }
 
-  /* ── Audio guide (browser speech synthesis) ── */
-  const synth = window.speechSynthesis;
-  let utter = null;
-  function stopSpeech() { utter = null; if (synth) synth.cancel(); }
-  function say(m, done) {
-    const u = new SpeechSynthesisUtterance(`${m.title || m.name}. ${m.text} ${m.impact}`);
-    u.lang = "en-US"; u.rate = 0.98;
-    const v = synth.getVoices().find((x) => x.lang.startsWith("en") && x.default) || synth.getVoices().find((x) => x.lang.startsWith("en"));
-    if (v) u.voice = v;
-    u.onend = u.onerror = () => { if (utter === u) { utter = null; if (done) done(); } };
-    utter = u; synth.speak(u);
+  /* ── Audio guide: recordings in audio/, the browser's voice only as a fallback ── */
+  const synth = window.speechSynthesis, player = new Audio();
+  let speaking = 0; // counts up, so that callbacks of an interrupted text are ignored
+  function stopSpeech() { speaking++; player.pause(); if (synth) synth.cancel(); Music.duck(false); }
+  function say(id, m, done) {
+    stopSpeech();
+    const me = speaking, end = () => { if (me === speaking) { speaking++; Music.duck(false); if (done) done(); } };
+    const browserVoice = () => { if (me === speaking) { if (synth) speakWithBrowser(m, end); else end(); } };
+    Music.duck(true);
+    if (AUDIO[id] !== textKey(m)) return browserVoice();
+    player.onended = end; player.onerror = browserVoice;
+    player.src = `audio/${id}.mp3`;
+    player.play().catch((e) => { if (e.name === "NotAllowedError") end(); });
   }
-  if (!synth) { $("audio").disabled = true; $("audio").title = "Your browser has no speech output"; }
+  function speakWithBrowser(m, end) {
+    const u = new SpeechSynthesisUtterance(`${m.title || m.name}. ${m.text} ${m.impact}`);
+    // macOS lists joke voices first, under translated names, so prefer voices known to be good
+    const good = /^(Samantha|Ava|Allison|Zoe|Evan|Nathan|Tom|Susan|Daniel|Karen|Moira|Serena|Kate|Google|Microsoft)/;
+    const score = (v) => (good.test(v.name) ? 8 : 0) + (v.default ? 1 : 0) + (/natural|premium|enhanced|neural|siri/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.lang.startsWith("en-US") ? 1 : 0);
+    const v = synth.getVoices().filter((x) => x.lang.startsWith("en")).sort((a, b) => score(b) - score(a))[0];
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : "en-US"; u.rate = 0.95; u.onend = u.onerror = end;
+    synth.speak(u);
+  }
+
+  /* ── Background music: starts with the first click, because browsers block sound before that ── */
+  const VOLUME = { 1: 0.1, 2: 0.2, 3: 0.4 };
+  function musicUi() { $("music").setAttribute("aria-pressed", Music.on); }
+  function setMusic(on) {
+    settings.music = on; if (on) Music.start(); else Music.stop();
+    saveSettings(); musicUi();
+  }
+  function firstGesture(e) {
+    if (e.target.closest && e.target.closest("#music")) return; // the button decides for itself
+    if (e.type === "keydown" && /^(Tab|Shift|Control|Alt|Meta|Escape)$/.test(e.key)) return;
+    removeEventListener("click", firstGesture, true); removeEventListener("keydown", firstGesture, true);
+    if (settings.music && !Music.on) { Music.start(); musicUi(); }
+  }
+  addEventListener("click", firstGesture, true); addEventListener("keydown", firstGesture, true);
+  $("music").addEventListener("click", () => setMusic(!Music.on));
+  document.addEventListener("visibilitychange", () => Music.hidden(document.hidden));
+  if (!Music.supported) $("music").hidden = true;
 
   /* ── Tour ── */
   let timer = 0, tourIndex = 0;
@@ -110,13 +141,19 @@
     select(m.id, { speak: false }); reveal(m.id);
     if (state.audio) {
       timer = setTimeout(tourStep, 60000); // safety net if the browser never reports the end
-      say(m, () => { clearTimeout(timer); timer = setTimeout(tourStep, 900); });
+      say(m.id, m, () => { clearTimeout(timer); timer = setTimeout(tourStep, 900); });
     } else timer = setTimeout(tourStep, settings.pace * 1000);
   }
   function tourUi() {
     $("play").innerHTML = `<i data-icon="${state.tour ? "pause-fill" : "play-fill"}"></i> <span>${state.tour ? "Pause Tour" : tourIndex && tourIndex < timeline.length ? "Resume Tour" : "Play History Tour"}</span>`;
     $("play").setAttribute("aria-label", $("play").textContent.trim());
     hydrate($("play"));
+  }
+  // The tour continues from the year on the slider. Far left includes everything before 1940, far right starts over.
+  function tourFrom(year) {
+    const i = year <= MIN ? 0 : timeline.findIndex((m) => m.year >= year);
+    tourIndex = i < 0 ? 0 : i;
+    tourUi();
   }
   function startTour() {
     if (tourIndex >= timeline.length) tourIndex = 0;
@@ -165,6 +202,7 @@
     try { localStorage.setItem("aiordie-theme", next); } catch (e) { /* storage unavailable */ }
     renderTheme();
   });
+  $("site-nav-links").addEventListener("click", () => { $("navbar").classList.remove("nav-open"); $("menu").setAttribute("aria-expanded", "false"); });
   $("menu").addEventListener("click", () => $("menu").setAttribute("aria-expanded", $("navbar").classList.toggle("nav-open")));
   function snowFrame(t) {
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
@@ -178,6 +216,7 @@
   }
 
   function applySettings() {
+    Music.volume(VOLUME[settings.volume] || VOLUME[2]);
     $("stage").classList.toggle("twinkle", settings.twinkle); $("stage").classList.toggle("sway", settings.sway);
     cancelAnimationFrame(raf); sc.clearRect(0, 0, snow.width, snow.height);
     if (settings.snow) raf = requestAnimationFrame(snowFrame);
@@ -197,10 +236,20 @@
   $("print").innerHTML = `<h1>The History of Software Development</h1><p class="lead">A holiday timeline from Ada Lovelace to AI agents • AI or DIE: Series, Christmas 2026</p>` +
     timeline.map((m) => `<article><div class="y">${when(m)}</div><div><h2>${esc(m.title)} <span class="c">${esc(ERAS[m.tier].name)}</span></h2><p>${esc(m.text)} <b>Impact:</b> ${esc(m.impact)}</p></div></article>`).join("");
   hydrate(document); renderTheme(); draw(); sizeSnow(); applySettings();
+  const toArticle = location.hash === "#article";
   const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); return byId[id] ? id : null; };
   select(fromHash() || (compact.matches ? null : "agile-manifesto"), { speak: false });
 
+  if (toArticle) { history.replaceState(null, "", "#article"); $("article").scrollIntoView(); }
+
   /* ── Events ── */
+  // Age buttons in the article light up the era on the tree
+  document.querySelector(".ages").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-show-era]"); if (!b) return;
+    if (state.era !== b.dataset.showEra) pickEra(b.dataset.showEra);
+    const band = $("tree").querySelector(`[data-era="${b.dataset.showEra}"] .band`);
+    scrollBy({ top: band.getBoundingClientRect().top - (compact.matches ? 90 : innerHeight * 0.3), behavior: calm ? "auto" : "smooth" });
+  });
   narrow.addEventListener("change", draw);
   addEventListener("resize", sizeSnow);
   new ResizeObserver(() => $("app").style.setProperty("--bar-h", `${document.querySelector(".bar").offsetHeight}px`)).observe(document.querySelector(".bar"));
@@ -229,7 +278,7 @@
     if (m) { e.target.blur(); pick(m.id); reveal(m.id); }
   });
   $("clear").addEventListener("click", () => { stopTour(); resetFilters(); render(); });
-  $("year").addEventListener("input", (e) => { stopTour(); state.decade = null; state.era = null; state.year = +e.target.value; render(); });
+  $("year").addEventListener("input", (e) => { stopTour(); state.decade = null; state.era = null; state.year = +e.target.value; tourFrom(state.year); render(); });
   $("play").addEventListener("click", () => (state.tour ? stopTour() : startTour()));
   $("closeIns").addEventListener("click", () => { state.era = null; pick(null); });
   $("insBody").addEventListener("click", (e) => { const go = e.target.closest("[data-go]"); if (go) { pick(go.dataset.go); reveal(go.dataset.go); return; } const b = e.target.closest("[data-step]"); if (b) { const d = b.dataset.step; step(+d); $("insBody").querySelector(`[data-step="${d}"]`).focus({ preventScroll: true }); } });
@@ -240,11 +289,13 @@
   $("audio").addEventListener("click", () => {
     state.audio = !state.audio; $("audio").setAttribute("aria-pressed", state.audio);
     if (state.tour) { tourIndex = Math.max(0, tourIndex - 1); stopSpeech(); tourStep(); }
-    else if (state.audio && byId[state.selected]) say(byId[state.selected]); else stopSpeech();
+    else if (state.audio && byId[state.selected]) say(state.selected, byId[state.selected]);
+    else if (state.audio && state.era !== null) say(`era-${state.era}`, ERAS[state.era]);
+    else stopSpeech();
   });
   $("settingsDlg").addEventListener("change", (e) => {
     const el = e.target; settings[el.dataset.set] = el.type === "checkbox" ? el.checked : +el.value;
-    try { localStorage.setItem("xmas-tree-settings", JSON.stringify(settings)); } catch (err) { /* storage unavailable */ }
+    saveSettings();
     applySettings();
   });
   document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));

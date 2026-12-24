@@ -204,3 +204,10 @@ const MILESTONES = [
     impact: "The bridge from thought to circuit: everything becomes 0 and 1.",
     code: "1 AND 0 = 0\n1 OR  0 = 1\nNOT 1   = 0", link: "Boolean_algebra" },
 ];
+
+/* Fingerprint of a text, so that an outdated recording in audio/ is never played */
+function textKey(m) {
+  let h = 5381;
+  for (const c of `${m.title || m.name}|${m.text}|${m.impact}`) h = ((h * 33) ^ c.codePointAt(0)) >>> 0;
+  return h.toString(36);
+}

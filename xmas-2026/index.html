@@ -10,11 +10,13 @@
   <meta property="og:title" content="The History of Software Development — An Interactive Holiday Timeline Tree">
   <meta property="og:description" content="The four ages of software development, from Turbo Pascal to the AI-driven SDLC. Click any ornament to explore.">
   <meta property="og:url" content="https://lofidewanto.github.io/ai-or-die/xmas-2026/">
-  <meta property="og:image" content="https://lofidewanto.github.io/ai-or-die/xmas-2026/og-image.jpg">
+  <meta property="og:image" content="https://lofidewanto.github.io/ai-or-die/xmas-2026/og-image.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Christmas tree decorated with milestones of software development">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lofidewanto.github.io/ai-or-die/xmas-2026/og-image.jpg?v=2">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -40,6 +42,7 @@
       <div class="container nav-inner">
         <a class="brand" href="../">AI <span>or</span> DIE <span class="part">Holiday Tree</span></a>
         <ul class="nav-links" id="site-nav-links">
+          <li><a href="#article">Article</a></li>
           <li><a href="../">Series</a></li>
           <li><a href="../academy/">Academy</a></li>
           <li><a href="../cv-lofi-dewanto.html">Career timeline</a></li>
@@ -55,7 +58,7 @@
   <section class="hero">
     <p class="hero-eyebrow">AI or DIE: Series · Christmas 2026</p>
     <h1>The History of <span class="text-gradient">Software Development.</span></h1>
-    <p class="hero-lead">An interactive holiday timeline tree. Click any ornament or ribbon to explore the four ages, from Turbo Pascal to AI agents.</p>
+    <p class="hero-lead">An interactive holiday timeline tree. Click any ornament or ribbon to explore the four ages, from Turbo Pascal to AI agents. <a href="#article">Read the article&nbsp;›</a></p>
   </section>
 
   <main>
@@ -87,6 +90,34 @@
       <div id="insBody" class="pad" aria-live="polite"></div>
     </aside>
   </main>
+
+  <section class="article" id="article" aria-labelledby="articleT">
+    <div class="article-in">
+      <p class="hero-eyebrow">The article behind the tree</p>
+      <h2 id="articleT">Source code: goal, or <span class="text-gradient">means to an end?</span></h2>
+      <p class="byline">Dr. Lofi Dewanto · <a href="https://www.linkedin.com/posts/dr-lofi-dewanto_mda-mdsd-openrewrite-activity-7522675943719522304-tXbF" target="_blank" rel="noopener">LinkedIn</a>, <time datetime="2026-11-01">1 November 2026</time></p>
+
+      <p class="intro">Interesting discussions about source code — Is it really that important to us? Or is it simply a means to an end, rather than the goal itself?</p>
+      <p>I’m coming from the MDA/MDSD era, when we didn’t have to write much code because we analysed the business first, modelled its processes and entities (the structure of the business domain), and generated all the plumbing code. <a href="https://andromda.sourceforge.net" target="_blank" rel="noopener">AndroMDA</a> was a great tool for this. The same goes for <a href="https://github.com/crowdcode-de/KissMDA/wiki/Introduction-App-Developers" target="_blank" rel="noopener">KissMDA</a>.</p>
+
+      <h3>My definition of the ages of software development</h3>
+      <div class="ages">
+        <button type="button" data-show-era="3"><span aria-hidden="true">🧠</span><b>Intellectual Age</b><small>Turbo Pascal (TP), Delphi</small></button>
+        <button type="button" data-show-era="1"><span aria-hidden="true">💒</span><b>Roman Age</b><small>MDSD / MDA</small></button>
+        <button type="button" data-show-era="0"><span aria-hidden="true">⚠️</span><b>Middle Ages</b><small>Source code chaos before AI</small></button>
+        <button type="button" data-show-era="ai"><span aria-hidden="true">🤖</span><b>Modern Age</b><small>AI-driven SDLC</small></button>
+      </div>
+      <p class="hint">Select an age to light it up on the tree.</p>
+
+      <p>Looking back, I feel that during the Middle Ages of software development, we simply started writing code, a lot of code, without thinking enough about how to manage it efficiently. All the processes we introduced, such as merge requests, code reviews, etc., were built around the source code itself.</p>
+      <p>I remember the MDA / MDSD days, when we needed to replace six huge web applications to move from EJB to the Spring Framework and Hibernate. How did we manage this with just a small team? We rewrote the generators, regenerated the entire codebase, and only had to update a few minor things manually.</p>
+      <p>Fast-forward to the Middle Ages: We had to migrate from Vue 2 to Vue 3. OMG! Everyone was manually working on the rewrite... So many resources wasted on this, even though the business processes hadn't changed at all. That's also why I'm such a big fan of OpenRewrite.</p>
+      <p>Today, with AI-driven SDLC / SDD, we can finally focus on our requirements and the results, allowing us to deliver more value to our users and customers.</p>
+      <blockquote>So, for me, code was never the goal. The goal, as we also learned from agile practices, was always to get the application built and deliver real value to the customer/user.</blockquote>
+      <p>What does source code mean to you?</p>
+      <p class="article-cta"><a class="btn btn-brand" href="https://www.linkedin.com/posts/dr-lofi-dewanto_mda-mdsd-openrewrite-activity-7522675943719522304-tXbF" target="_blank" rel="noopener">Join the discussion on LinkedIn</a></p>
+    </div>
+  </section>
 
 <footer class="site-footer">
   <div class="container">
@@ -126,7 +157,8 @@
       <div class="actions">
         <button id="about" class="btn"><i data-icon="info-circle-fill"></i> <span>About Tree</span></button>
         <button id="audio" class="btn" aria-pressed="false"><i data-icon="volume-up-fill"></i> <span>Audio Guide</span></button>
-        <button id="export" class="btn"><i data-icon="file-earmark-arrow-down-fill"></i> <span>Export PDF Timeline</span></button>
+        <button id="music" class="btn" aria-pressed="false"><i data-icon="music-note-beamed"></i> <span>Music</span></button>
+        <button id="export" class="btn"><i data-icon="file-earmark-arrow-down-fill"></i> <span>Export PDF</span></button>
         <button id="settings" class="btn"><i data-icon="gear-fill"></i> <span>Settings</span></button>
       </div>
     </div>
@@ -140,9 +172,11 @@
       <li><b>Click an ornament</b> to read its story, or a ribbon to light up its era. The arrow keys <kbd>←</kbd> <kbd>→</kbd> move through time.</li>
       <li><b>Drag the year</b> at the bottom to watch the tree light up.</li>
       <li><b>Play the tour</b> to travel from 1843 to today. Switch on the audio guide to have it read aloud.</li>
+      <li><b>Music</b> plays very quietly from your first click. The Music button turns it off.</li>
       <li><b>Export</b> opens the print dialog. Choose "Save as PDF" there.</li>
     </ul>
     <p>Some topics span many years. Their place on the timeline is one representative date. Product names and logos belong to their owners.</p>
+    <p>Audio guide: AI voice by the open-source model Kokoro. Music: "Silent Night" by Franz Xaver Gruber, 1818.</p>
     <p>Part of the <a href="../">AI or DIE: Series</a> by Dr. Lofi Dewanto.</p>
     <form method="dialog"><button class="btn">Close</button></form>
   </dialog>
@@ -152,6 +186,7 @@
     <label class="row"><span>Snowfall</span><input type="checkbox" data-set="snow"></label>
     <label class="row"><span>Twinkling lights</span><input type="checkbox" data-set="twinkle"></label>
     <label class="row"><span>Swinging ornaments</span><input type="checkbox" data-set="sway"></label>
+    <label class="row"><span>Music volume</span><select data-set="volume"><option value="1">Barely there</option><option value="2">Very quiet</option><option value="3">Quiet</option></select></label>
     <label class="row"><span>Tour pace</span><select data-set="pace"><option value="4">Fast (4 s)</option><option value="8">Normal (8 s)</option><option value="14">Slow (14 s)</option></select></label>
     <form method="dialog"><button class="btn">Close</button></form>
   </dialog>
@@ -162,6 +197,8 @@
 <script src="icons.js"></script>
 <script src="data.js"></script>
 <script src="tree.js"></script>
+<script src="audio/index.js"></script>
+<script src="music.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
