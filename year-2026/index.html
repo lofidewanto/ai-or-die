@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Year in Review 2026 — Dr. Lofi Dewanto | AI or DIE</title>
+  <meta name="description" content="An interactive collage of Dr. Lofi Dewanto's professional year 2026: talks, an award, workshops, work at DEVK, open source, articles and posts.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Year in Review 2026 — Dr. Lofi Dewanto">
+  <meta property="og:description" content="Twelve sessions and an award: an interactive collage of talks, workshops, code and writing on what AI agents do to software.">
+  <meta property="og:url" content="https://lofidewanto.github.io/ai-or-die/year-2026/">
+  <meta property="og:image" content="https://lofidewanto.github.io/ai-or-die/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI or DIE — The AI or DIE Series by Dr. Lofi Dewanto">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script>
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem("aiordie-theme"); } catch (e) {}
+      if (!theme) theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    /* ── Design tokens (Mova Intelligence style, red edition) ── */
+    :root {
+      --brand: #d70015;
+      --brand-strong: #e3001b;
+      --brand-soft: rgba(215, 0, 21, 0.08);
+      --accent: #ff8a00;
+      --success: #29a745;
+      --bg: #fbfbfd;
+      --bg-secondary: #f5f5f7;
+      --bg-elevated-strong: #ffffff;
+      --bg-inverse: #1d1d1f;
+      --text: #1d1d1f;
+      --text-on-inverse: #f5f5f7;
+      --muted: #6e6e73;
+      --muted-strong: #515154;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-soft: rgba(0, 0, 0, 0.06);
+      --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.05);
+      --shadow-lg: 0 6px 24px rgba(0,0,0,0.06), 0 24px 60px rgba(0,0,0,0.08);
+      --nav-bg: rgba(251, 251, 253, 0.72);
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --radius-pill: 980px;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --brand: #ff453a;
+      --brand-strong: #ff6961;
+      --brand-soft: rgba(255, 69, 58, 0.14);
+      --accent: #ff9f0a;
+      --success: #34c759;
+      --bg: #000000;
+      --bg-secondary: #1d1d1f;
+      --bg-elevated-strong: #1d1d1f;
+      --bg-inverse: #1d1d1f;
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --muted-strong: #c7c7cc;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.5);
+      --shadow-lg: 0 12px 36px rgba(0,0,0,0.55), 0 30px 80px rgba(0,0,0,0.6);
+      --nav-bg: rgba(0, 0, 0, 0.72);
+      color-scheme: dark;
+    }
+
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: -0.003em;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    h1, h2, h3, h4 {
+      font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--text);
+    }
+    p { margin: 0; line-height: 1.55; }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { color: var(--brand-strong); text-decoration: underline; text-underline-offset: 3px; }
+    :target { scroll-margin-top: 64px; }
+
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 576px) { .container { padding: 0 24px; } }
+    .section { padding: 6rem 0; }
+    .section-heading { max-width: 48rem; margin-bottom: 3rem; }
+    .section-heading.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .display-2 { font-size: clamp(2.6rem, 6vw, 4.75rem); letter-spacing: -0.045em; line-height: 1.02; }
+    .display-5 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.035em; line-height: 1.05; }
+    .lead { font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.45; color: var(--muted-strong); margin-top: 1rem; }
+    .muted { color: var(--muted); }
+    .eyebrow { display: inline-block; color: var(--brand); font-size: 1.0625rem; font-weight: 500; margin-bottom: 0.75rem; }
+    .hero-eyebrow { color: var(--brand); font-size: clamp(1.0625rem, 1.6vw, 1.25rem); font-weight: 500; margin-bottom: 1rem; }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* ── Nav ── */
+    header { position: sticky; top: 0; z-index: 100; }
+    .navbar {
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; }
+    .brand { font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; color: var(--text); }
+    .brand:hover { color: var(--text); text-decoration: none; }
+    .brand span { color: var(--brand); }
+    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted-strong); font-size: 0.82rem; padding: 0.4rem 0.75rem; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      height: 2rem; padding: 0 0.7rem;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: transparent; color: var(--muted-strong);
+      font: 500 0.78rem/1 inherit; cursor: pointer;
+    }
+    .theme-toggle:hover { color: var(--text); }
+    .navbar { position: relative; }
+    .nav-toggle {
+      display: none; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; padding: 0;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: transparent; color: var(--text); font-size: 1.15rem; cursor: pointer;
+    }
+    .nav-links .nav-cta-mobile { display: none; }
+    @media (max-width: 860px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        padding: 0.5rem 16px 1rem; background: var(--bg);
+        border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg);
+        max-height: calc(100vh - 52px); overflow-y: auto;
+      }
+      .navbar.nav-open .nav-links { display: flex; }
+      .nav-links a { display: block; font-size: 1rem; padding: 0.85rem 0.25rem; color: var(--text); border-bottom: 1px solid var(--border-soft); }
+      .nav-links .nav-cta-mobile a { border-bottom: 0; margin-top: 0.9rem; text-align: center; color: #fff; }
+    }
+    @media (max-width: 560px) {
+      .nav-actions > .btn-brand { display: none; }
+      .nav-links .nav-cta-mobile { display: block; }
+    }
+
+    /* ── Footer ── */
+    footer { padding: 3rem 0 2rem; border-top: 1px solid var(--border-soft); background: var(--bg-secondary); font-size: 0.8125rem; color: var(--muted); }
+    .footer-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 760px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+    footer h2 { font-size: 0.875rem; margin-bottom: 0.75rem; }
+    footer a { display: block; color: var(--muted); line-height: 1.9; }
+    footer a:hover { color: var(--text); }
+
+    .pill-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .pill-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.35rem 0.85rem; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); color: var(--text);
+      font-size: 0.8125rem; font-weight: 500;
+    }
+    .pill-link:hover { border-color: var(--brand); background: var(--brand); color: #fff; text-decoration: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+    ::selection { background: rgba(215, 0, 21, 0.22); }
+
+    /* ── Year in review ── */
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .brand .part { color: var(--muted); font-weight: 500; margin-left: 0.35rem; }
+    .nav-links a { white-space: nowrap; }
+    main { overflow-x: clip; }
+    .year-hero {
+      padding: 4rem 0 3rem;
+      background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(215, 0, 21, 0.07), transparent 70%), var(--bg);
+    }
+    :root[data-theme="dark"] .year-hero { background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 69, 58, 0.13), transparent 70%), var(--bg); }
+    .year-hero .container { display: grid; gap: 3rem; align-items: center; }
+    @media (min-width: 860px) { .year-hero .container { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+    .year-hero h1 { font-size: clamp(2.4rem, 4.8vw, 3.75rem); letter-spacing: -0.04em; line-height: 1.04; text-wrap: balance; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0 2rem; }
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 44px; padding: 0 1.1rem;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: var(--bg-elevated-strong); color: var(--text);
+      font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .pill-btn:hover { border-color: var(--brand); }
+    .pill-btn[aria-pressed="true"] { background: var(--brand-fill); border-color: var(--brand-fill); color: #fff; }
+    .pill-btn:disabled { opacity: 0.4; cursor: default; border-color: var(--border); }
+    .controls .gap { flex: 1; }
+    @media (max-width: 860px) { .controls .gap { flex-basis: 100%; height: 0; } }
+    /* White label text needs the deeper red in dark mode as well. */
+    :root { --brand-fill: #d70015; }
+
+    #wall { display: flex; gap: 1.25rem; align-items: flex-start; padding-bottom: 5rem; }
+    .col { flex: 1; min-width: 0; display: grid; gap: 1.25rem; }
+    .clip {
+      --lift: 0px;
+      position: relative; display: block; width: 100%; padding: 1.5rem; overflow: hidden;
+      text-align: left; font: inherit; color: var(--text);
+      background: var(--bg-secondary); border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
+      cursor: grab; user-select: none; -webkit-user-select: none;
+      transform: translate(var(--x, 0px), calc(var(--y, 0px) + var(--lift))) rotate(var(--r, 0deg));
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+    .clip:hover { --lift: -4px; box-shadow: var(--shadow-lg); }
+    .clip.drag { --lift: 0px; transition: none; cursor: grabbing; box-shadow: var(--shadow-lg); }
+    .clip.off { opacity: 0.15; pointer-events: none; }
+    .clip span { display: block; }
+    .clip img { display: block; width: calc(100% + 3rem); max-width: none; height: auto; margin: -1.5rem -1.5rem 1.25rem; pointer-events: none; }
+    .clip .when, #d .when { color: var(--brand); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; }
+    .clip .num {
+      font-family: "SF Pro Display", -apple-system, "Inter", sans-serif;
+      font-size: clamp(2.5rem, 4vw, 3.25rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; margin-top: 0.35rem;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .clip .ttl { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.022em; line-height: 1.18; margin: 0.35rem 0 0.5rem; }
+    .clip .sub { color: var(--muted-strong); font-size: 0.95rem; line-height: 1.45; }
+    .clip.org { background: linear-gradient(var(--brand-soft), var(--brand-soft)), var(--bg-elevated-strong); }
+    .clip.ink { background: var(--bg-inverse); color: var(--text-on-inverse); }
+    .clip.ink .sub { color: rgba(245, 245, 247, 0.78); }
+    .clip.ink .when { color: #ff6961; }
+    .clip.ink .num { background-image: linear-gradient(135deg, #ff6961, #ff9f0a); }
+    #hero .clip { box-shadow: var(--shadow-lg); border-radius: var(--radius-xl); }
+    .bars { display: flex !important; align-items: flex-end; gap: 4px; height: 112px; margin: 0.75rem 0; }
+    .bars > span { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; font-size: 0.75rem; }
+    .bars u { display: block; min-height: 2px; border-radius: 3px 3px 0 0; background: linear-gradient(#ff9f0a, #ff6961); text-decoration: none; }
+
+    dialog {
+      width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto;
+      border: 1px solid var(--border); border-radius: var(--radius-xl);
+      background: var(--bg-elevated-strong); color: var(--text); box-shadow: var(--shadow-lg);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+    #d { padding: clamp(1.25rem, 4vw, 2.25rem); }
+    #d img { display: block; max-width: 100%; width: auto; height: auto; max-height: 320px; margin: 0 auto 1.5rem; border-radius: 14px; }
+    #d h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); letter-spacing: -0.035em; margin: 0.35rem 0 0.75rem; }
+    #d p, #d li { color: var(--muted-strong); max-width: 66ch; }
+    #d .intro { color: var(--text); font-weight: 500; }
+    #d p + p, #d ul { margin-top: 0.75rem; }
+    #d ul { padding-left: 1.25rem; margin-bottom: 0; }
+    #d li a { display: inline-block; padding: 0.3rem 0; }
+    dialog .bar {
+      position: sticky; bottom: 0; display: flex; gap: 0.5rem; padding: 0.75rem clamp(1.25rem, 4vw, 2.25rem);
+      background: var(--bg-elevated-strong); border-top: 1px solid var(--border);
+    }
+    dialog .bar button:last-child { margin-left: auto; }
+    .sources { max-width: 90ch; margin-bottom: 2rem; }
+    footer .sources a { display: inline; color: var(--brand); }
+    @media (max-width: 760px) { .clip { cursor: pointer; } }
+    @media print { .controls, header { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Primary">
+      <div class="container nav-inner">
+        <a class="brand" href="../">AI <span>or</span> DIE <span class="part">Year 2026</span></a>
+        <ul class="nav-links" id="site-nav-links">
+          <li><a href="../">Series</a></li>
+          <li><a href="../academy/">Academy</a></li>
+          <li><a href="../cv-lofi-dewanto.html">Career timeline</a></li>
+          <li><a href="../xmas-2026/">Holiday tree</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" data-theme-icon></i><span data-theme-label>Light</span>
+          </button>
+          <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav-links">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="year-hero">
+      <div class="container">
+        <div>
+          <p class="hero-eyebrow">The AI or DIE Series &middot; Year in review</p>
+          <h1>Dr. Lofi Dewanto’s 2026: <span class="text-gradient">twelve sessions and an award</span></h1>
+          <p class="lead">From a cinema screen in Cologne to a summit in Jakarta, he spent the year on one question: what AI agents do to software and the people who build it. Open a clipping to read it, or drag it where you like.</p>
+        </div>
+        <div id="hero"></div>
+      </div>
+    </section>
+    <div class="container">
+      <div class="controls" id="nav" role="group" aria-label="Collage controls"></div>
+      <div id="wall"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="sources">Compiled 26 December 2026 from the AI or DIE site and career timeline, conference pages, YouTube, Medium, public GitHub and GitLab activity, and the LinkedIn activity feed. LinkedIn shows only the age of a post, so some dates are approximate. Impressions are LinkedIn’s own figures on that day. X was visible only in part. <a href="../#speaker">Speaker page</a></p>
+      <p>Copyright &copy; 2026 Dr. Lofi Dewanto &middot; <a href="../" style="display:inline">AI or DIE Series</a></p>
+    </div>
+  </footer>
+
+  <dialog id="dlg" aria-labelledby="dt">
+    <div id="d"></div>
+    <div class="bar">
+      <button type="button" class="pill-btn" id="prev">Earlier</button>
+      <button type="button" class="pill-btn" id="next">Later</button>
+      <button type="button" class="pill-btn" id="close">Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const icon = document.querySelector("[data-theme-icon]");
+      const label = document.querySelector("[data-theme-label]");
+      const renderTheme = () => {
+        const dark = root.getAttribute("data-theme") === "dark";
+        icon.className = dark ? "bi bi-moon-stars-fill" : "bi bi-sun-fill";
+        label.textContent = dark ? "Dark" : "Light";
+      };
+      document.querySelector("[data-theme-toggle]").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("aiordie-theme", next); } catch (e) {}
+        renderTheme();
+      });
+      renderTheme();
+
+      const nav = document.querySelector(".navbar");
+      const btn = nav.querySelector(".nav-toggle");
+      btn.addEventListener("click", () => {
+        const open = nav.classList.toggle("nav-open");
+        btn.setAttribute("aria-expanded", String(open));
+        btn.querySelector("i").className = open ? "bi bi-x-lg" : "bi bi-list";
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      // Image file: [width, height]
+      const IMG = {"itcs": [1100, 619], "award": [760, 316], "lib": [760, 428], "jcon": [480, 241], "hosp": [640, 360], "rhenag": [640, 360], "night": [640, 360], "ide": [700, 266], "anat": [640, 640], "flyer": [640, 357], "tree": [800, 450]};
+      const S = "../", M = "https://lofidewanto.medium.com/", G = "https://github.com/lofidewanto/";
+      // k: theme, n: big figure, p: detail paragraphs, l: links. Kept in date order.
+const D=[
+{id:'ubm1',k:'stage',w:'February',t:'Language of Machines',s:'Guest lecture on agentic AI for computer science students at Bunda Mulia University, Indonesia',c:'txt',p:['Full title: “Language of Machines: The Academic Perspective on Agentic AI”. Invited by Hery Heryanto.','Live on screen: a guest book web app built from one simple GitHub ticket with spec-driven development. The agent finished it in about 20 minutes, while the lecture went on.'],l:[['Demo repository',G+'java-ai-simple-demos']]},
+{id:'sme',k:'stage',w:'Late February or early March',n:'137',t:'participants from Indonesia’s small businesses',s:'Free online session: AI or DIE',c:'org',p:['A session for small and medium enterprises, opened by Affan Alamudi, Special Staff of Indonesia’s Ministry of Industry.','The demo used OpenCode as a digital employee: researching the web, writing HTML reports, analysing an inbox and sending summaries.','Closing line: “Don’t DIE, or at least DIE Hard.”'],l:[['Talk slides',S+'talk-ai-or-die/public/index.html']]},
+{id:'bpmn',k:'code',w:'March',t:'Goodbye BPMN and Camunda?',s:'An order process written as text, then built by an agent with no workflow engine',c:'txt',p:['The post asked whether process engines are still needed when an agent can turn a text description into a clean Spring Boot app. It drew 91 comments and 3,638 impressions.','Two working demos back it up: one with a small embedded workflow engine, one with none.'],l:[['LinkedIn post','https://www.linkedin.com/posts/dr-lofi-dewanto_bpmn-camunda-operaton-activity-7433977062941569025-kCfA'],['Code',G+'java-ai-simple-demos']]},
+{id:'sdd',k:'devk',w:'March',t:'DEVK sales development goes spec-driven',s:'Upgrades, existing services and new products, all tried with AI agents',c:'ink',p:['As Head of Sales Applications, Java Competence Center, Lofi reported in March that DEVK was trying spec-driven development in sales: library migrations, extending existing services, new products, and how the roles around them change.','By the end of the year, the NAVIGATE programme says DEVK builds its sales software largely this way. The specification is the central artifact and agents write the code.','DEVK also built its own tools: devkcode, which runs OpenCode in a kernel-enforced sandbox without containers, and the DEVK IDE, a native macOS app that orchestrates those sandboxes.'],l:[['NAVIGATE session','https://navigate-kongress.de/programm/wie-devk-die-softwareentwicklung-mit-ki-neu-erfunden-hat/']]},
+{id:'gwt',k:'code',w:'March',t:'GWT Boot moves to GWT 2.13.0',s:'Open-source upkeep: dependencies updated, community pull requests merged',c:'txt',p:['All GWT Boot dependencies were brought to their latest stable versions in March.','In the GWT Awesome Library List, five community pull requests were merged between March and November.'],l:[['GWT Boot modules','https://github.com/gwtboot/gwt-boot-modules'],['Awesome list','https://github.com/gwtboot/gwt-boot-awesome-lili']]},
+{id:'jcon',k:'stage',w:'23 April, Cologne',t:'JCON: Microservices and microfrontends',s:'With Patricia Erdelen',img:'jcon',p:['“Scaling, Learning, Growing: Our Journey” covers what worked and what did not when DEVK split its front and back ends.','The 2026 angle: clear domain boundaries help AI agents too, and agents take over the repetitive updates across many services.'],l:[['Watch','https://youtu.be/CkNo9xD3ewQ']]},
+{id:'ubm2',k:'stage',w:'Spring',t:'Open source and AI for hospitality',s:'Second guest lecture at Bunda Mulia University',img:'hosp',p:['“Leveraging Open Source Technologies for e-Business in Hospitality Services”.','The argument: let agents run the booking and coordination, and keep human energy for the guests.'],l:[['Slides',S+'talk-hospitality/public/index.html']]},
+{id:'jax',k:'stage',w:'Spring',n:'20 years',t:'later, back at JAX',s:'Almost: he was a regular speaker there from 2001 to 2005',c:'org',p:['Almost 20 years after his last visit, Lofi met JAX host Sebastian Meyen again and still knew what the name stood for: Java, Apache, XML.','He came away with one theme: this is the era of product builders.']},
+{id:'lib',k:'stage',w:'22 May, online',t:'600+ librarians at The Digital Library',s:'46th anniversary of the National Library of Indonesia',img:'lib',p:['Three proposals for libraries: offer the data as APIs and MCP servers, build an Indonesian library LLM, and run agents that serve readers around the clock.','He also showed soekarno.chat, a chatbot about Indonesia’s first president. The recording had about 2,900 views by late December.'],l:[['Watch','https://www.youtube.com/live/4dGn6rFST6Y'],['Slides',S+'talk-digital-library/public/index.html'],['soekarno.chat','https://soekarno.chat']]},
+{id:'mova',k:'code',w:'June to December',t:'Mova Intelligence gets a new website',s:'42 commits on GitLab, all by its advisor',c:'ink',p:['Lofi advises Mova Tech / Mova Intelligence on “Chat as Code” agents for WhatsApp, Telegram and the web.','In 2026 he also built its public website, adding spec-driven development training and a WordPress migration service. A site for Mandaya Hospital Group followed on 20 December.','On GitHub he rebuilt two more company sites as static pages: Mahkota Baru Isolasi and Arena Transport Services.'],l:[['Mova Intelligence','https://mova-intelligence.com'],['GitLab project','https://gitlab.com/movatech/mova-public-website']]},
+{id:'viadee',k:'stage',w:'30 June, Cologne',t:'viadee Round Table keynote',s:'What do we get for our tokens? A question for Zurich, Telekom, Remondis and others',img:'night',p:['“AI or DIE: Die Zukunft der Softwareentwicklung”, a keynote for people who run development at large companies.','The discussion turned on productivity, the measurable value of agents and the future of the developer’s job.'],l:[['Keynote demo',G+'demo-ai-or-die-softwareentwicklung']]},
+{id:'rhenag',k:'stage',w:'September, Cologne',t:'Nine months of building with agents',s:'Invited talk at the energy company rhenag',img:'rhenag',p:['Benefits, implementation and experience, presented in the context of lima, an IT solution for energy suppliers.','His conclusion: the work moves from writing code to specifying before and validating after.'],l:[['Slides',S+'talk-softwareentwicklung-ki/public/index.html']]},
+{id:'meetup',k:'devk',w:'17 September, Cologne',t:'DEVK Meetup: small AI against big AI',s:'A full house for an evening that began as his idea',c:'txt',p:['“KI: Klein gegen Groß”. Jennifer Lucifero argued for large language models and Gloria Barth for specialised ones. Agnes Reipen organised the evening.','A co-host credited Lofi with the idea. In October he gave the meetup series a new home page.'],l:[['Meetup pages','https://devk-insurance.github.io/devk-meetups/']]},
+{id:'itcs',k:'stage',w:'18 September, Cologne',t:'Full house at ITCS',s:'AI or DIE: the future of software development',img:'itcs',hero:1,p:['Tech talk at the ITCS tech conference, where DEVK also had a stand.','His advice to students: go all in on computer science and learn to think abstractly. Tools keep changing, the concepts stay.'],l:[['Watch','https://youtu.be/2HLWPl9HVEw'],['Slides',S+'talk-itcs-2026-cologne/public/index.html']]},
+{id:'ide',k:'words',w:'October',t:'“IDE is dead”',s:'If the agent is the single source of truth, the editor only gets in the way',img:'ide',p:['His case against the classic development environment. The October post reached 6,054 impressions, and a March post on using only OpenCode and Zed for Java reached 9,910 in the Java Developers Community.'],l:[['Read on Medium',M+'ide-is-dead-c15278a8f425']]},
+{id:'medium',k:'words',w:'March to October',n:'10',t:'Medium articles',s:'Sandboxing, spec-driven development, DevRel, the AI economy',c:'txt',p:[],list:[['Sandboxing and Isolation of AI Agents, 23 October','sandboxing-and-isolation-of-ai-agents-a19686875860'],['IDE Is Dead, 23 October','ide-is-dead-c15278a8f425'],['Forward Deployed Engineers and Developer Relations, 19 October','forward-deployed-engineers-fdes-and-developer-relations-devrel-9d47d9620840'],['OpenCode had a security breach, 19 October','opencode-had-a-security-breach-on-october-17-2026-2becc468bf8a'],['Future of AI Economy, 16 June','future-of-ai-economy-7b31bd9ecb3b'],['Generate HTML First, Then Export to PDF, 16 June','generate-html-first-then-export-to-pdf-bde9cc2348ce'],['Specification-Driven Development with AI, 5 June','specification-driven-development-with-ai-2b7ec4c8b53f'],['OpenCode is really great!, 4 June','opencode-is-really-great-c679b5774448'],['AI Agent Server vs. AI Agent Client, 27 May','ai-agent-server-vs-ai-agent-client-4b1851e8b1d3'],['OpenCode and Zed for Building Products, 22 March','opencode-and-zed-for-building-products-184a2425ee65']]},
+{id:'anat',k:'words',w:'November',t:'The anatomy of an agent',s:'LLM as brain, harness as body, sandbox as jail',img:'anat',p:['A mental model built on Iron Man’s JARVIS that runs through his talks and slides, redrawn this year to explain the terms everyone uses and few define.'],l:[['See it in the slides',S+'talk-ai-or-die/public/index.html']]},
+{id:'kiss',k:'code',w:'7 November',t:'KissSDD: keep spec-driven development simple',s:'Specify, plan, review, implement, review, done',c:'org',p:['A way in for developers put off by the pile of frameworks. Seven steps, starting from one user story in a GitHub issue, with a person approving before and after the agent builds.','The site is in English and German and walks one feature through every step.'],l:[['KissSDD','https://lofidewanto.github.io/KissSDD/']]},
+{id:'tco',k:'words',w:'November',n:'10,588',t:'impressions for one cost question',s:'Is running your own LLM really ten times cheaper?',c:'ink',p:['His most-seen LinkedIn post of the year took on Revolut’s claim and argued for comparing total cost of ownership over about three years. The calculation is on GitHub.','Over the last twelve months the feed shows about 94 posts of his own, with roughly 94,000 impressions in all.'],l:[['LinkedIn','https://www.linkedin.com/in/dr-lofi-dewanto-5812a012/'],['Cost comparison',G+'tcovofi-revolut-llm-operation-comparison']]},
+{id:'award',k:'stage',w:'18 November, Jakarta',t:'International ABDI Award 2026',s:'Visionary Leadership in AI and Agentic Systems',c:'org',img:'award',p:['Given by ABDI, the Indonesian Association of Big Data and AI, in the category Best Digital and AI Technology, at the 9th ABDI Summit DataGovAI.','On the panel he presented the TOE framework as a recipe for success: balance technology, organisation and environment before deploying agents.','His last big Jakarta conference was in 2006, on open source and Java.'],l:[['Ceremony','https://www.youtube.com/live/_whf3sSv6NM'],['TOE slides',S+'talk-toe-framework/public/index.html'],['LinkedIn post','https://www.linkedin.com/posts/dr-lofi-dewanto_abdi-opensource-java-activity-7529226691160780800-EfOd']]},
+{id:'jkt',k:'stage',w:'20 and 23 November, Jakarta',t:'Two workshops in Bahasa Indonesia',s:'A full day for developers, five hours for executives',img:'flyer',p:['20 November, National Library: developers built their own agent with Spring Boot and Spring AI.','23 November, Ascott Jakarta: leaders and managers worked on an AI roadmap for their organisation.','The AI or DIE Academy now offers four training programmes, run with Irfin Afifudin in English, German and Indonesian.'],l:[['Workshop formats',S+'workshop-jakarta/workshops-jakarta-2026-11/'],['Academy',S+'academy/']]},
+{id:'itt',k:'stage',w:'9 December, Frankfurt',t:'Shift Happens at IT-Tage',s:'How DevRel drives the AI shift at DEVK, with Patrick van Issem',c:'ink',p:['A DevRel team set up to bring developers to the cloud found that AI agents sped up exactly that.'],b:['Tools alone are not enough: people need help on real tasks.','Agents need hard limits: OpenCode runs in a nono.sh sandbox.','Structure beats vibe coding: KissSDD, with the team approving.'],l:[['Session','https://ittage.informatik-aktuell.de/programm/2026/shift-happens-devrel-als-treiber-der-ki-transformation-in-der-softwareentwicklung.html']]},
+{id:'av',k:'devk',w:'December',t:'Thanked for bringing AI into the team',s:'DEVK’s new pension product: second of 40 providers in the Fralytics service study',c:'txt',p:['DEVK’s sales paths for the new state-subsidised pension accounts launch on 1 January 2027. For the first time, the online and agent versions were developed together, with targeted use of AI.','DEVK manager Dominik Blumenau thanked Lofi publicly for playing a key part in establishing AI in their cluster. DEVK scored 87 of 100 points in the study, first among insurers.']},
+{id:'git',k:'code',w:'All year',n:'157',t:'public GitHub commits',s:'October was the peak, as the AI or DIE site took shape',c:'ink',bars:[0,8,25,0,1,13,0,0,0,54,38,18],p:['Commits to ten professional repositories in 2026.'],b:['AI or DIE site: 74','Java AI demos: 26','KissSDD: 16','LLM cost comparison: 11','DEVK meetups: 8','Mahkota Baru Isolasi site: 7','GWT Awesome Library List: 5','Keynote demo: 4','GWT Boot modules: 3','Arena Transport site: 3'],l:[['GitHub profile','https://github.com/lofidewanto']]},
+{id:'tree',k:'code',w:'24 December',t:'The history of software as a holiday tree',s:'From Turbo Pascal to AI agents',img:'tree',p:['An interactive timeline to close the year, for “all software developers who think source code is the goal of software development”.'],l:[['Open the tree',S+'xmas-2026/']]},
+{id:'next',k:'stage',w:'Next: 9 March 2027, online',t:'NAVIGATE Kongress',s:'How DEVK reinvented software development with AI',c:'org',p:['With Patrick van Issem, 11:05 in the Engineering & Architecture track: a live demo of the full process, with honest figures on token costs and effort. Free to attend.'],l:[['Session','https://navigate-kongress.de/programm/wie-devk-die-softwareentwicklung-mit-ki-neu-erfunden-hat/'],['Register','https://navigate-kongress.de/anmeldung/']]}
+];
+
+      const $ = (id) => document.getElementById(id);
+      const wall = $("wall"), dlg = $("dlg");
+      const THEMES = { all: "Everything", stage: "On stage", devk: "At DEVK", code: "Code", words: "Writing" };
+      const link = ([text, url]) => `<a class="pill-link" href="${url}"${url.startsWith("http") ? ' target="_blank" rel="noreferrer"' : ""}>${text}</a>`;
+      const pic = (c) => c.img ? `<img src="img/${c.img}.jpg" width="${IMG[c.img][0]}" height="${IMG[c.img][1]}" alt="" draggable="false">` : "";
+      const bars = (c) => c.bars ? `<span class="bars" role="img" aria-label="Commits per month: ${c.bars.join(", ")}">${c.bars.map((v, i) => `<span>${v || ""}<u style="height:${v / 54 * 70}%"></u>${"JFMAMJJASOND"[i]}</span>`).join("")}</span>` : "";
+      let cur = 0, moved = false, theme = "all", z = 5;
+
+      const cards = D.map((c, i) => {
+        const e = document.createElement("button");
+        e.type = "button";
+        e.className = "clip " + (c.c || "");
+        e.innerHTML = pic(c) + `<span class="when">${c.w}</span>` + (c.n ? `<span class="num">${c.n}</span>` : "") + `<span class="ttl">${c.t}</span>` + bars(c) + `<span class="sub">${c.s}</span>`;
+        let sx, sy, x = 0, y = 0;
+        const put = (r) => {
+          e.style.setProperty("--x", x + "px");
+          e.style.setProperty("--y", y + "px");
+          if (r !== undefined) e.style.setProperty("--r", r + "deg");
+        };
+        e.reset = () => { x = y = 0; put(0); };
+        e.toss = () => { x = Math.random() * 90 - 45; y = Math.random() * 70 - 35; put(Math.random() * 8 - 4); };
+        e.onpointerdown = (v) => {
+          moved = false;
+          if (v.pointerType !== "mouse" || v.button) return;
+          sx = v.clientX - x; sy = v.clientY - y;
+          const ox = v.clientX, oy = v.clientY;
+          const mv = (m) => {
+            if (!moved && Math.hypot(m.clientX - ox, m.clientY - oy) < 6) return;
+            moved = true;
+            e.classList.add("drag");
+            e.style.zIndex = ++z;
+            x = m.clientX - sx; y = m.clientY - sy;
+            put();
+          };
+          const up = () => {
+            removeEventListener("pointermove", mv);
+            removeEventListener("pointerup", up);
+            removeEventListener("pointercancel", up);
+            e.classList.remove("drag");
+          };
+          addEventListener("pointermove", mv);
+          addEventListener("pointerup", up);
+          addEventListener("pointercancel", up);
+        };
+        e.onclick = (v) => { if (moved && v.detail) { moved = false; return; } show(i); };
+        return e;
+      });
+      cards.forEach((e, i) => D[i].hero && $("hero").append(e));
+
+      let cols = 0;
+      const lay = () => {
+        const n = innerWidth < 560 ? 1 : innerWidth < 900 ? 2 : 3;
+        if (n === cols) return;
+        cols = n;
+        wall.replaceChildren(...Array.from({ length: n }, () => {
+          const d = document.createElement("div");
+          d.className = "col";
+          return d;
+        }));
+        const cs = [...wall.children];
+        cards.forEach((e, i) => { if (!D[i].hero) cs.reduce((a, b) => b.offsetHeight < a.offsetHeight - 4 ? b : a).append(e); });
+      };
+
+      const step = (d) => {
+        let i = cur + d;
+        while (D[i] && theme !== "all" && D[i].k !== theme) i += d;
+        return D[i] ? i : -1;
+      };
+      const show = (i) => {
+        cur = i;
+        const c = D[i];
+        $("d").innerHTML = pic(c) + `<span class="when">${c.w}</span><h2 id="dt">${c.n ? c.n + " " : ""}${c.t}</h2><p class="intro">${c.s}${/[.?!]$/.test(c.s) ? "" : "."}</p>`
+          + c.p.map((t) => `<p>${t}</p>`).join("")
+          + (c.b ? `<ul>${c.b.map((t) => `<li>${t}</li>`).join("")}</ul>` : "")
+          + (c.list ? `<ul>${c.list.map((a) => `<li><a href="${M + a[1]}" target="_blank" rel="noreferrer">${a[0]}</a></li>`).join("")}</ul>` : "")
+          + (c.l ? `<div class="pill-links">${c.l.map(link).join("")}</div>` : "");
+        $("prev").disabled = step(-1) < 0;
+        $("next").disabled = step(1) < 0;
+        if (!dlg.open) dlg.showModal();
+        dlg.scrollTop = 0;
+      };
+      const go = (d) => { const i = step(d); if (i >= 0) show(i); };
+      $("prev").onclick = () => go(-1);
+      $("next").onclick = () => go(1);
+      $("close").onclick = () => dlg.close();
+      dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
+      dlg.onkeydown = (e) => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); };
+      dlg.onclose = () => cards[cur].focus({ preventScroll: true });
+
+      $("nav").innerHTML = Object.entries(THEMES).map(([k, v]) => `<button type="button" class="pill-btn" data-k="${k}" aria-pressed="${k === "all"}">${v}</button>`).join("")
+        + '<span class="gap"></span>'
+        + '<button type="button" class="pill-btn" id="play"><i class="bi bi-play-fill" aria-hidden="true"></i>Walk through the year</button>'
+        + '<button type="button" class="pill-btn" id="toss">Shake it up</button><button type="button" class="pill-btn" id="tidy">Tidy</button>';
+      $("nav").onclick = (e) => {
+        const k = e.target.dataset.k;
+        if (!k) return;
+        theme = k;
+        document.querySelectorAll("[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+        cards.forEach((c, i) => {
+          const off = k !== "all" && D[i].k !== k;
+          c.classList.toggle("off", off);
+          c.tabIndex = off ? -1 : 0;
+        });
+      };
+      $("play").onclick = () => show(theme === "all" ? 0 : D.findIndex((c) => c.k === theme));
+      $("toss").onclick = () => cards.forEach((c) => c.toss());
+      $("tidy").onclick = () => cards.forEach((c) => c.reset());
+
+      lay();
+      addEventListener("resize", lay);
+      if (document.fonts) document.fonts.ready.then(() => { cols = 0; lay(); });
+    })();
+  </script>
+</body>
+</html>
