@@ -196,7 +196,10 @@
     ::selection { background: rgba(215, 0, 21, 0.22); }
 
     /* ── Year in review ── */
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    /* Focus marker only while someone moves through the page with the Tab key. */
+    :focus-visible { outline: none; }
+    .tabbing :focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+    .tabbing dialog:focus-visible { outline: none; }
     .brand .part { color: var(--muted); font-weight: 500; margin-left: 0.35rem; }
     .nav-links a { white-space: nowrap; }
     main { overflow-x: clip; }
@@ -333,7 +336,7 @@
     </div>
   </footer>
 
-  <dialog id="dlg" aria-labelledby="dt">
+  <dialog id="dlg" aria-labelledby="dt" tabindex="-1">
     <div id="d"></div>
     <div class="bar">
       <button type="button" class="pill-btn" id="prev">Earlier</button>
@@ -399,9 +402,9 @@ const D=[
 {id:'jkt',k:'stage',w:'20 and 23 November, Jakarta',t:'Two workshops in Bahasa Indonesia',s:'A full day for developers, five hours for executives',img:'flyer',p:['20 November, National Library: developers built their own agent with Spring Boot and Spring AI.','23 November, Ascott Jakarta: leaders and managers worked on an AI roadmap for their organisation.','The AI or DIE Academy now offers four training programmes, run with Irfin Afifudin in English, German and Indonesian.'],l:[['Workshop formats',S+'workshop-jakarta/workshops-jakarta-2026-11/'],['Academy',S+'academy/']]},
 {id:'itt',k:'stage',w:'9 December, Frankfurt',t:'Shift Happens at IT-Tage',s:'How DevRel drives the AI shift at DEVK, with Patrick van Issem',c:'ink',p:['A DevRel team set up to bring developers to the cloud found that AI agents sped up exactly that.'],b:['Tools alone are not enough: people need help on real tasks.','Agents need hard limits: OpenCode runs in a nono.sh sandbox.','Structure beats vibe coding: KissSDD, with the team approving.'],l:[['Session','https://ittage.informatik-aktuell.de/programm/2026/shift-happens-devrel-als-treiber-der-ki-transformation-in-der-softwareentwicklung.html']]},
 {id:'hide',k:'code',w:'13 December',t:'HIDE: an IDE feel for agentic development',s:'Looks like IntelliJ IDEA, but agents do the work in a sandbox',img:'hide',p:['Announced on X with deemkeen “for all IntelliJ fans”: an agentic development environment that keeps the familiar tool windows and shortcuts.','Coding agents such as Claude Code and Codex run next to the developer, and the project is the only folder they may write to. It is open source under the MIT licence.'],l:[['HIDE','https://botgarten.github.io/hearthidea-ade/'],['X post',X+'2132075052631785934']]},
-{id:'av',k:'devk',w:'December',t:'Thanked for bringing AI into the team',s:'DEVK’s new pension product: second of 40 providers in the Fralytics service study',c:'txt',p:['DEVK’s sales paths for the new state-subsidised pension accounts launch on 1 January 2027. For the first time, the online and agent versions were developed together, with targeted use of AI.','DEVK manager Dominik Blumenau thanked Lofi publicly for playing a key part in establishing AI in their cluster. DEVK scored 87 of 100 points in the study, first among insurers.']},
 {id:'soekarno',k:'code',w:'21 December, online',t:'Soekarno Chat opens at the National Library',s:'An AI Bung Karno on the presidential library website of Perpustakaan Nasional RI',img:'soekarno',p:['You ask a question and an AI version of Indonesia’s first president answers, in text or voice. The answers are made by AI and are not original quotations.','The National Library of Indonesia launched it with Mova Intelligence, which Lofi advises, as part of the new version of a website that first went online in 2006. He had introduced the chat on X in May.','Mova also has chats for presidents Habibie, Joko Widodo and Prabowo online. The next idea is an agent that can ask the librarians directly.'],l:[['Launch article and film','https://mova-intelligence.com/news/soekarno-chat-launch/'],['Try it','https://soekarno.chat'],['Launch post on X',X+'2134588706849698090']]},
-{id:'x',k:'words',w:'All year',t:'Thinking out loud on X',s:'Short takes as @lofidewanto on agents, specifications and simplicity',c:'txt',p:['A selection of his posts from 2026:'],list:[['Client-side agents will win over server-side ones, 25 February',X+'2026777761621094825'],['Spec-driven development is “like MDSD/MDA on steroids”, 26 February',X+'2027114874401153295'],['If AI cannot understand it, people probably struggle too, 14 May',X+'2054821550298222847'],['Three sandboxes for OpenCode compared, 31 July',X+'2083256277744984449'],['The specification is the new cross-platform foundation, 10 September',X+'2098108055879561452'],['Beginners should skip the SDD frameworks and keep it simple, 5 November',X+'2118474159202476256']],l:[['Profile on X','https://x.com/lofidewanto']]},
+{id:'av',k:'devk',w:'23 December',t:'Thanked for bringing AI into the team',s:'DEVK’s new pension product: second of 40 providers in the Fralytics service study',c:'txt',p:['DEVK’s sales paths for the new state-subsidised pension accounts launch on 1 January 2027. For the first time, the online and agent versions were developed together, with targeted use of AI.','DEVK manager Dominik Blumenau thanked Lofi publicly for playing a key part in establishing AI in their cluster. DEVK scored 87 of 100 points in the study, first among insurers.'],l:[['LinkedIn post (German)','https://www.linkedin.com/feed/update/urn:li:activity:7541411862807207939/']]},
+{id:'x',k:'words',w:'All year',t:'Thinking out loud on X',s:'Short takes as @lofidewanto on agents, specifications and simplicity',c:'txt',p:['His 23 December reply on AI and code reached about 41,000 views in three days.','A selection of his posts from 2026:'],list:[['Client-side agents will win over server-side ones, 25 February',X+'2026777761621094825'],['Spec-driven development is “like MDSD/MDA on steroids”, 26 February',X+'2027114874401153295'],['If AI cannot understand it, people probably struggle too, 14 May',X+'2054821550298222847'],['Three sandboxes for OpenCode compared, 31 July',X+'2083256277744984449'],['The specification is the new cross-platform foundation, 10 September',X+'2098108055879561452'],['Beginners should skip the SDD frameworks and keep it simple, 5 November',X+'2118474159202476256'],['A reply to the claim that AI-generated code makes engineers useless, 23 December',X+'2135695674947625000'],['“Software engineering is not about writing code”, 23 December',X+'2135705524897513570']],l:[['Profile on X','https://x.com/lofidewanto']]},
 {id:'git',k:'code',w:'All year',n:'157',t:'public GitHub commits',s:'October was the peak, as the AI or DIE site took shape',c:'ink',bars:[0,8,25,0,1,13,0,0,0,54,38,18],p:['Commits to ten professional repositories in 2026.'],b:['AI or DIE site: 74','Java AI demos: 26','KissSDD: 16','LLM cost comparison: 11','DEVK meetups: 8','Mahkota Baru Isolasi site: 7','GWT Awesome Library List: 5','Keynote demo: 4','GWT Boot modules: 3','Arena Transport site: 3'],l:[['GitHub profile','https://github.com/lofidewanto']]},
 {id:'tree',k:'code',w:'24 December',t:'The history of software as a holiday tree',s:'From Turbo Pascal to AI agents',img:'tree',p:['An interactive timeline to close the year, for “all software developers who think source code is the goal of software development”.'],l:[['Open the tree',S+'xmas-2026/']]},
 {id:'next',k:'stage',w:'Next: 9 March 2027, online',t:'NAVIGATE Kongress',s:'How DEVK reinvented software development with AI',c:'org',p:['With Patrick van Issem, 11:05 in the Engineering & Architecture track: a live demo of the full process, with honest figures on token costs and effort. Free to attend.'],l:[['Session','https://navigate-kongress.de/programm/wie-devk-die-softwareentwicklung-mit-ki-neu-erfunden-hat/'],['Register','https://navigate-kongress.de/anmeldung/']]}
@@ -456,6 +459,9 @@ const D=[
       });
       cards.forEach((e, i) => D[i].hero && $("hero").append(e));
 
+      addEventListener("keydown", (e) => { if (e.key === "Tab") document.documentElement.classList.add("tabbing"); });
+      addEventListener("pointerdown", () => document.documentElement.classList.remove("tabbing"));
+
       let cols = 0;
       const lay = () => {
         const n = innerWidth < 560 ? 1 : innerWidth < 900 ? 2 : 3;
@@ -485,7 +491,7 @@ const D=[
           + (c.l ? `<div class="pill-links">${c.l.map(link).join("")}</div>` : "");
         $("prev").disabled = step(-1) < 0;
         $("next").disabled = step(1) < 0;
-        if (!dlg.open) dlg.showModal();
+        if (!dlg.open) { dlg.showModal(); dlg.focus(); }
         dlg.scrollTop = 0;
       };
       const go = (d) => { const i = step(d); if (i >= 0) show(i); };
