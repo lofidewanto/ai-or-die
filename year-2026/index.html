@@ -286,6 +286,121 @@
     dialog .bar button:last-child { margin-left: auto; }
     .sources { max-width: 90ch; margin-bottom: 2rem; }
     footer .sources a { display: inline; color: var(--brand); }
+
+    /* ── 2027 banner (New Year's Eve reveal) ── */
+    .next-banner {
+      position: relative; overflow: hidden; isolation: isolate;
+      margin: 0 0 5rem;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, var(--brand-soft), transparent 60%), var(--bg-elevated-strong);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow);
+      opacity: 0; transform: translateY(28px) scale(0.97);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .next-banner.in { opacity: 1; transform: none; }
+    /* Midnight glow that drifts across the card */
+    .next-banner::before {
+      content: ""; position: absolute; inset: -40% -20%; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 35% 45% at 20% 40%, rgba(215, 0, 21, 0.16), transparent 65%),
+        radial-gradient(ellipse 30% 40% at 80% 60%, rgba(255, 138, 0, 0.16), transparent 65%),
+        radial-gradient(ellipse 25% 35% at 55% 25%, rgba(255, 214, 10, 0.12), transparent 65%);
+      opacity: 0;
+    }
+    .next-banner.in::before { opacity: 1; animation: nye-glow 9s ease-in-out infinite alternate; }
+    @keyframes nye-glow {
+      from { transform: translate3d(-3%, -2%, 0) rotate(-2deg); }
+      to { transform: translate3d(3%, 2%, 0) rotate(2deg); }
+    }
+    .next-banner .eyebrow {
+      margin-bottom: 0.5rem; position: relative; z-index: 1;
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.6s ease 0.25s, transform 0.6s ease 0.25s;
+    }
+    .next-banner.in .eyebrow { opacity: 1; transform: none; }
+    .next-banner h2 {
+      position: relative; z-index: 1;
+      font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.035em;
+      background: linear-gradient(100deg, var(--brand), var(--accent), #ffd60a, var(--brand));
+      background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.7s ease 0.35s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+    .next-banner.in h2 { opacity: 1; transform: none; animation: nye-shimmer 6s linear infinite; }
+    @keyframes nye-shimmer {
+      from { background-position: 0% 50%; }
+      to { background-position: 250% 50%; }
+    }
+    .next-banner ul { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.85rem; position: relative; z-index: 1; }
+    .next-banner li {
+      display: flex; align-items: flex-start; gap: 0.85rem;
+      color: var(--muted-strong); font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.45;
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .next-banner.in li { opacity: 1; transform: none; }
+    .next-banner.in li:nth-child(1) { transition-delay: 0.5s; }
+    .next-banner.in li:nth-child(2) { transition-delay: 0.66s; }
+    .next-banner .tool-logo {
+      flex: none; display: inline-flex; align-items: center; justify-content: center;
+      width: 2.25rem; height: 2.25rem; border-radius: 12px;
+      background: var(--bg-secondary); border: 1px solid var(--border-soft); color: var(--text);
+    }
+    .next-banner.in .tool-logo { animation: nye-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .next-banner.in li:nth-child(1) .tool-logo { animation-delay: 0.6s; }
+    .next-banner.in li:nth-child(2) .tool-logo { animation-delay: 0.76s; }
+    @keyframes nye-pop {
+      0% { transform: scale(0.4) rotate(-14deg); opacity: 0; }
+      60% { transform: scale(1.15) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .next-banner .tool-logo svg { width: 1.35rem; height: 1.35rem; fill: currentColor; display: block; }
+    /* Confetti and sparkles layer, filled by script when the banner scrolls in */
+    .nye-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+    .nye-deco i {
+      position: absolute; top: -12%; left: var(--l); width: var(--w); height: var(--h);
+      background: var(--c); border-radius: var(--br, 2px); opacity: 0;
+      animation: nye-fall var(--d) cubic-bezier(0.25, 0.6, 0.35, 1) var(--dl) forwards;
+    }
+    @keyframes nye-fall {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+      10% { opacity: 1; }
+      75% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate3d(var(--dx), 420px, 0) rotate(var(--rot)); }
+    }
+    .nye-deco b {
+      position: absolute; left: var(--l); top: var(--t); width: var(--s); height: var(--s);
+      border-radius: 50%; background: #fff7cc;
+      box-shadow: 0 0 6px 2px rgba(255, 214, 10, 0.55);
+      opacity: 0; animation: nye-twinkle var(--d) ease-in-out var(--dl) infinite;
+    }
+    @keyframes nye-twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    /* A little firework bloom behind the heading */
+    .nye-burst {
+      position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; z-index: 0; pointer-events: none;
+    }
+    .nye-burst i {
+      position: absolute; left: 0; top: 0; width: 4px; height: 4px; border-radius: 50%;
+      background: var(--b); opacity: 0;
+      animation: nye-burst 1.4s ease-out var(--dl) forwards;
+    }
+    @keyframes nye-burst {
+      0% { opacity: 0; transform: translate(0, 0) scale(1.4); }
+      15% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(0.3); }
+    }
+    :root[data-theme="dark"] .next-banner { border-color: rgba(255, 255, 255, 0.12); }
+    @media (prefers-reduced-motion: reduce) {
+      .next-banner, .next-banner .eyebrow, .next-banner h2, .next-banner li { opacity: 1 !important; transform: none !important; }
+      .next-banner::before, .nye-deco { animation: none !important; }
+      .nye-deco { display: none; }
+    }
     @media (max-width: 760px) { .clip { cursor: pointer; } }
     @media print { .controls, header { display: none; } }
   </style>
@@ -327,6 +442,20 @@
     <div class="container">
       <div class="controls" id="nav" role="group" aria-label="Collage controls"></div>
       <div id="wall"></div>
+      <section class="next-banner" aria-labelledby="next-2027">
+        <p class="eyebrow">Outlook</p>
+        <h2 id="next-2027">What to do in 2027</h2>
+        <ul>
+          <li>
+            <span class="tool-logo" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"/></svg></span>
+            <span>Be more private: use open-weight models like DeepSeek and others with OpenCode.</span>
+          </li>
+          <li>
+            <span class="tool-logo" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span>
+            <span>Check OpenCode with OpenAI GPT models instead of Claude Code with Claude models.</span>
+          </li>
+        </ul>
+      </section>
     </div>
   </main>
 
@@ -526,6 +655,87 @@ const D=[
       lay();
       addEventListener("resize", lay);
       if (document.fonts) document.fonts.ready.then(() => { cols = 0; lay(); });
+    })();
+  </script>
+  <script>
+    (() => {
+      const banner = document.querySelector(".next-banner");
+      if (!banner) return;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) { banner.classList.add("in"); return; }
+
+      const deco = document.createElement("div");
+      deco.className = "nye-deco";
+      deco.setAttribute("aria-hidden", "true");
+      const colors = ["#d70015", "#ff8a00", "#ffd60a", "#ff6961", "#34c759", "#5ac8fa", "#bf5af2", "#fff7cc"];
+      const rnd = (a, b) => a + Math.random() * (b - a);
+
+      const launch = () => {
+        // Confetti pieces
+        for (let i = 0; i < 42; i++) {
+          const p = document.createElement("i");
+          const round = Math.random() < 0.35;
+          p.style.cssText = [
+            `--l:${rnd(0, 100).toFixed(1)}%`,
+            `--w:${round ? rnd(5, 7).toFixed(1) : rnd(5, 9).toFixed(1)}px`,
+            `--h:${round ? 0 : rnd(8, 14).toFixed(1)}px`,
+            round ? "--br:50%" : "",
+            `--c:${colors[i % colors.length]}`,
+            `--d:${rnd(2.6, 4.6).toFixed(2)}s`,
+            `--dl:${(rnd(0, 0.9)).toFixed(2)}s`,
+            `--dx:${rnd(-70, 70).toFixed(0)}px`,
+            `--rot:${rnd(240, 900).toFixed(0)}deg`,
+          ].filter(Boolean).join(";");
+          deco.append(p);
+        }
+        // Twinkling stars
+        for (let i = 0; i < 24; i++) {
+          const s = document.createElement("b");
+          s.style.cssText = [
+            `--l:${rnd(2, 98).toFixed(1)}%`,
+            `--t:${rnd(4, 92).toFixed(1)}%`,
+            `--s:${rnd(2, 4).toFixed(1)}px`,
+            `--d:${rnd(1.8, 3.6).toFixed(2)}s`,
+            `--dl:${rnd(0, 2).toFixed(2)}s`,
+          ].join(";");
+          deco.append(s);
+        }
+        // Three firework blooms
+        const bursts = [
+          { x: "12%", y: "30%", c: "#ffd60a", dl: 0.15 },
+          { x: "86%", y: "24%", c: "#ff6961", dl: 0.35 },
+          { x: "70%", y: "78%", c: "#5ac8fa", dl: 0.55 },
+        ];
+        bursts.forEach((b) => {
+          const wrap = document.createElement("span");
+          wrap.className = "nye-burst";
+          wrap.style.cssText = `--x:${b.x};--y:${b.y}`;
+          for (let i = 0; i < 12; i++) {
+            const ray = document.createElement("i");
+            const a = (Math.PI * 2 * i) / 12;
+            const r = rnd(28, 52);
+            ray.style.cssText = `--b:${b.c};--dl:${(b.dl + rnd(0, 0.12)).toFixed(2)}s;--bx:${(Math.cos(a) * r).toFixed(1)}px;--by:${(Math.sin(a) * r).toFixed(1)}px`;
+            wrap.append(ray);
+          }
+          deco.append(wrap);
+        });
+        banner.prepend(deco);
+      };
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            io.disconnect();
+            banner.classList.add("in");
+            launch();
+          });
+        }, { threshold: 0.35 });
+        io.observe(banner);
+      } else {
+        banner.classList.add("in");
+        launch();
+      }
     })();
   </script>
 </body>
